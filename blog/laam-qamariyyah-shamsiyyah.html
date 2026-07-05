@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Natural Blood of Women: Hayd, Nifaas, and Istihadah | Sual Blog — سُؤَال</title>
+  <meta name="description" content="A clear, sourced walk through menstruation, postnatal bleeding, and abnormal bleeding in fiqh — definitions, durations, the rulings that apply to each, and how the calculation methods for istihadah actually work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD / SUMMARY CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    /* worked calculation boxes */
+    .calc-box {
+      background: var(--card-bg); border: 1.5px dashed var(--border);
+      border-radius: 12px; padding: 20px 22px; margin: 16px 0 24px;
+    }
+    .calc-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+    .calc-box p { font-size: 0.92rem; line-height: 1.85; margin-bottom: 12px; }
+    .calc-box p:last-child { margin-bottom: 0; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/features.html" onclick="closeMenu()">Features</a>
+    <a href="/disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Fiqh</span>
+
+    <h1 class="article-title">The Natural Blood of Women: Hayd, Nifaas, and Istihadah</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>Few chapters of fiqh are asked about as often, or as urgently, as this one — and few are treated so briefly in casual conversation given how much genuinely rests on getting it right. A woman's ability to know when she must step back from prayer and fasting, and when she is obligated to return to them, depends entirely on being able to correctly identify what kind of blood she is experiencing and how to calculate her way through it. Classical fiqh recognises three distinct kinds of natural blood in a woman's life — hayd, nifaas, and istihadah — each with its own definition, its own duration, and its own set of rulings. This article walks through all three in depth, including the calculation methods scholars developed for the hardest of the three cases.</p>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ</div>
+        <div class="evidence-translation">"They ask you about menstruation. Say: it is a harm, so keep away from women during it."</div>
+        <div class="evidence-source">Surah Al-Baqarah 2:222</div>
+      </div>
+
+      <p>This verse is the foundation of the entire chapter — it establishes that menstruation carries real legal weight, not merely social or medical significance, and everything scholars built afterward is an attempt to define its boundaries precisely enough that a woman always knows exactly where she stands.</p>
+
+      <h2>Hayd — Menstruation</h2>
+
+      <h3>Definition</h3>
+      <p>Hayd is the blood that a healthy woman experiences at recurring intervals from her uterus, not caused by illness, injury, or childbirth, typically beginning around puberty and continuing until a certain age. Classical jurists describe its usual appearance as dark, thick, and carrying a distinct odour, though the exact shade and consistency can vary between women and even between cycles for the same woman.</p>
+
+      <h3>How Long It Lasts</h3>
+      <p>This is one of the points where the schools of fiqh genuinely differ, and a student should know both the numbers and the fact that they differ, rather than assume one figure is universal.</p>
+      <div class="method-flow">
+        <span class="unit">Shafi'i / Hanbali — min: about a day and night</span>
+        <span class="unit">max: 15 days</span>
+        <span class="unit">average: 6–7 days</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Hanafi — min: 3 days</span>
+        <span class="unit">max: 10 days</span>
+      </div>
+      <p>Bleeding shorter than the minimum, or continuing past the maximum recognised by one's school, is no longer classified as hayd on its own and is reclassified as istihadah — the third category discussed below. This is precisely why the durations matter so much: they are the line that separates a period of obligatory rest from worship from a condition that requires the woman to return to it.</p>
+
+      <h3>Recognising the End of It</h3>
+      <p>Two signs are traditionally used to confirm that hayd has ended. The first is <em>al-qassah al-baydaa</em>, a whitish discharge that many women experience as bleeding tapers off. The second, for women who do not experience this discharge, is simply complete dryness — no further blood or discharge appears when checked. Once either sign is confirmed, ghusl becomes obligatory before the woman may pray, and she resumes fasting and all other acts that hayd had suspended.</p>
+
+      <h3>What Hayd Suspends</h3>
+      <div class="method-card">
+        <div class="method-name">During Confirmed Hayd</div>
+        <p class="method-desc">The five daily prayers are not performed and are never made up afterward. Fasting is likewise not performed, but — unlike prayer — missed fasting days from Ramadan are made up later, based on the practice and explicit teaching of the Prophet ﷺ to the female companions. Intercourse is prohibited for the duration. Tawaf around the Ka'bah is delayed until purity returns. Scholars differ on whether a menstruating woman may touch the physical text of the Qur'an directly or must use a barrier, and on whether she may recite from memory without touching it — this is one of the areas where the answer depends on one's school and a local teacher is the right person to ask.</p>
+      </div>
+
+      <h2>Nifaas — Post-Natal Bleeding</h2>
+
+      <h3>Definition and Onset</h3>
+      <p>Nifaas is the bleeding that follows childbirth. It begins only once delivery is complete — blood that appears during labour, before the child is actually born, is not itself nifaas, though scholars discuss its classification separately depending on timing and cause. From the moment of birth onward, the bleeding that follows carries the same legal weight as hayd: prayer, fasting, intercourse, and tawaf are all suspended for as long as it continues, up to its recognised limit.</p>
+
+      <div class="evidence">
+        <div class="evidence-translation">Umm Salamah reported that women who had given birth during the time of the Prophet ﷺ would sit — that is, remain in the state of nifaas, away from prayer — for forty days.</div>
+        <div class="evidence-source">Reported by Abu Dawud and at-Tirmidhi; the basis for the widely taught forty-day maximum</div>
+      </div>
+
+      <h3>How Long It Lasts</h3>
+      <p>Most schools teach forty days as the practical maximum a woman should expect nifaas to run, based on this report combined with the general practice of the early community. There is no fixed minimum at all — if bleeding stops after three days, or ten, or twenty, ghusl becomes obligatory at that point and worship resumes immediately; nifaas does not need to reach any particular length to be valid. A minority of scholars extend the outer limit toward sixty days in cases where clearly postnatal-characteristic bleeding genuinely continues that long, though forty remains the number most commonly taught. If bleeding persists meaningfully beyond whichever limit a woman's school recognises, it is reclassified as istihadah from that point forward, exactly as with hayd.</p>
+
+      <div class="method-card method-card--note">
+        <div class="method-name">A Faa'idah on Miscarriage</div>
+        <p class="method-desc">Whether bleeding following a miscarriage counts as nifaas depends on the stage of the pregnancy. Scholars commonly refer to the point at which the fetus has taken a recognisable human form — often placed around eighty-one days into the pregnancy, based on the stages described in the well-known hadith on the formation of the embryo in forty-day phases — as the dividing line. Bleeding after a loss beyond that stage is typically treated as nifaas; bleeding after an earlier loss is more often treated as irregular bleeding to be assessed under the rules of istihadah instead. This is an area with real nuance, and a woman going through this is far better served asking a knowledgeable teacher her specific situation than applying a general rule alone.</p>
+      </div>
+
+      <h2>Istihadah — Abnormal Bleeding</h2>
+
+      <h3>Definition</h3>
+      <p>Istihadah is blood that falls outside the pattern of ordinary hayd or nifaas — whether because it continues past the maximum recognised duration, appears outside the expected timing of a woman's cycle altogether, or is caused by an underlying medical condition rather than the natural menstrual process. Unlike hayd and nifaas, istihadah does not suspend worship. A woman experiencing istihadah prays, fasts, and fulfils her obligations as normal, while managing the ongoing bleeding much as anyone would manage a chronic, minor, unavoidable condition.</p>
+
+      <div class="evidence">
+        <div class="evidence-arabic">إِنَّ ذَلِكِ عِرْقٌ وَلَيْسَ بِالْحَيْضَةِ، فَإِذَا أَقْبَلَتِ الْحَيْضَةُ فَاتْرُكِي الصَّلَاةَ، فَإِذَا ذَهَبَ قَدْرُهَا فَاغْسِلِي عَنْكِ الدَّمَ وَصَلِّي</div>
+        <div class="evidence-translation">The Prophet ﷺ told Fatimah bint Abi Hubaysh that what she was experiencing was blood from a vein and not true menstruation: when her usual days of menstruation arrived she should leave prayer, and once that number of days had passed she should wash the blood from herself and pray.</div>
+        <div class="evidence-source">Reported by al-Bukhari and Muslim — the foundational hadith of this entire chapter</div>
+      </div>
+
+      <p>This single hadith produced almost the entire calculation framework scholars later built for istihadah. Notice the two things the Prophet ﷺ pointed Fatimah toward: her own known habit, and a clear number of days. Those two anchors became the basis for how jurists categorise every woman who experiences istihadah, depending on what information is available to her.</p>
+
+      <h3>Category One — The Woman With a Known Habit (Mu'tadah)</h3>
+      <div class="method-card">
+        <div class="method-name">Calculation Method: Return to the Habit</div>
+        <p class="method-desc">If a woman had a regular, established hayd pattern before istihadah began — a consistent number of days occurring at a consistent point in her cycle — she continues to treat that same number of days, at that same point each cycle, as hayd, regardless of whether the bleeding itself has changed. Every day outside that window, even though blood continues to appear, is treated as istihadah: she prays, fasts, and worships normally.</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-label">Worked Example</div>
+        <p>Before istihadah began, a woman's hayd reliably started on the 1st of each cycle and lasted exactly 6 days, with a total cycle length of 28 days. Bleeding then begins as usual on day 1 — but this time it does not stop after day 6. It continues without pause.</p>
+        <p>She treats days 1 through 6 as hayd, exactly as her habit before establishes: no prayer, no fasting, no intercourse. At the start of day 7, she performs ghusl and resumes all worship immediately, even though the blood has not actually stopped — from this point it is istihadah, not hayd. Twenty-eight days later, when day 1 of the next cycle arrives, she again treats only days 1 through 6 as hayd, and the pattern repeats, cycle after cycle, governed by her known habit rather than by the literal presence of blood.</p>
+      </div>
+
+      <h3>Category Two — Distinguishing by Characteristics (Tamyeez)</h3>
+      <div class="method-card">
+        <div class="method-name">Calculation Method: Follow the Blood's Appearance</div>
+        <p class="method-desc">A woman with no prior established habit — perhaps istihadah began with her very first bleeding, or her cycle was already irregular before it started — may instead be able to distinguish hayd from istihadah by the physical character of the blood itself: colour, thickness, and odour. Blood that is dark, thick, and carries the typical odour of menses is treated as hayd; blood that is thin, light in colour, and largely without odour is treated as istihadah. This method only applies if the "heavier" blood falls within the valid range of a hayd duration for her school — neither shorter than the minimum nor longer than the maximum.</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-label">Worked Example</div>
+        <p>A woman with no established prior habit bleeds continuously for a full month. For the first 8 days the blood is dark, thick, and has the characteristic odour of menses. From day 9 onward, for the remainder of the month, it turns thin and light in colour with no odour.</p>
+        <p>Because 8 days sits comfortably within the valid range recognised for hayd, she treats days 1 through 8 as hayd and days 9 onward as istihadah, for as long as this same distinguishable pattern continues to repeat.</p>
+      </div>
+
+      <h3>Category Three — No Habit and No Distinguishing Signs (Mutahayyirah)</h3>
+      <div class="method-card method-card--avoid">
+        <div class="method-name">The Hardest Case — Seek a Teacher Directly</div>
+        <p class="method-desc">A woman with continuous bleeding, no prior known habit to fall back on, and no distinguishable difference in the blood throughout, is in genuinely the most difficult category in this entire chapter, and it is one where the schools differ considerably rather than converging on a single agreed method. Some approaches default her to the minimum duration of hayd recognised by her school out of caution to preserve as much worship as possible; others default her toward a more cautious longer estimate to avoid inadvertently worshipping while technically still menstruating; some apply a hybrid precautionary approach in which she both performs the acts of worship and takes on certain hayd-related precautions simultaneously. This is not an area to self-diagnose from a general article — a woman in this specific situation is far better served bringing her exact history to a qualified teacher of fiqh, ideally a woman scholar or teacher well versed in this chapter, who can apply the correct method for her school to her particular case.</p>
+      </div>
+
+      <h3>Living With Istihadah Day to Day</h3>
+      <p>Because istihadah does not suspend worship, a woman experiencing it needs practical guidance for functioning normally while blood continues. She is treated, in essence, like anyone living with a chronic, minor, unavoidable condition: she uses appropriate protection to contain the bleeding as best she can, and she renews her wudu before each prayer since the continuous discharge would otherwise break it repeatedly. Some scholars extend further allowances — such as combining certain prayers, or not requiring a fresh wudu for every single prayer when the bleeding is genuinely constant and unavoidable — drawing an analogy to other continual minor ailments discussed elsewhere in fiqh. The specifics again vary by school, but the core principle is constant across all of them: istihadah is a medical condition to be managed, not a spiritual pause to be waited out.</p>
+
+      <h2>Holding the Three Together</h2>
+      <div class="method-flow">
+        <span class="unit">Hayd — cyclical, natural, suspends worship</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Nifaas — post-childbirth, suspends worship, max ~40 days</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Istihadah — abnormal or excess bleeding, worship continues</span>
+      </div>
+      <p>Every calculation in this chapter ultimately exists to answer one practical question at a given moment: is this woman currently obligated to step back from prayer and fasting, or is she obligated to perform them? Hayd and nifaas both answer that question with a temporary "step back," bounded by known durations. Istihadah answers it with "continue as normal," while asking her to manage an ongoing physical condition alongside her worship. Knowing which of the three she is in — and, where relevant, which of the three calculation methods applies to her specific case — is the entire purpose of this chapter of fiqh.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a chapter with real scholarly nuance and madhab differences, and is no substitute for a direct answer from a qualified teacher regarding your own specific situation — particularly for istihadah, where the correct method depends closely on individual circumstances. If you notice an error, we welcome correction — write to us through the app.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study Fiqh in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Fiqh and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/features.html">Features</a>
+        <a href="/disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>

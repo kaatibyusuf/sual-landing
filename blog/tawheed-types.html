@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is Tawheed? The Three Foundations of Islamic Monotheism | Sual Blog — سُؤَال</title>
+  <meta name="description" content="A deep, sourced walk through Tawheed — what it means, why every prophet was sent with the same message, and the three types scholars use to explain it: Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/features.html" onclick="closeMenu()">Features</a>
+    <a href="/disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Aqeedah</span>
+
+    <h1 class="article-title">What Is Tawheed? The Three Foundations of Islamic Monotheism</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>If a single word had to summarise the entire message that every prophet, from Adam to Muhammad ﷺ, was sent to deliver, that word would be Tawheed. It is not simply "belief in one God" in the vague sense many assume — it is a precise, structured concept with real content, and misunderstanding any part of it is precisely how entire nations in the Qur'an fell into shirk while still, in their own minds, believing in a Creator. This article walks through what Tawheed actually means, why scholars break it into three distinct types, and why that breakdown matters far more than it might first appear.</p>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ إِلَّا نُوحِي إِلَيْهِ أَنَّهُ لَا إِلٰهَ إِلَّا أَنَا فَاعْبُدُونِ</div>
+        <div class="evidence-translation">"We did not send any messenger before you without revealing to him: there is no god but Me, so worship Me."</div>
+        <div class="evidence-source">Surah Al-Anbiya 21:25</div>
+      </div>
+
+      <p>Every prophet sent to every nation carried this same core message. Details of law changed from one prophet to the next — what was permitted, what rituals were prescribed, what a community's specific obligations were — but the foundation beneath all of it never changed. This is why Tawheed is treated as the first and most fundamental branch of Islamic belief, studied before almost anything else.</p>
+
+      <h2>What the Word Itself Means</h2>
+
+      <p>Tawheed comes from the Arabic root <em>w-h-d</em>, and in its verb form means "to make something one" or "to single something out as one." As a term of Islamic belief, it refers to affirming that Allah is one — utterly without partner, without equal, and without division — in every sense that oneness can apply to Him. That last phrase, "in every sense," is exactly where the three-way classification comes from. Scholars of Aqeedah observed that the Qur'an addresses Allah's oneness across several distinct dimensions, not just one, and organised the study of Tawheed accordingly so that no dimension of it gets overlooked.</p>
+
+      <h2>Tawheed ar-Ruboobiyyah — The Oneness of Lordship</h2>
+
+      <div class="method-card">
+        <div class="method-name">Allah Alone Creates, Sustains, and Controls</div>
+        <div class="method-arabic">تَوْحِيدُ الرُّبُوبِيَّة</div>
+        <p class="method-desc">This is the affirmation that Allah alone is the Creator, Owner, and Sustainer of all that exists, and that He alone governs the affairs of the universe — from the movement of the stars to the fall of a single leaf. Nothing happens outside His decree, and nothing came into being except by His creation. This is the aspect of Tawheed closest to what most people mean when they casually say "belief in God," and it is the one dimension of Tawheed that even most of the Prophet's ﷺ staunchest opponents in Makkah never seriously denied.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ</div>
+        <div class="evidence-translation">"Is it not to Him alone that all creation and command belong?"</div>
+        <div class="evidence-source">Surah Al-A'raf 7:54</div>
+      </div>
+
+      <h2>Tawheed al-Uluhiyyah — The Oneness of Worship</h2>
+
+      <div class="method-card">
+        <div class="method-name">Allah Alone Deserves Worship</div>
+        <div class="method-arabic">تَوْحِيدُ الأُلُوهِيَّة</div>
+        <p class="method-desc">This is the affirmation that Allah alone deserves to be worshipped, and that every act of worship — supplication, seeking help, vowing, sacrificing, bowing, and every other act the heart or body directs toward the divine — must be directed to Him exclusively, with no created being, object, or intermediary sharing in it. This is the dimension of Tawheed that the Qur'an repeats most insistently, and it is the one that actually separates belief from disbelief in practice, because it is the one the Makkan polytheists rejected while still affirming Ruboobiyyah.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+        <div class="evidence-translation">"You alone we worship, and You alone we ask for help."</div>
+        <div class="evidence-source">Surah Al-Fatihah 1:5, recited in every unit of every prayer</div>
+      </div>
+
+      <p>It is worth pausing on how central this verse is. It is not tucked away in a rarely-read chapter — every praying Muslim repeats it at least seventeen times a day across the obligatory prayers alone, which means Tawheed al-Uluhiyyah is not simply studied once and set aside; it is renewed, out loud, multiple times daily for anyone who prays.</p>
+
+      <div class="method-card method-card--avoid">
+        <div class="method-name">A Mistake Worth Naming Directly</div>
+        <p class="method-desc">A surprisingly common misunderstanding is assuming that believing in a Creator is, on its own, the finish line of Tawheed. The Qur'an addresses this directly: the very people the Prophet ﷺ confronted in Makkah already affirmed that Allah created the heavens and the earth, sends the rain, and controls the affairs of creation — and yet the Qur'an still calls them disbelievers in Tawheed, because they directed acts of worship toward idols, ancestors, and intermediaries alongside Him. Ruboobiyyah alone was never the point of contention; Uluhiyyah was, and still is, the dimension where real Tawheed is either upheld or compromised.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَلَئِن سَأَلْتَهُم مَّن خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ لَيَقُولُنَّ اللَّهُ</div>
+        <div class="evidence-translation">"And if you ask them who created the heavens and the earth, they will surely say: Allah."</div>
+        <div class="evidence-source">Surah Al-'Ankabut 29:61 — describing the very disbelievers the Prophet ﷺ was sent to</div>
+      </div>
+
+      <h2>Tawheed al-Asma wa's-Sifaat — The Oneness of Names and Attributes</h2>
+
+      <div class="method-card">
+        <div class="method-name">Affirming Allah as He Described Himself</div>
+        <div class="method-arabic">تَوْحِيدُ الأَسْمَاءِ وَالصِّفَات</div>
+        <p class="method-desc">This is the affirmation that Allah possesses the names and attributes He described for Himself in the Qur'an and through His Messenger ﷺ, affirming their meaning fully while never likening them to the attributes of created beings and never denying or distorting them either. Allah's Hearing is real hearing, His Knowledge is real knowledge, His Mercy is real mercy — but none of it resembles the hearing, knowledge, or mercy of any creation, because He has no equal in any respect at all.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ</div>
+        <div class="evidence-translation">"There is nothing whatsoever like unto Him, and He is the All-Hearing, the All-Seeing."</div>
+        <div class="evidence-source">Surah Ash-Shura 42:11</div>
+      </div>
+
+      <p>This single verse is often treated as the master key to this entire branch of Tawheed, because it holds two truths in balance at once: Allah's attributes are affirmed as real and meaningful (He is described as All-Hearing, All-Seeing), and simultaneously nothing resembles Him in how those attributes exist. The scholars of Aqeedah distilled this balance into four errors to guard against whenever this topic is studied:</p>
+
+      <div class="method-flow">
+        <span class="unit">Tahreef — distorting the wording or meaning of an attribute</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Ta'teel — denying or negating an attribute altogether</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Tamtheel — likening an attribute to that of creation</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Takyeef — specifying "how" an attribute exists, beyond what is known</span>
+      </div>
+
+      <p>Avoiding all four at once is the entire discipline of this branch of Tawheed: affirm what Allah affirmed of Himself, in the meaning He intended, without pretending to know its exact modality, and without ever comparing it to how that same word applies to a created being.</p>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا</div>
+        <div class="evidence-translation">"And to Allah belong the most beautiful names, so call upon Him by them."</div>
+        <div class="evidence-source">Surah Al-A'raf 7:180</div>
+      </div>
+
+      <h2>Why the Three Cannot Be Separated</h2>
+
+      <p>A faa'idah worth holding onto: these three types are not three separate, optional beliefs a person can pick and choose among — they are three faces of one single reality, and a defect in any one of them is a defect in Tawheed as a whole, regardless of how solid the other two appear. A person who affirms Ruboobiyyah and Asma wa's-Sifaat perfectly but directs worship toward a grave or an intermediary has still fallen into shirk, because Uluhiyyah failed. A person who worships Allah alone correctly but distorts His attributes into resembling creation has still fallen into error, because Asma wa's-Sifaat failed. True Tawheed requires all three to hold together at once, which is exactly why the Qur'an addresses all three repeatedly rather than treating one as sufficient on its own.</p>
+
+      <h2>A Brief Note on How Scholars Frame This</h2>
+
+      <p>Most contemporary teaching of Aqeedah presents Tawheed through this three-part division — Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat — and it is the framework used throughout this article because it is the clearest and most widely taught today. It is worth knowing, though, that other respected scholars across Islamic history have organised the same underlying meanings slightly differently, for instance grouping Ruboobiyyah together with Asma wa's-Sifaat as "Tawheed of knowledge and affirmation" and treating Uluhiyyah separately as "Tawheed of intent and seeking." The content being affirmed is identical either way; what differs is only the shape of the classroom shelf the scholars chose to organise it on.</p>
+
+      <h2>A Closing Counsel</h2>
+
+      <p>Tawheed is not a topic to study once and move past. It is the foundation every other act of worship stands on, which is why the scholars placed it first in the study of Islamic belief and why the Qur'an returns to it on nearly every page. Understanding it properly — not as a vague sense that God exists, but as a precise affirmation of His unique Lordship, His exclusive right to worship, and His unmatched names and attributes — is the beginning of everything else a Muslim builds their life upon.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a topic that occupies entire books of Aqeedah, and is no substitute for studying directly under a qualified teacher. If you notice an error, we welcome correction — write to us through the app.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study Aqeedah in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Aqeedah and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/features.html">Features</a>
+        <a href="/disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>

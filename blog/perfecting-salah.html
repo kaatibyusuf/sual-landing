@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Perfect Way to Observe Salah | Sual Blog — سُؤَال</title>
-  <meta name="description" content="A clear, sourced guide to praying salah the way the Prophet ﷺ taught — its conditions, its exact method, and what separates a valid prayer from a perfected one." />
+  <title>What Is Tawheed? The Three Foundations of Islamic Monotheism | Sual Blog — سُؤَال</title>
+  <meta name="description" content="A deep, sourced walk through Tawheed — what it means, why every prophet was sent with the same message, and the three types scholars use to explain it: Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -127,6 +127,32 @@
     .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
     .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
 
+    /* ── METHOD CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
     .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
     .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
 
@@ -200,70 +226,122 @@
 
     <a href="/blog.html" class="article-back">← Back to Blog</a>
 
-    <span class="article-cat">Fiqh</span>
+    <span class="article-cat">Aqeedah</span>
 
-    <h1 class="article-title">The Perfect Way to Observe Salah</h1>
+    <h1 class="article-title">What Is Tawheed? The Three Foundations of Islamic Monotheism</h1>
 
     <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
 
     <div class="article-body">
 
-      <p>Salah is the first act the Prophet ﷺ said would be reckoned on the Day of Judgment, and he warned that a person can stand through an entire prayer and walk away with only a fraction of its reward recorded, simply because of how it was performed. Getting the movements technically correct is the beginning, not the end. What follows is the method the Prophet ﷺ taught, and the difference between a prayer that is merely valid and one that is truly perfected.</p>
-
-      <h2>Before the Prayer: The Five Conditions</h2>
-
-      <p>A valid salah rests on five conditions that must be met before the first takbir is said:</p>
-
-      <ul>
-        <li><strong>Purification</strong> — freedom from both minor impurity, removed by wudu, and major impurity, removed by ghusl where applicable.</li>
-        <li><strong>Entering the prescribed time</strong> — each of the five prayers has its own window, and praying before that window opens is not valid.</li>
-        <li><strong>Facing the qiblah</strong> — the direction of the Ka'bah in Makkah, except in specific situations of genuine inability, such as certain travel circumstances.</li>
-        <li><strong>Covering the awrah</strong> — the parts of the body the Shariah requires to be covered during prayer, which differ for men and women.</li>
-        <li><strong>The intention (niyyah)</strong> — a decision of the heart to perform this specific prayer, requiring no spoken formula.</li>
-      </ul>
-
-      <h2>The Method: Praying As the Prophet ﷺ Prayed</h2>
-
-      <p>The clearest instruction on how to pray is the Prophet's ﷺ own words to the Companions:</p>
+      <p>If a single word had to summarise the entire message that every prophet, from Adam to Muhammad ﷺ, was sent to deliver, that word would be Tawheed. It is not simply "belief in one God" in the vague sense many assume — it is a precise, structured concept with real content, and misunderstanding any part of it is precisely how entire nations in the Qur'an fell into shirk while still, in their own minds, believing in a Creator. This article walks through what Tawheed actually means, why scholars break it into three distinct types, and why that breakdown matters far more than it might first appear.</p>
 
       <div class="evidence">
-        <p class="evidence-arabic">صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي</p>
-        <p class="evidence-translation">"Pray as you have seen me praying."</p>
-        <p class="evidence-source">Sahih al-Bukhari 631</p>
+        <div class="evidence-arabic">وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ إِلَّا نُوحِي إِلَيْهِ أَنَّهُ لَا إِلٰهَ إِلَّا أَنَا فَاعْبُدُونِ</div>
+        <div class="evidence-translation">"We did not send any messenger before you without revealing to him: there is no god but Me, so worship Me."</div>
+        <div class="evidence-source">Surah Al-Anbiya 21:25</div>
       </div>
 
-      <p>Following the descriptions preserved by the Companions, the method proceeds as follows:</p>
+      <p>Every prophet sent to every nation carried this same core message. Details of law changed from one prophet to the next — what was permitted, what rituals were prescribed, what a community's specific obligations were — but the foundation beneath all of it never changed. This is why Tawheed is treated as the first and most fundamental branch of Islamic belief, studied before almost anything else.</p>
 
-      <ol>
-        <li><strong>Takbir al-Ihram.</strong> Raise the hands to shoulder or ear level and say "Allahu Akbar," entering the state of prayer, after which speaking of worldly matters or unnecessary movement is no longer permitted.</li>
-        <li><strong>Standing (Qiyam) and Recitation.</strong> Recite Surah al-Fatihah, which is obligatory in every unit of prayer, followed by another portion of the Quran in the first two units of most prayers.</li>
-        <li><strong>Bowing (Ruku').</strong> Say "Allahu Akbar" while bending so the back is level and the hands rest on the knees, then say "Subhana Rabbiyal-Azim" (Glory be to my Lord, the Magnificent) at least three times.</li>
-        <li><strong>Rising from Ruku'.</strong> Stand fully upright again, saying "Sami Allahu liman hamidah" (Allah hears whoever praises Him) while rising, then "Rabbana wa lakal-hamd" (Our Lord, to You belongs all praise) once upright, pausing briefly before the next movement.</li>
-        <li><strong>Prostration (Sujud).</strong> Say "Allahu Akbar" while going down, placing the forehead, nose, both palms, both knees, and the toes of both feet on the ground, then say "Subhana Rabbiyal-A'la" (Glory be to my Lord, the Most High) at least three times.</li>
-        <li><strong>Sitting Between the Two Prostrations.</strong> Rise briefly to a sitting position, saying "Rabbighfir li" (My Lord, forgive me), before returning to a second prostration identical to the first.</li>
-        <li><strong>Repeating the Cycle.</strong> This sequence of standing, bowing, and two prostrations constitutes one unit (rak'ah); the prayer continues for the number of units prescribed for that particular prayer.</li>
-        <li><strong>The Tashahhud.</strong> After the second unit, and again at the final unit, sit and recite the testimony of faith, followed at the final sitting by the salutation upon the Prophet ﷺ (as-Salatu ala an-Nabi).</li>
-        <li><strong>The Tasleem.</strong> Conclude by turning the head to the right saying "As-salamu alaykum wa rahmatullah," then to the left with the same words, exiting the state of prayer.</li>
-      </ol>
+      <h2>What the Word Itself Means</h2>
 
-      <h2>What Separates a Valid Prayer from a Perfected One</h2>
+      <p>Tawheed comes from the Arabic root <em>w-h-d</em>, and in its verb form means "to make something one" or "to single something out as one." As a term of Islamic belief, it refers to affirming that Allah is one — utterly without partner, without equal, and without division — in every sense that oneness can apply to Him. That last phrase, "in every sense," is exactly where the three-way classification comes from. Scholars of Aqeedah observed that the Qur'an addresses Allah's oneness across several distinct dimensions, not just one, and organised the study of Tawheed accordingly so that no dimension of it gets overlooked.</p>
 
-      <p>A man once came to the Prophet ﷺ, prayed quickly, and greeted him. The Prophet ﷺ told him three times, "Go back and pray, for you have not prayed," until the man admitted he did not know what he had done wrong and asked to be taught. The Prophet ﷺ then described the very sequence above, emphasising one requirement that the man's rushed prayer had violated entirely: tuma'ninah, tranquil stillness in every single position, holding each posture until the body is genuinely settled before moving to the next. The hadith is recorded at length in Sahih al-Bukhari and Sunan Abu Dawud, and it is the single clearest textual proof that speed and mechanical correctness are not enough — the prayer must be inhabited, not merely completed.</p>
+      <h2>Tawheed ar-Ruboobiyyah — The Oneness of Lordship</h2>
 
-      <p>Elsewhere, the Prophet ﷺ warned sharply against the opposite failing, comparing a rushed prostration to the pecking of a crow, and forbade praying in the manner of a person who barely touches the ground before rising again. Between these two hadiths sits the essential lesson: every transition in salah — rising, bowing, prostrating, sitting — must be given its full, settled time, neither dragged out theatrically nor clipped short for the sake of finishing quickly.</p>
+      <div class="method-card">
+        <div class="method-name">Allah Alone Creates, Sustains, and Controls</div>
+        <div class="method-arabic">تَوْحِيدُ الرُّبُوبِيَّة</div>
+        <p class="method-desc">This is the affirmation that Allah alone is the Creator, Owner, and Sustainer of all that exists, and that He alone governs the affairs of the universe — from the movement of the stars to the fall of a single leaf. Nothing happens outside His decree, and nothing came into being except by His creation. This is the aspect of Tawheed closest to what most people mean when they casually say "belief in God," and it is the one dimension of Tawheed that even most of the Prophet's ﷺ staunchest opponents in Makkah never seriously denied.</p>
+      </div>
 
-      <h2>Perfecting the Heart, Not Only the Body</h2>
+      <div class="evidence">
+        <div class="evidence-arabic">أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ</div>
+        <div class="evidence-translation">"Is it not to Him alone that all creation and command belong?"</div>
+        <div class="evidence-source">Surah Al-A'raf 7:54</div>
+      </div>
 
-      <p>Beyond the physical stillness of tuma'ninah lies khushu', the presence and humility of the heart throughout the prayer. The scholars describe several practical means of cultivating it: understanding the meaning of what is being recited rather than reciting by rote alone, remembering that one stands directly before Allah and is being watched, reflecting briefly before each prayer on what is being said in each position, and removing avoidable distractions — a ringing phone, a cluttered prayer space, rushing in at the very last moment before the time expires. The Prophet ﷺ himself would sometimes weep during his prayer from the weight of what he recited, and the early generations described the salah of the sincere believer as the one moment of the day when the rest of the world genuinely falls away.</p>
+      <h2>Tawheed al-Uluhiyyah — The Oneness of Worship</h2>
+
+      <div class="method-card">
+        <div class="method-name">Allah Alone Deserves Worship</div>
+        <div class="method-arabic">تَوْحِيدُ الأُلُوهِيَّة</div>
+        <p class="method-desc">This is the affirmation that Allah alone deserves to be worshipped, and that every act of worship — supplication, seeking help, vowing, sacrificing, bowing, and every other act the heart or body directs toward the divine — must be directed to Him exclusively, with no created being, object, or intermediary sharing in it. This is the dimension of Tawheed that the Qur'an repeats most insistently, and it is the one that actually separates belief from disbelief in practice, because it is the one the Makkan polytheists rejected while still affirming Ruboobiyyah.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+        <div class="evidence-translation">"You alone we worship, and You alone we ask for help."</div>
+        <div class="evidence-source">Surah Al-Fatihah 1:5, recited in every unit of every prayer</div>
+      </div>
+
+      <p>It is worth pausing on how central this verse is. It is not tucked away in a rarely-read chapter — every praying Muslim repeats it at least seventeen times a day across the obligatory prayers alone, which means Tawheed al-Uluhiyyah is not simply studied once and set aside; it is renewed, out loud, multiple times daily for anyone who prays.</p>
+
+      <div class="method-card method-card--avoid">
+        <div class="method-name">A Mistake Worth Naming Directly</div>
+        <p class="method-desc">A surprisingly common misunderstanding is assuming that believing in a Creator is, on its own, the finish line of Tawheed. The Qur'an addresses this directly: the very people the Prophet ﷺ confronted in Makkah already affirmed that Allah created the heavens and the earth, sends the rain, and controls the affairs of creation — and yet the Qur'an still calls them disbelievers in Tawheed, because they directed acts of worship toward idols, ancestors, and intermediaries alongside Him. Ruboobiyyah alone was never the point of contention; Uluhiyyah was, and still is, the dimension where real Tawheed is either upheld or compromised.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَلَئِن سَأَلْتَهُم مَّن خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ لَيَقُولُنَّ اللَّهُ</div>
+        <div class="evidence-translation">"And if you ask them who created the heavens and the earth, they will surely say: Allah."</div>
+        <div class="evidence-source">Surah Al-'Ankabut 29:61 — describing the very disbelievers the Prophet ﷺ was sent to</div>
+      </div>
+
+      <h2>Tawheed al-Asma wa's-Sifaat — The Oneness of Names and Attributes</h2>
+
+      <div class="method-card">
+        <div class="method-name">Affirming Allah as He Described Himself</div>
+        <div class="method-arabic">تَوْحِيدُ الأَسْمَاءِ وَالصِّفَات</div>
+        <p class="method-desc">This is the affirmation that Allah possesses the names and attributes He described for Himself in the Qur'an and through His Messenger ﷺ, affirming their meaning fully while never likening them to the attributes of created beings and never denying or distorting them either. Allah's Hearing is real hearing, His Knowledge is real knowledge, His Mercy is real mercy — but none of it resembles the hearing, knowledge, or mercy of any creation, because He has no equal in any respect at all.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ</div>
+        <div class="evidence-translation">"There is nothing whatsoever like unto Him, and He is the All-Hearing, the All-Seeing."</div>
+        <div class="evidence-source">Surah Ash-Shura 42:11</div>
+      </div>
+
+      <p>This single verse is often treated as the master key to this entire branch of Tawheed, because it holds two truths in balance at once: Allah's attributes are affirmed as real and meaningful (He is described as All-Hearing, All-Seeing), and simultaneously nothing resembles Him in how those attributes exist. The scholars of Aqeedah distilled this balance into four errors to guard against whenever this topic is studied:</p>
+
+      <div class="method-flow">
+        <span class="unit">Tahreef — distorting the wording or meaning of an attribute</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Ta'teel — denying or negating an attribute altogether</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Tamtheel — likening an attribute to that of creation</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Takyeef — specifying "how" an attribute exists, beyond what is known</span>
+      </div>
+
+      <p>Avoiding all four at once is the entire discipline of this branch of Tawheed: affirm what Allah affirmed of Himself, in the meaning He intended, without pretending to know its exact modality, and without ever comparing it to how that same word applies to a created being.</p>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا</div>
+        <div class="evidence-translation">"And to Allah belong the most beautiful names, so call upon Him by them."</div>
+        <div class="evidence-source">Surah Al-A'raf 7:180</div>
+      </div>
+
+      <h2>Why the Three Cannot Be Separated</h2>
+
+      <p>A faa'idah worth holding onto: these three types are not three separate, optional beliefs a person can pick and choose among — they are three faces of one single reality, and a defect in any one of them is a defect in Tawheed as a whole, regardless of how solid the other two appear. A person who affirms Ruboobiyyah and Asma wa's-Sifaat perfectly but directs worship toward a grave or an intermediary has still fallen into shirk, because Uluhiyyah failed. A person who worships Allah alone correctly but distorts His attributes into resembling creation has still fallen into error, because Asma wa's-Sifaat failed. True Tawheed requires all three to hold together at once, which is exactly why the Qur'an addresses all three repeatedly rather than treating one as sufficient on its own.</p>
+
+      <h2>A Brief Note on How Scholars Frame This</h2>
+
+      <p>Most contemporary teaching of Aqeedah presents Tawheed through this three-part division — Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat — and it is the framework used throughout this article because it is the clearest and most widely taught today. It is worth knowing, though, that other respected scholars across Islamic history have organised the same underlying meanings slightly differently, for instance grouping Ruboobiyyah together with Asma wa's-Sifaat as "Tawheed of knowledge and affirmation" and treating Uluhiyyah separately as "Tawheed of intent and seeking." The content being affirmed is identical either way; what differs is only the shape of the classroom shelf the scholars chose to organise it on.</p>
 
       <h2>A Closing Counsel</h2>
 
-      <p>Perfecting salah is not a single achievement reached once and then maintained automatically; it is renewed prayer by prayer, position by position. Learn the method precisely, hold every posture with genuine stillness rather than racing through it, and bring the heart along with the body into every rak'ah. The difference between a prayer that merely fulfils the obligation and one that transforms the person praying it is almost always found in these details — not in the words alone, but in the presence behind them.</p>
+      <p>Tawheed is not a topic to study once and move past. It is the foundation every other act of worship stands on, which is why the scholars placed it first in the study of Islamic belief and why the Qur'an returns to it on nearly every page. Understanding it properly — not as a vague sense that God exists, but as a precise affirmation of His unique Lordship, His exclusive right to worship, and His unmatched names and attributes — is the beginning of everything else a Muslim builds their life upon.</p>
 
     </div>
 
     <div class="article-footer">
-      <p class="article-footer-note">And Allah knows best. This article summarises the essentials and is no substitute for learning the practical details of salah from a qualified teacher. If you notice an error, we welcome correction — write to us through the app.</p>
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a topic that occupies entire books of Aqeedah, and is no substitute for studying directly under a qualified teacher. If you notice an error, we welcome correction — write to us through the app.</p>
       <a href="/blog.html" class="article-back">← Back to Blog</a>
     </div>
 
@@ -271,8 +349,8 @@
 
   <div class="cta-section">
     <span class="tag">Go Deeper</span>
-    <h2 class="cta-title">Study Fiqh in the app</h2>
-    <p class="cta-sub">Levelled, sourced Q&amp;A in Fiqh and six other disciplines, with quizzes to test your understanding.</p>
+    <h2 class="cta-title">Study Aqeedah in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Aqeedah and six other disciplines, with quizzes to test your understanding.</p>
     <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
   </div>
 
