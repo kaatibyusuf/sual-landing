@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fourth Hadith of An-Nawawi's Forty: Qadar and the Stages of Creation | Sual Blog — سُؤَال</title>
+  <meta name="description" content="A clear, sourced explanation of the fourth hadith of Arba'een an-Nawawiyyah — the stages of creation in the womb, the four decreed matters, and the warning of the final deed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/features.html" onclick="closeMenu()">Features</a>
+    <a href="/disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Aqeedah</span>
+
+    <h1 class="article-title">The Fourth Hadith of An-Nawawi's Forty: Qadar and the Stages of Creation</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>Imam an-Nawawi placed this hadith fourth in his famous collection for good reason. Where the first three hadiths establish the foundations of the religion — intention, the pillars of Islam and Iman, and the reality of Ihsan — the fourth turns to a matter that unsettles many hearts: the decree that precedes a person's very existence, written before the first breath is drawn. It is narrated on the authority of Abdullah ibn Mas'ud, one of the earliest companions and among the most trusted transmitters of the Prophet's ﷺ words, and both al-Bukhari and Muslim recorded it in their collections.</p>
+
+      <h2>The Text of the Hadith</h2>
+
+      <div class="evidence">
+        <p class="evidence-arabic">عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: حَدَّثَنَا رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَهُوَ الصَّادِقُ المَصْدُوقُ: «إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا نُطْفَةً، ثُمَّ يَكُونُ عَلَقَةً مِثْلَ ذَلِكَ، ثُمَّ يَكُونُ مُضْغَةً مِثْلَ ذَلِكَ، ثُمَّ يُرْسَلُ إِلَيْهِ المَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ، وَيُؤْمَرُ بِأَرْبَعِ كَلِمَاتٍ: بِكَتْبِ رِزْقِهِ، وَأَجَلِهِ، وَعَمَلِهِ، وَشَقِيٌّ أَوْ سَعِيدٌ. فَوَاللَّهِ الَّذِي لَا إِلٰهَ غَيْرُهُ، إِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ الجَنَّةِ، حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ، فَيَسْبِقُ عَلَيْهِ كِتَابُهُ، فَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ فَيَدْخُلُهَا، وَإِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ، حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ، فَيَسْبِقُ عَلَيْهِ كِتَابُهُ، فَيَعْمَلُ بِعَمَلِ أَهْلِ الجَنَّةِ فَيَدْخُلُهَا»</p>
+        <p class="evidence-translation">On the authority of Abdullah ibn Mas'ud, who said: The Messenger of Allah ﷺ, the truthful, the one who is believed, narrated to us: "Verily, the creation of each one of you is gathered in his mother's womb for forty days as a drop, then he is a clinging clot for a like period, then he is a morsel of flesh for a like period. Then the angel is sent to him and breathes the soul into him, and is commanded with four matters: to write his provision, his lifespan, his deeds, and whether he will be among the wretched or the fortunate. By Allah, other than Whom there is no god, one of you may do the deeds of the people of Paradise until there is nothing between him and it but an arm's length, and then what has been written overtakes him, and he does the deeds of the people of the Fire and enters it. And one of you may do the deeds of the people of the Fire until there is nothing between him and it but an arm's length, and then what has been written overtakes him, and he does the deeds of the people of Paradise and enters it."</p>
+        <p class="evidence-source">Sahih al-Bukhari 6594, Sahih Muslim 2643</p>
+      </div>
+
+      <h2>The Three Forty-Day Stages</h2>
+
+      <p>The hadith describes the embryo passing through three stages of forty days each, totalling one hundred and twenty days before the soul is breathed in. The first is nutfah, a drop, referring to the union of the male and female fluids at conception. The second is alaqah, which carries the dual sense of a clinging clot and something resembling a leech, an apt description of the embryo's appearance and its attachment to the uterine wall at this stage. The third is mudghah, a chewed morsel of flesh, describing the somite-segmented appearance of the developing embryo.</p>
+
+      <p>Scholars of tafsir and hadith have long noted how precisely these terms match the visible stages of early embryology, centuries before any instrument existed to observe them. Ibn al-Qayyim and others treated this correspondence as one of the signs of the Prophet's ﷺ truthfulness, since no one in seventh-century Arabia could have described these stages from direct observation. Whatever conclusions one draws from the parallel, the primary lesson of the hadith is theological rather than embryological: a human being's formation, from its very first moment, is under the direct planning and decree of Allah.</p>
+
+      <h2>The Four Decreed Matters</h2>
+
+      <p>At the close of one hundred and twenty days, an angel is sent to breathe the soul into the fetus, and at that moment four matters are written: his provision (rizq), his lifespan (ajal), his deeds (amal), and whether he will be among the wretched or the fortunate (shaqiyy aw sa'eed). These four encompass the whole of a person's worldly and eternal affairs. Rizq covers sustenance in every form, not only wealth but health, family, and opportunity. Ajal fixes the precise moment of death, a matter no soul can hasten or delay. Amal refers to the deeds a person will perform throughout their life. And the fourth, whether one is of the people of felicity or wretchedness, refers to their final destination, Paradise or the Fire.</p>
+
+      <p>This is qadar, one of the six pillars of Iman, and this hadith is among the clearest textual proofs for it. Allah's knowledge of a person's entire life precedes their birth, yet the scholars of Sunni Islam have always paired this belief with an equally firm insistence that human beings possess real choice and are genuinely responsible for their actions. The decree is not a license for fatalism; a person does not know what has been written for them and is commanded to strive as though their efforts determine the outcome, because in the manner Allah has established, they do.</p>
+
+      <h2>The Warning of the Final Deed</h2>
+
+      <p>The hadith closes with its most piercing image: a person may live a life of visible righteousness, so close to Paradise that only an arm's length separates them from it, and yet what was written overtakes them and they end their life among the people of the Fire. And the reverse is equally true — a person may spend a lifetime in open sin, an arm's length from the Fire, and yet what was written overtakes them and they die upon guidance, entering Paradise. This teaching is the basis of the concept of husn al-khatimah, a good ending, which the scholars considered among the greatest concerns a believer should carry.</p>
+
+      <p>The purpose of this warning is neither despair nor complacency. It is not despair, because no sinner should ever conclude that their end is sealed against them; the door of repentance remains open until the final breath. And it is not complacency, because no person of apparent righteousness should feel secure in their state, for the heart can turn, and turn suddenly. The Prophet ﷺ himself would supplicate, "O Turner of hearts, keep our hearts firm upon Your religion," and Ibn Rajab al-Hanbali wrote that this hadith alone should be enough to keep a servant in a state of constant fear and hope together, never resting on past deeds nor giving up on account of past sins.</p>
+
+      <h2>Reconciling Decree and Responsibility</h2>
+
+      <p>A question naturally follows: if the outcome is already written, what is the purpose of striving? The scholars answered this with a principle repeated across the books of aqeedah — the decree is unseen, and a servant is only ever addressed by the visible command, not by the hidden decree. No one is permitted to abandon prayer or good conduct on the claim that their fate is fixed, because they do not know their fate; they know only what they have been commanded, which is to obey, to fear falling away, and to hope for a good end. Umar ibn al-Khattab, may Allah be pleased with him, is reported to have said that he feared for the sudden turning of the heart more than he feared any enemy, precisely because of hadiths such as this one.</p>
+
+      <h2>A Closing Counsel</h2>
+
+      <p>This hadith should not leave a believer anxious about a fate they cannot know, but attentive to a heart they must guard. Increase in supplication for steadfastness, keep company that strengthens faith rather than erodes it, and never look upon another person's sin with certainty about their ending, nor upon your own righteousness with certainty about yours. The affair belongs to Allah, before and after, and the response He asks of His servants is simply to keep striving, keep fearing, and keep hoping, until the matter is settled.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials and is no substitute for studying the hadith with a qualified teacher. If you notice an error, we welcome correction — write to us through the app.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study the Forty Hadith in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A across Aqeedah, Fiqh, Seerah, and more, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/features.html">Features</a>
+        <a href="/disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>
