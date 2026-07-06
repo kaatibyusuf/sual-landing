@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Are the Salaf? The Three Generations the Prophet ﷺ Named Best | Sual Blog · سُؤَال</title>
+  <meta name="description" content="A deep, sourced walk through who the Salaf actually are: the hadith that names three specific generations as the best of this Ummah, who counts within each one, and why the term carries weight far beyond a modern label." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/Features.html" onclick="closeMenu()">Features</a>
+    <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Aqeedah</span>
+
+    <h1 class="article-title">Who Are the Salaf?</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>The word "Salaf" shows up constantly in Islamic conversation, attached to phrases like "Salafi," "the Salafi methodology," or "the way of the Salaf," often without much explanation of what the word is actually pointing to. It is not a vague compliment or an abstract mood. It refers to a specific, defined group of people, spread across three identifiable generations, whom the Prophet ﷺ himself singled out by name as the best generations this community would ever produce. Understanding exactly who they are, and why the Prophet ﷺ ranked them this way, clears up a term that gets used loosely far more often than it gets explained properly.</p>
+
+      <h2>What the Word Means Linguistically</h2>
+      <p>Salaf, from the Arabic root س ل ف, means "that which has preceded" or "predecessors." Its natural opposite in the language is khalaf, "those who come after." As-Salaf as-Salih, "the Righteous Predecessors," is the fuller phrase most often used in classical texts, and it refers specifically to the earliest, most virtuous generations of this Ummah rather than to predecessors in any general or vague sense. The word carries a built-in claim about time: whoever is described as Salaf came first, close to the source, before the passage of centuries introduced distance between a person and the era of revelation itself.</p>
+
+      <h2>The Hadith That Defines the Term Precisely</h2>
+      <div class="evidence">
+        <div class="evidence-arabic">خَيْرُ النَّاسِ قَرْنِي ثُمَّ الَّذِينَ يَلُونَهُمْ ثُمَّ الَّذِينَ يَلُونَهُمْ</div>
+        <div class="evidence-translation">"The best of people are my generation, then those who follow them, then those who follow them."</div>
+        <div class="evidence-source">Sahih al-Bukhari and Sahih Muslim, narrated by 'Abdullah ibn Mas'ud</div>
+      </div>
+      <p>This single narration is the textual foundation for everything the term Salaf describes. The Prophet ﷺ did not simply praise the general idea of righteousness across history; he specifically ranked three consecutive generations above every generation that would come after them, in his own words, without ambiguity about which centuries he meant. Scholars built the entire concept of "the three best generations" directly on the wording of this hadith, since it names exactly three groups in sequence: his own generation, the generation that followed it, and the generation that followed that one.</p>
+
+      <h2>The Three Generations, One at a Time</h2>
+
+      <div class="method-card">
+        <div class="method-name">The Sahabah: The Companions</div>
+        <div class="method-arabic">الصَّحَابَة</div>
+        <p class="method-desc">A Sahabi, in the widely accepted definition preserved by scholars such as Ibn Hajar al-'Asqalani, is anyone who met the Prophet ﷺ while believing in him, even briefly, and died as a Muslim. This includes towering figures remembered by name across history, and it includes countless others whose individual names never survived in the historical record at all, since the total number of Companions by the time of the Prophet's ﷺ death is generally thought to have run into the tens of thousands, drawn from across the Arabian Peninsula and beyond. What unites all of them, famous or unnamed, is direct, personal contact with the Prophet ﷺ himself: they heard the Qur'an as it was still being revealed, watched the Sunnah being lived in real time, and carried that first-hand experience forward into everything they later taught.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ وَالَّذِينَ اتَّبَعُوهُم بِإِحْسَانٍ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ</div>
+        <div class="evidence-translation">"The first forerunners among the Muhajirun and the Ansar, and those who followed them in excellence, Allah is pleased with them and they are pleased with Him."</div>
+        <div class="evidence-source">Surah At-Tawbah 9:100</div>
+      </div>
+
+      <div class="method-card">
+        <div class="method-name">The Tabi'un: The Successors</div>
+        <div class="method-arabic">التَّابِعُون</div>
+        <p class="method-desc">A Tabi'i is someone who met at least one Companion while believing, without ever meeting the Prophet ﷺ himself, and died as a Muslim. This generation inherited the Sunnah at only one remove from its living source, taught directly by people who had themselves sat with the Prophet ﷺ. Figures such as Sa'id ibn al-Musayyib, Al-Hasan al-Basri, and Muhammad ibn Sirin belong to this generation, and much of the earliest systematic transmission of hadith, tafsir, and legal reasoning passed through their hands before it was written down in the compilations later generations would come to rely on.</p>
+      </div>
+
+      <div class="method-card method-card--note">
+        <div class="method-name">The Taba' at-Tabi'in: The Successors of the Successors</div>
+        <div class="method-arabic">تَابِعُو التَّابِعِين</div>
+        <p class="method-desc">This third generation met at least one Tabi'i while believing, without meeting any Companion directly. By this era, the great early schools of Islamic jurisprudence were beginning to take shape, and several of the imams whose names are still studied today lived across the edges of this generation, some clearly within it and others closer to its final years depending on precisely when they were born and whom they were able to study under. It was this generation that carried the accumulated teaching of the previous two forward into the more formally organised scholarship that would define the following centuries.</p>
+      </div>
+
+      <h3>Not All Companions Held Identical Rank</h3>
+      <p>Even within the single generation of the Sahabah, scholars recognise real gradations of rank rather than treating every Companion as occupying an identical status. The earliest to accept Islam are given particular distinction, as are those who fought at Badr, the first and most decisive of the Prophet's ﷺ military engagements, and those present at the Pledge under the Tree at Hudaybiyyah, a moment the Qur'an itself singles out for praise. None of this diminishes any other Companion's standing; it simply reflects that this generation, though united by direct contact with the Prophet ﷺ, was not internally flat, and classical scholarship on the virtues of the Companions spends considerable attention mapping exactly these distinctions.</p>
+
+      <h3>A Companion the Prophet ﷺ Praised Without Ever Meeting</h3>
+      <p>Among the Tabi'un, one figure is worth naming specifically because of how strikingly he is described in an authentic hadith despite never once meeting the Prophet ﷺ in person. Uwais al-Qarani, a man from Yemen, is described by the Prophet ﷺ in a narration preserved by Muslim as someone who would come to hold such standing with Allah that, were he to swear an oath in Allah's name regarding something, it would be fulfilled. The Prophet ﷺ instructed 'Umar ibn al-Khattab, if he ever encountered this man, to ask him to pray for his forgiveness. 'Umar later did exactly this during Uwais's lifetime, seeking him out specifically because of what the Prophet ﷺ had said about him years earlier. This single account illustrates something important about the Tabi'un as a generation: their virtue was not merely inherited by proximity in time, but recognised, in at least this remarkable case, directly by the Prophet ﷺ himself in advance.</p>
+
+      <h2>How the Three Generations Became a Standard for Evaluating New Practices</h2>
+      <p>Beyond simple historical respect, later scholars developed a practical methodological use for the concept of the Salaf: treating the recorded belief and practice of these three generations as a benchmark against which later innovations in religious matters could be measured. The underlying logic is straightforward. If a particular practice or belief presented as part of the religion cannot be traced, in any form, to the Prophet ﷺ or to the collective understanding and practice of the three generations that followed him, its claim to being an authentic part of the religion becomes considerably harder to sustain, precisely because it would mean this supposedly essential matter escaped the notice and practice of the very people closest to the source of revelation. This is not a claim that the Salaf covered every conceivable question later centuries would face, since genuinely new circumstances do arise. It is, rather, a standard applied specifically to matters of core belief and worship, where the argument runs that anything truly fundamental to the religion would already be visible somewhere in the practice of these earliest, best-informed generations.</p>
+
+
+      <p>This is one of the very few places in the entire body of hadith where the Prophet ﷺ made an explicit, ranked judgement about specific future generations rather than speaking only in general terms about righteousness or piety. Scholars commenting on this hadith point to several converging reasons behind the ranking. These generations stood closest to the direct source of revelation, with the least possible distance, in people and in time, between themselves and the Qur'an's revelation and the Prophet's ﷺ own explanation of it. Their transmission of the Sunnah passed through the fewest intermediaries, which meant the smallest realistic chance of error or distortion creeping into what was preserved. Their practice largely predated the widespread theological splintering and innovation that later centuries would increasingly have to contend with. None of this means later generations produced no scholars of towering ability, since Islamic history is full of extraordinary later figures. It means that these three generations, taken together, occupy a uniquely privileged position that the Prophet ﷺ himself identified, not one later scholars assigned to them on their own initiative.</p>
+
+      <h2>More Than a Historical Label</h2>
+      <p>Because of this prophetic ranking, "the Salaf" carries weight beyond simple historical description. The phrase "manhaj as-Salaf," the methodology of the Salaf, refers to approaching matters of belief and practice the way these early generations approached them, on the reasoning that a community of independent scholars this large, spread across such wide geography, arriving at shared understanding on core matters of belief without any centralised coordination, represents strong evidence of having gotten those matters right. Some later scholars also connect this same idea to a phrase found in certain versions of a well-known hadith describing the divisions that would eventually appear within this Ummah, in which the saved group is described as being "upon what I and my Companions are upon." Hadith scholars have discussed the precise strength of this particular wording at some length, and a careful student should know that its authenticity is a matter of scholarly discussion rather than something to treat as settled beyond question. Even without leaning on that specific and debated wording, however, the core three-generation hadith on its own, found in both Bukhara and Muslim without dispute over its authenticity, is more than sufficient to establish why these generations are treated as a reference point of real authority.</p>
+
+      <h2>A Common Misunderstanding Worth Correcting</h2>
+      <div class="method-card method-card--avoid">
+        <div class="method-name">The Salaf Are Not a Modern Group's Private Property</div>
+        <p class="method-desc">In contemporary conversation, "Salafi" is often used as the name of a specific modern movement or trend, and this usage sometimes leads people to assume "the Salaf" themselves must therefore be some narrow, modern category tied to that movement. This gets the history backwards. The three generations described in this article existed many centuries before any modern group adopted the label, and scholars across every major school of Islamic thought throughout history, regardless of what modern name they might or might not identify with today, have generally held these same three generations in the same high esteem, precisely because that esteem rests on a hadith of the Prophet ﷺ rather than on the preferences of any later movement. Respecting the Salaf as the Prophet ﷺ described them is not the exclusive property of any single modern label.</p>
+      </div>
+
+      <h2>Roughly How Long This Era Lasted</h2>
+      <p>Because generations overlap rather than switching cleanly on a fixed calendar date, no single year marks the precise end of the era of the Salaf. As a rough span, however, the three generations together stretch from the Prophet's ﷺ own lifetime in the early seventh century CE through approximately the end of the third century after the Hijrah, a period commonly estimated at around three hundred years in total. By the close of this window, the major compilations of hadith were being assembled, the primary schools of jurisprudence had taken clear shape, and the direct, generation-by-generation chain back to the Prophet ﷺ described in the hadith above had run its course.</p>
+
+      <h2>A Closing Counsel</h2>
+      <p>Knowing precisely who the Salaf are is not a matter of historical trivia. It is knowing exactly which generations the Prophet ﷺ himself, without ambiguity, identified as the best this Ummah would ever produce, and understanding why that ranking rests on proximity to revelation rather than on the passage of time alone. Whatever a person's familiarity with modern labels attached to this word, the three generations it actually describes, the Companions, the Successors, and the Successors of the Successors, remain a shared point of reference across the whole of Islamic scholarship, resting on nothing more complicated than a hadith recorded in the two most rigorously verified collections this Ummah possesses.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a topic scholars have written extensively on and is no substitute for studying it directly under a qualified teacher. If you notice an error, please write to us through the app to let us know.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study Aqeedah in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Aqeedah and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/Features.html">Features</a>
+        <a href="/Disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال · Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>

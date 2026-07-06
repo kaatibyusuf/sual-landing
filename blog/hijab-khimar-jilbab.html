@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hijab, Khimar, and Jilbab: What Each Word Actually Means | Sual Blog · سُؤَال</title>
+  <meta name="description" content="A long, sourced walk through three words modern English has flattened into one: what hijab, khimar, and jilbab each meant classically, what the Qur'an actually says about each, and where the fiqh discussion genuinely differs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/Features.html">Features</a></li>
+      <li><a href="/Disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/Features.html" onclick="closeMenu()">Features</a>
+    <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Fiqh</span>
+
+    <h1 class="article-title">Hijab, Khimar, and Jilbab: What Each Word Actually Means</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>Ask an English speaker today what "hijab" means and the answer arrives almost instantly: a headscarf. That answer is not wrong exactly, but it is a compression of something the Arabic language never compressed in the first place. Classical Arabic, and the Qur'an itself, use at least three distinct words to describe modest covering, and each of those words carries its own scope, its own grammar, its own verses, and its own history of scholarly discussion. Flattening them into a single English word is convenient for everyday speech, but it makes it far harder to actually read the Qur'an, or a work of fiqh, with precision. This article exists to undo that flattening, one term at a time, and to show why a serious student benefits from knowing exactly which word is doing which job.</p>
+
+      <h2>Hijab: The Word Behind the Word</h2>
+
+      <div class="method-card">
+        <div class="method-name">A Concept of Concealment, Not a Garment</div>
+        <div class="method-arabic">الحِجَاب</div>
+        <p class="method-desc">The Arabic root of hijab, ح ج ب, carries the core meaning of screening, concealing, or placing a barrier between two things. In its classical usage, hijab is not the name of an item of clothing at all. It is the general concept of separation or concealment, and the word is applied to curtains, partitions, walls, and veils of every kind, physical or otherwise. Only in much later, popular usage did the word narrow specifically to mean the headscarf a woman wears, a meaning the Qur'an itself never assigns to it directly.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَإِذَا سَأَلْتُمُوهُنَّ مَتَاعًا فَاسْأَلُوهُنَّ مِن وَرَاءِ حِجَابٍ</div>
+        <div class="evidence-translation">"And when you ask [the Prophet's wives] for something, ask them from behind a hijab."</div>
+        <div class="evidence-source">Surah Al-Ahzab 33:53</div>
+      </div>
+
+      <p>Notice what hijab means in this verse: a physical screen or partition inside a home, separating a room or a space from view, not an item worn on the body while walking outdoors. The same general sense appears in Surah Maryam, where a hijab is described as something Maryam placed between herself and her family for privacy, again a barrier or screen rather than a garment. This is the classical anchor of the word: hijab is the idea of concealment itself, the barrier that produces privacy, and it can be built from stone, cloth, distance, or manner, depending entirely on the context in which it is used.</p>
+
+      <p>None of this means the modern colloquial usage is somehow illegitimate. Languages narrow and shift meaning constantly, and "hijab" as shorthand for the headscarf has become so widespread that it functions perfectly well in everyday speech. What matters for a serious student is knowing that this narrowing happened after the fact, so that reading the word hijab inside a classical text does not automatically mean "headscarf" the way it usually does in a contemporary conversation.</p>
+
+      <h2>Khimar: The Head and Neck Covering</h2>
+
+      <div class="method-card">
+        <div class="method-name">The Garment the Qur'an Actually Names</div>
+        <div class="method-arabic">الخِمَار</div>
+        <p class="method-desc">Where hijab describes a concept, khimar names an actual garment: a covering specifically for the head, and by extension the neck and upper chest once properly arranged. This is the word closest to what modern English speakers actually mean when they say "hijab" in its narrow, contemporary sense, and it is the term the Qur'an itself uses when legislating this particular covering.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ</div>
+        <div class="evidence-translation">"And let them draw their khumur over their chests."</div>
+        <div class="evidence-source">Surah An-Nur 24:31</div>
+      </div>
+
+      <p>Classical exegetes explain the background of this instruction in a way that clarifies exactly what change the verse was calling for. Women in pre-Islamic Arabia commonly already wore a khimar, a head covering, but the custom was to let its ends hang loosely behind the shoulders, leaving the neck and the opening of the garment at the chest exposed. The verse does not introduce the khimar as something new; it commands drawing the existing khimar forward, over the collar and chest, closing a gap in coverage that the earlier style of wearing it had left open. This single historical detail, preserved by commentators such as At-Tabari and Ibn Kathir, is precisely why khimar refers not simply to "a scarf" in the abstract, but specifically to a head covering used in a manner that also closes off the neck and chest from view.</p>
+
+      <h3>A Faa'idah on the Word's Root</h3>
+      <p>There is a small linguistic curiosity worth pausing on here. The same root that gives us khimar also gives Arabic its word for wine, khamr. The connection is not accidental: both words share the underlying sense of covering or concealing, since wine was understood to "cover" or cloud the intellect, veiling a person's clarity of mind, just as a khimar covers the head. Two words that look entirely unrelated in English turn out, in Arabic, to be two branches of the exact same idea.</p>
+
+      <h2>Jilbab: The Outer Wrap</h2>
+
+      <div class="method-card">
+        <div class="method-name">A Second Garment, Worn Over the First</div>
+        <div class="method-arabic">الجِلْبَاب</div>
+        <p class="method-desc">Jilbab is a third and distinct term, referring to a large, loose outer garment worn over one's regular clothing, particularly when going out into public. Where khimar addresses the head and neck specifically, jilbab addresses the body as a whole, functioning closer to an outer cloak or wrap than to a scarf.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-arabic">يَا أَيُّهَا النَّبِيُّ قُل لِّأَزْوَاجِكَ وَبَنَاتِكَ وَنِسَاءِ الْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَابِيبِهِنَّ</div>
+        <div class="evidence-translation">"O Prophet, tell your wives, your daughters, and the women of the believers to draw their jalabib close around themselves."</div>
+        <div class="evidence-source">Surah Al-Ahzab 33:59</div>
+      </div>
+
+      <p>The remainder of this same verse states its own reasoning directly, something worth reading in full rather than skipping past: "that is more suitable, that they will be recognised and not be harmed." The historical context commonly cited by commentators involves free Muslim women in Madinah being harassed in public because they could not be visibly distinguished at a distance; the jilbab, drawn closely around the body, served as a clear, recognisable marker of identity and status that reduced this harm. The instruction, in other words, carries an explicitly protective purpose stated in the text itself, not merely an abstract standard of modesty detached from any stated reason.</p>
+
+      <h2>Placing the Three Side by Side</h2>
+
+      <div class="method-flow">
+        <span class="unit">Hijab: the general concept of screening or concealment</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Khimar: the specific garment covering the head, neck, and chest opening</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Jilbab: the specific outer garment covering the body, worn over regular clothing in public</span>
+      </div>
+
+      <p>Seen this way, khimar and jilbab are not competing terms for the same object, nor are they simply older words for what people now casually call "hijab." They describe two different garments doing two different jobs: one addressing the head and upper chest, drawn from Surah An-Nur, and one addressing the body as a whole when stepping outside the home, drawn from Surah Al-Ahzab. Together, both verses form the core textual basis for what later fiqh literature discusses under the broader heading of a woman's covering in front of men she is not closely related to, while hijab itself remains the wider linguistic concept underneath both, rather than a specific garment competing with either.</p>
+
+      <h2>Why Modern English Usage Flattened All of This</h2>
+      <div class="method-card method-card--note">
+        <div class="method-name">A Faa'idah on How the Shift Happened</div>
+        <p class="method-desc">The popular use of "hijab" to mean specifically the headscarf appears to have grown out of convenience: as Islamic dress became a frequent subject of conversation in English-speaking contexts, a single umbrella word was needed, and hijab, already familiar from its general association with modesty and covering, was the term that stuck, even though classical usage had never assigned it that narrow, specific meaning. This is a common pattern across languages generally, where a broad concept word gets pulled toward naming one especially visible example of that concept. Knowing this history matters practically: a student reading a verse that uses hijab should not assume it is discussing the headscarf, and a student reading a verse that discusses khimar or jilbab should not assume "hijab" is simply an older synonym standing in the exact same place.</p>
+      </div>
+
+      <h2>Where the Fiqh Discussion Actually Differs</h2>
+      <p>None of this settles every question a student might have, and it would be dishonest to present these three definitions as though they resolve every point of fiqh discussion surrounding women's dress. Scholars across the centuries, working from these same verses alongside supporting hadith, have differed on real, substantive questions: whether the face and hands fall inside or outside the required covering, whether jilbab in every era must take the exact historical form described by early commentators or whether its underlying purpose of loose, non-revealing outer covering can be fulfilled by different styles across different times and places, and how directly the stated wisdom of avoiding harm in Surah Al-Ahzab should shape practical rulings in vastly different modern contexts. The majority of classical and contemporary scholars hold that the face and hands are not included in the obligatory covering, while a significant minority, including notable voices within the Hanbali school and among later scholars, hold that covering the face is itself obligatory. Both positions are argued from real textual and juristic reasoning, and a student encountering this disagreement for the first time should understand it as a genuine, longstanding difference of scholarly interpretation rather than a settled matter with only one defensible answer.</p>
+
+      <h3>What the Word Jilbab Itself Suggests</h3>
+      <p>The root of jilbab, ج ل ب, carries a sense of drawing something toward oneself or gathering something in, and this root meaning matches the instruction of the verse almost exactly: to draw the garment close around the body rather than leaving it loose or open at the edges. Classical lexicographers did not fully agree on the precise physical shape this garment took in seventh century Arabia. Some described it as a large enveloping sheet worn over all other clothing, closer to what would later be recognised as a full outer cloak, while others described a somewhat smaller wrap, still outer and still loose, but not covering quite as much surface area as the largest descriptions suggest. This variation in early lexicons is worth knowing honestly rather than glossing over, because it shows that even the physical form of the jilbab was already understood with some flexibility among the earliest generations of scholars, long before the question of adapting it to different climates and centuries ever arose.</p>
+
+      <h2>The Evidence Each Side of the Fiqh Discussion Draws On</h2>
+      <p>The disagreement mentioned above over the face and hands is not a case of one side simply ignoring the sources while the other reads them correctly. Each position draws on real textual material, and a fair student ought to know the shape of both arguments rather than only the conclusion.</p>
+      <div class="method-card">
+        <div class="method-name">The Majority Position</div>
+        <p class="method-desc">Scholars holding that the face and hands fall outside the obligatory covering commonly point to the hadith of Asma bint Abi Bakr, in which the Prophet ﷺ is reported to have indicated, upon seeing her in thin clothing, that once a woman reaches maturity nothing should be seen of her except her face and her hands. They also point to practical necessities recorded across the earliest generations, such as women being recognisably identifiable during Hajj while in the state of ihram, a state in which covering the face is explicitly not permitted for women, taken as evidence that the face is not treated as part of the strictly concealed 'awrah in the same way the rest of the body is.</p>
+      </div>
+      <div class="method-card method-card--note">
+        <div class="method-name">The Minority Position</div>
+        <p class="method-desc">Scholars holding that the face must also be covered often raise questions about the precise chain of transmission behind the hadith of Asma bint Abi Bakr, and instead lean more heavily on the wording of Surah Al-Ahzab 33:59 itself, arguing that drawing the jilbab close in the manner the verse describes naturally extends to concealing the face when in the presence of unrelated men, particularly given the verse's own stated purpose of preventing women from being recognised and consequently approached or harmed. They also draw on practices reported among some of the Prophet's ﷺ own wives and later pious women, cited as evidence that face covering was, at minimum, a known and respected practice within the earliest generations, even where it was not treated as universally obligatory by every scholar of that era.</p>
+      </div>
+      <p>Presenting both positions honestly, rather than quietly favouring one while pretending the other barely exists, is itself part of taking this topic seriously. A student is better served knowing that sincere, qualified scholars have argued both sides from real evidence than being handed a single answer stripped of the reasoning that produced it.</p>
+
+
+      <p>Two further terms are worth placing correctly alongside the three already discussed, since they are easy to blur together in casual conversation. Niqab refers specifically to a face covering, a distinct garment from both khimar and jilbab, and its ruling is precisely the point of the scholarly disagreement just described. 'Awrah, meanwhile, is not a garment at all but a legal category: the parts of the body that must be concealed from view in front of those one is not closely related to. Khimar and jilbab are best understood as the practical garments through which the fiqh requirement to cover the 'awrah is actually fulfilled, while hijab remains the broad linguistic umbrella describing the general principle of concealment underneath all of it.</p>
+
+      <h2>A Closing Counsel</h2>
+      <p>Words carry history, and few words illustrate that better than these three. Hijab began as a concept of screening wide enough to describe a curtain in a house. Khimar named a specific head covering already in use, refined by revelation to close a gap its wearers had left open. Jilbab named a separate outer garment, commanded for reasons the verse itself explains with real compassion rather than leaving to guesswork. A student who keeps these three distinctions clear will read the Qur'an, and the centuries of fiqh built upon it, with far more precision than the flattened modern shorthand ever allows, and will be far better equipped to understand exactly where genuine scholarly agreement lies, and exactly where honest, longstanding difference remains.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a topic with real scholarly nuance and is no substitute for studying it directly under a qualified teacher. If you notice an error, please write to us through the app to let us know.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study Fiqh in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Fiqh and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/Features.html">Features</a>
+        <a href="/Disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال · Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>
