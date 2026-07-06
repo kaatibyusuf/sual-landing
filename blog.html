@@ -121,28 +121,55 @@
     html[data-theme="dark"] .blog-tab.active { color: #0f1924; }
     .blog-tab-arabic { font-family: var(--arabic); font-size: 0.85rem; opacity: 0.85; }
 
-    /* ── BLOG GRID ── */
-    .blog-list { max-width: 920px; margin: 0 auto; padding: 40px 48px 100px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+    /* ── BLOG LIST (editorial layout: featured first entry, hairline rows after) ── */
+    .blog-list {
+      max-width: 760px; margin: 0 auto; padding: 40px 48px 100px;
+      display: flex; flex-direction: column;
+    }
+
     .blog-card {
-      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 28px; display: flex; flex-direction: column; gap: 12px;
-      text-decoration: none; transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      grid-template-rows: auto auto auto;
+      column-gap: 24px;
+      padding: 26px 6px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      transition: background 0.15s ease;
     }
-    .blog-card:hover { border-color: var(--pastel); box-shadow: 0 10px 32px rgba(9,69,112,0.1); transform: translateY(-3px); }
+    .blog-card:hover { background: var(--bg); }
     .blog-card.hidden { display: none; }
+
     .blog-card-cat {
-      align-self: flex-start; font-size: 0.68rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      padding: 4px 12px; border-radius: 100px;
-      background: rgba(9,69,112,0.08); color: var(--regal);
+      grid-column: 1; grid-row: 1 / 4; align-self: start;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--regal); padding-top: 3px; background: none;
     }
-    html[data-theme="dark"] .blog-card-cat { background: rgba(133,204,255,0.12); }
-    .blog-card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--regal); }
-    .blog-card-excerpt { font-size: 0.87rem; color: var(--muted); line-height: 1.7; flex-grow: 1; }
-    .blog-card-meta { font-size: 0.75rem; color: var(--muted); }
-    .blog-card-read { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--regal); transition: gap 0.15s ease; }
-    .blog-card:hover .blog-card-read { gap: 10px; }
-    .blog-empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; display: none; }
+    .blog-card-title { grid-column: 2; grid-row: 1; font-size: 1.12rem; font-weight: 800; line-height: 1.4; color: var(--regal); margin-bottom: 8px; }
+    .blog-card-excerpt { grid-column: 2; grid-row: 2; font-size: 0.87rem; color: var(--muted); line-height: 1.75; margin-bottom: 10px; max-width: 58ch; }
+    .blog-card-meta { grid-column: 2; grid-row: 3; justify-self: start; font-size: 0.75rem; color: var(--muted); }
+    .blog-card-read { grid-column: 2; grid-row: 3; justify-self: end; font-size: 0.8rem; font-weight: 700; color: var(--regal); transition: transform 0.15s ease; }
+    .blog-card:hover .blog-card-read { transform: translateX(4px); }
+
+    /* the newest article (first card in the list) becomes a featured entry */
+    .blog-list > .blog-card:first-child {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto auto;
+      padding: 36px 32px; margin-bottom: 30px;
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px;
+    }
+    .blog-list > .blog-card:first-child .blog-card-cat {
+      grid-column: 1; grid-row: 1; justify-self: start; align-self: auto;
+      display: inline-block; padding: 4px 12px; background: rgba(9,69,112,0.08);
+      border-radius: 100px; margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .blog-list > .blog-card:first-child .blog-card-cat { background: rgba(133,204,255,0.12); }
+    .blog-list > .blog-card:first-child .blog-card-title { grid-column: 1; grid-row: 2; font-size: 1.55rem; margin-bottom: 12px; }
+    .blog-list > .blog-card:first-child .blog-card-excerpt { grid-column: 1; grid-row: 3; font-size: 0.96rem; max-width: 64ch; margin-bottom: 18px; }
+    .blog-list > .blog-card:first-child .blog-card-meta { grid-column: 1; grid-row: 4; justify-self: start; }
+    .blog-list > .blog-card:first-child .blog-card-read { grid-column: 1; grid-row: 4; justify-self: end; }
+
+    .blog-empty { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
 
     /* ── CTA ── */
     .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
@@ -169,7 +196,13 @@
       .theme-toggle-mobile { display: flex; }
       .page-hero { padding: 110px 20px 48px; }
       .blog-tabs { padding: 0 20px; }
-      .blog-list { padding: 32px 20px 70px; grid-template-columns: 1fr; }
+      .blog-list { padding: 32px 20px 70px; }
+      .blog-card { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; row-gap: 4px; }
+      .blog-card-cat { grid-column: 1; grid-row: 1; padding-top: 0; }
+      .blog-card-title { grid-row: 2; }
+      .blog-card-excerpt { grid-row: 3; }
+      .blog-card-meta { grid-row: 4; }
+      .blog-card-read { grid-row: 4; }
       .cta-section { padding: 60px 20px 48px; }
       footer { padding: 0 20px 40px; }
       .footer-inner { grid-template-columns: 1fr; }
@@ -277,14 +310,6 @@
       <span class="blog-card-read">Read article →</span>
     </a>
 
-    <a href="/blog/hijab-khimar-jilbab.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">Hijab, Khimar, and Jilbab: What Each Word Actually Means</h2>
-      <p class="blog-card-excerpt">A long, sourced walk through three words modern English has flattened into one: what hijab, khimar, and jilbab each meant classically, what the Qur'an actually says about each, and where the fiqh discussion genuinely differs.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
     <a href="/blog/hudaybiyyah.html" class="blog-card" data-category="seerah">
       <span class="blog-card-cat">Seerah</span>
       <h2 class="blog-card-title">What Happened at Hudaybiyyah?</h2>
@@ -353,14 +378,6 @@
       <span class="blog-card-cat">Fiqh</span>
       <h2 class="blog-card-title">What Is Hayd? The Fiqh of Menstruation Explained</h2>
       <p class="blog-card-excerpt">A clear, sourced explanation of hayd in Islamic law — its definition, what it prevents, how it differs from istihadah, and when purity returns.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/who-are-the-salaf.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">Who Are the Salaf?</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through who the Salaf actually are: the hadith that names three specific generations as the best of this Ummah, who counts within each one, and why the term carries weight far beyond a modern label.</p>
       <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
       <span class="blog-card-read">Read article →</span>
     </a>
