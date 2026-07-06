@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maniyy, Madhiyy, and Wadiyy: Telling the Three Fluids Apart | Sual Blog · سُؤَال</title>
+  <meta name="description" content="A clear, sourced explanation of the three bodily fluids fiqh treats differently: what distinguishes maniyy, madhiyy, and wadiyy, and why only one of them requires ghusl." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/features.html" onclick="closeMenu()">Features</a>
+    <a href="/disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Fiqh</span>
+
+    <h1 class="article-title">Maniyy, Madhiyy, and Wadiyy: Telling the Three Fluids Apart</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>The chapter of fiqh dealing with purity, Kitab at-Taharah, spends real attention on a question that sounds narrow but carries genuine practical weight: when a bodily fluid is released, exactly what purification does it require. Three specific fluids come up repeatedly in this discussion, often confused with one another because all three relate to the same general area of the body, yet each one carries its own definition, its own signs, and critically, its own required purification. Getting this distinction right is not a minor technicality. It decides whether a person owes a full ghusl before their next prayer, or simply a wash and a fresh wudu.</p>
+
+      <h2>Maniyy: Semen</h2>
+
+      <div class="method-card">
+        <div class="method-name">The Fluid of Climax</div>
+        <div class="method-arabic">المَنِيّ</div>
+        <p class="method-desc">Maniyy is the fluid released at the point of sexual climax, whether during intercourse, during a wet dream while asleep, or through any other means. Classical fiqh texts describe its recognisable signs as a thick consistency, a colour that is typically white though it can appear more yellow depending on a person's state, release accompanied by a distinct sensation of pleasure and force, and a feeling of physical relaxation or lethargy that follows immediately after. These signs together are what distinguish maniyy from the other two fluids discussed in this chapter, and they apply equally in describing the fluid in both men and women, even though its appearance in women takes a somewhat different consistency.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-translation">Umm Sulaym asked the Prophet ﷺ whether a woman must perform ghusl if she sees, in her sleep, what a man sees. He answered that she must, if she sees the fluid.</div>
+        <div class="evidence-source">Reported by al-Bukhari and Muslim</div>
+      </div>
+
+      <p>This hadith is significant for two reasons. It confirms that a wet dream obligates ghusl specifically when the fluid itself is actually released, not merely when a person experiences a dream of that nature without emission, and it establishes plainly that this ruling applies to women exactly as it applies to men, correcting an assumption some might otherwise make that this entire discussion concerns only male anatomy.</p>
+
+      <h3>A Point of Genuine Scholarly Difference</h3>
+      <p>Scholars differ on one specific question regarding maniyy, worth knowing honestly rather than glossing over: whether the fluid itself is ritually impure, najis, or ritually pure, tahir. The Hanafi and Maliki schools generally hold it to be impure, requiring the affected area or clothing to be washed. The Shafi'i and Hanbali schools generally hold it to be pure, pointing to reports that 'Aisha would simply scrape dried maniyy off the Prophet's ﷺ garment with her fingernail rather than wash it out, reasoning that if it were considered filth in the way other impurities are, washing rather than scraping would have been the expected response. What every school agrees on without exception, regardless of this particular disagreement, is that the release of maniyy obligates a full ghusl. The dispute concerns whether the fluid itself needs to be washed off fabric, not whether ghusl is owed, and this point of full agreement is the one that matters most for everyday practice.</p>
+
+      <h2>Madhiyy: The Fluid of Arousal</h2>
+
+      <div class="method-card method-card--note">
+        <div class="method-name">The Fluid Released Before Climax</div>
+        <div class="method-arabic">المَذِي</div>
+        <p class="method-desc">Madhiyy is a thin, clear, sticky fluid that emerges as a result of sexual arousal or desire, such as during foreplay or simply through anticipation, without any accompanying climax. It can occur in both men and women, and unlike maniyy, its release carries none of the signs of force, pleasure at the point of release, or the lethargy that follows afterward. It is, in a sense, a fluid of anticipation rather than of completion.</p>
+      </div>
+
+      <div class="evidence">
+        <div class="evidence-translation">'Ali ibn Abi Talib, out of modesty toward the Prophet's ﷺ daughter, asked al-Miqdad ibn al-Aswad to raise the question of madhiyy on his behalf. The Prophet ﷺ answered that in this case, one should wash the private part and perform wudu.</div>
+        <div class="evidence-source">Reported by al-Bukhari and Muslim</div>
+      </div>
+
+      <p>This hadith is often remembered as much for the etiquette it displays as for the ruling it establishes. 'Ali, married to the Prophet's ﷺ own daughter Fatimah, felt it inappropriate to ask such a personal question directly given that closeness, and arranged for someone else to ask on his behalf instead, a small but genuinely instructive picture of modesty even among close family. The ruling itself is unambiguous: madhiyy requires washing the area it touched, whether skin or clothing, and performing wudu. It does not require ghusl, a point directly contrasted against the ruling for maniyy given just before it in the same discussion.</p>
+
+      <h2>Wadiyy: The Third Fluid</h2>
+
+      <div class="method-card method-card--note">
+        <div class="method-name">The Fluid Unrelated to Arousal</div>
+        <div class="method-arabic">الوَدِي</div>
+        <p class="method-desc">Wadiyy is a thick, cloudy, whitish fluid typically released either just after urination or following physical exertion, such as lifting something heavy. Unlike both maniyy and madhiyy, wadiyy has no connection to sexual arousal at all, which is precisely what sets it apart from the other two despite occurring in the same general area of the body.</p>
+      </div>
+
+      <p>The ruling for wadiyy mirrors that of madhiyy rather than maniyy: washing the affected area and performing wudu, with no ghusl required. Because the practical treatment of madhiyy and wadiyy is identical, many shorter fiqh texts group the two together under a single heading, distinguishing them from one another mainly for the sake of completeness in identifying what has actually been released, rather than because their rulings diverge in any way.</p>
+
+      <h2>Placing the Three Side by Side</h2>
+
+      <div class="method-flow">
+        <span class="unit">Maniyy: released at climax, requires ghusl</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Madhiyy: released during arousal without climax, requires washing plus wudu</span>
+      </div>
+      <div class="method-flow">
+        <span class="unit">Wadiyy: released after urination or exertion, unrelated to arousal, requires washing plus wudu</span>
+      </div>
+
+      <p>Seen together like this, the practical dividing line running through all three becomes clear: only climax triggers the obligation of ghusl. Everything short of climax, whatever its cause, is treated as a lesser impurity requiring only local washing and a fresh wudu, the same category of purification owed after any minor act that breaks one's state of ablution.</p>
+
+      <h2>Why Getting This Right Actually Matters</h2>
+      <p>This is not a distinction of purely academic interest. A person who mistakes madhiyy or wadiyy for maniyy might perform an unnecessary ghusl, a harmless but avoidable excess. Far more consequential is the reverse mistake: someone who experiences maniyy but assumes, incorrectly, that only wudu is owed, and proceeds to pray without the ghusl their state actually required. Prayers performed in that condition are not valid, which means correctly identifying which of the three fluids occurred is directly tied to whether worship performed afterward counts at all. This is precisely why the classical texts describe each fluid's signs in such specific, almost clinical detail: the goal is giving a person enough concrete information to identify their own situation with confidence rather than guessing.</p>
+
+      <div class="method-card method-card--avoid">
+        <div class="method-name">What to Do When the Signs Are Unclear</div>
+        <p class="method-desc">Genuine uncertainty does happen, particularly for those newly learning this chapter. In such cases, scholars generally advise returning to the accompanying signs rather than the fluid's appearance alone: was there a clear sensation of climax and release, or was it more gradual and connected to ongoing arousal, or did it follow urination with no arousal involved at all. Where real uncertainty remains even after considering these signs, seeking the guidance of a qualified teacher directly, rather than guessing, is the appropriate next step, since the difference in ruling is significant enough that it deserves a confident answer rather than an assumption.</p>
+      </div>
+
+      <h2>A Closing Counsel</h2>
+      <p>Maniyy, madhiyy, and wadiyy sit close together in the body and close together in casual conversation, but fiqh treats them as three genuinely distinct categories for good reason. Each carries its own signs, and only one of them carries the obligation of a full ghusl. A student who keeps the three clearly separated in their mind is better equipped not just to answer a question correctly, but to know with confidence whether their next prayer has actually been preceded by the purification it requires.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article summarises the essentials of a topic with some genuine scholarly nuance and is no substitute for studying it directly under a qualified teacher. If you notice an error, please write to us through the app to let us know.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study Fiqh in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Fiqh and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/features.html">Features</a>
+        <a href="/disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال · Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>
