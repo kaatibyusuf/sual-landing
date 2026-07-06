@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Is Khalid ibn al-Walid? The Sword of Allah | Sual Blog · سُؤَال</title>
+  <meta name="description" content="A long, sourced life of Khalid ibn al-Walid: the Qurayshi commander who once handed the Muslims their hardest day at Uhud, then became the general who saved an army at Mu'tah, crushed the Ridda uprisings, and broke an empire at Yarmouk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: var(--regal);
+      text-decoration: none; margin-bottom: 28px; transition: gap 0.15s ease;
+    }
+    .article-back:hover { gap: 10px; }
+    .article-cat {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(9,69,112,0.08); color: var(--regal); margin-bottom: 16px;
+    }
+    html[data-theme="dark"] .article-cat { background: rgba(133,204,255,0.12); }
+    .article-title { font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; color: var(--regal); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .article-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1.5px solid var(--border); }
+
+    .article-body p { font-size: 1rem; line-height: 1.95; margin-bottom: 22px; color: var(--text); }
+    .article-body h2 { font-size: 1.35rem; font-weight: 800; color: var(--regal); margin: 40px 0 16px; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--regal); margin: 32px 0 12px; }
+    .article-body ol, .article-body ul { margin: 0 0 22px 22px; }
+    .article-body li { font-size: 1rem; line-height: 1.9; margin-bottom: 10px; color: var(--text); }
+
+    .evidence {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 28px; margin: 28px 0;
+    }
+    .evidence-arabic {
+      font-family: var(--arabic); font-size: 1.5rem; line-height: 2.3;
+      color: var(--text); direction: rtl; text-align: right; margin-bottom: 16px;
+    }
+    .evidence-translation { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-style: italic; margin-bottom: 12px; }
+    .evidence-source { font-size: 0.8rem; font-weight: 600; color: var(--regal); }
+
+    /* ── METHOD / TIMELINE CARDS ── */
+    .method-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 20px 0;
+      border-left: 4px solid var(--regal);
+    }
+    .method-card--avoid { border-left-color: #b71c1c; }
+    .method-card--note { border-left-color: #b8860b; }
+    .method-name { font-size: 1.05rem; font-weight: 700; color: var(--regal); margin-bottom: 4px; }
+    .method-card--avoid .method-name { color: #b71c1c; }
+    .method-card--note .method-name { color: #96690a; }
+    .method-arabic { font-family: var(--arabic); font-size: 1.15rem; color: var(--muted); margin-bottom: 12px; direction: rtl; }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .method-flow span.unit {
+      padding: 6px 12px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .method-flow span.pause {
+      color: var(--muted); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .method-desc { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+
+    .article-footer { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .article-footer-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.15); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--pastel); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .article-wrap { padding: 105px 20px 60px; }
+      .evidence { padding: 20px; }
+      .evidence-arabic { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px 48px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/features.html">Features</a></li>
+      <li><a href="/disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/features.html" onclick="closeMenu()">Features</a>
+    <a href="/disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="article-wrap">
+
+    <a href="/blog.html" class="article-back">← Back to Blog</a>
+
+    <span class="article-cat">Stories</span>
+
+    <h1 class="article-title">Who Is Khalid ibn al-Walid? The Sword of Allah</h1>
+
+    <p class="article-meta">Kaatib Yusuf · 5 July 2026</p>
+
+    <div class="article-body">
+
+      <p>Few figures in early Islamic history carry a story as dramatic as Khalid ibn al-Walid. He is the man who, while still fighting on the side of Makkah, engineered one of the sharpest tactical reversals the Muslims ever suffered on a battlefield. He is also the man who, once he embraced Islam, became so consistently victorious as a commander that historians of every background, Muslim and non-Muslim alike, count him among the finest military minds the ancient world produced. Understanding who he was means understanding both halves of that story properly, not skipping straight to the famous title he was eventually given: Saifullah, the Sword of Allah.</p>
+
+      <h2>A Qurayshi Commander Before Islam</h2>
+
+      <p>Khalid was born into Banu Makhzum, one of the most influential clans of Quraysh, a family long associated with horsemanship, cavalry tactics, and military leadership within Makkah's tribal structure. Long before he ever fought for Islam, he had already built a reputation as one of the most capable battlefield commanders Quraysh could field, trained in the kind of mounted warfare that would later define nearly every campaign of his life. This was not a man who arrived at generalship after converting. He arrived already formed as a soldier, which is precisely what made the years before his conversion so costly for the young Muslim community in Madinah.</p>
+
+      <h2>Uhud: The Day He First Showed What He Could Do</h2>
+
+      <p>At the Battle of Uhud in the third year after the Hijrah, Khalid commanded the Qurayshi cavalry on one flank of the battlefield, and it was his reading of the moment, more than any single stroke of a sword, that changed the entire shape of the day. The Prophet ﷺ had stationed a group of archers on a nearby hill with strict instructions to hold their position no matter what happened elsewhere on the field, since that position guarded the Muslim army's rear. As the battle appeared to turn decisively in the Muslims' favour and Quraysh's ranks began to break, many of the archers, believing the fight was already won, left their post to join in gathering the spoils of what looked like a finished victory.</p>
+
+      <p>Khalid saw the gap the moment it opened. He wheeled his cavalry around the now-undefended hill and struck the Muslim army from the rear, turning what had looked like a clear Muslim victory into a chaotic, costly reversal within minutes. It was, by any honest military assessment, a brilliant piece of battlefield awareness, executed by a commander who had not yet accepted the message of the very Prophet ﷺ whose army he had just outmanoeuvred. The lesson embedded in this single moment would not be lost on the Muslims for the rest of their history: discipline and the strict following of clear instructions matter as much as courage, and a lapse in either can undo an advantage that looked completely secure only moments earlier.</p>
+
+      <h2>The Long Road to Islam</h2>
+
+      <p>Years passed, and the political and spiritual landscape around Khalid began to shift, particularly after the Treaty of Hudaybiyyah opened channels of contact between Makkah and Madinah that had not existed during the years of open conflict. His own brother, al-Walid ibn al-Walid, had already accepted Islam earlier and reportedly wrote to Khalid repeatedly, urging him to reconsider his position and recognising in him a man whose talents Islam badly needed rather than a man Islam needed to defeat. Something in these appeals, combined with his own private reflection on the trajectory of events around him, moved Khalid toward a decision.</p>
+
+      <p>In the eighth year after the Hijrah, Khalid travelled to Madinah together with 'Amr ibn al-'As, another senior Quraysh figure who had reached the same conclusion around the same time, and both men embraced Islam before the Prophet ﷺ. It is reported that the Prophet ﷺ received Khalid with warmth rather than any lingering reproach over Uhud, reassuring him that Islam wipes away entirely whatever came before it. Whatever Khalid had once done as a commander opposing the Muslims was, from that moment, treated as a closed chapter rather than a debt still owed.</p>
+
+      <h2>Mu'tah and the Title That Followed Him Ever After</h2>
+
+      <p>The event that earned Khalid his most famous title came shortly after his conversion, at the Battle of Mu'tah on the Byzantine frontier in the year 8 AH. A relatively small Muslim force, sent to the borders of Syria, found itself facing an enormous Byzantine and allied Arab army, vastly outnumbering them by any reasonable estimate. The Prophet ﷺ had appointed three commanders in strict succession before the army even departed: Zayd ibn Harithah first, then Ja'far ibn Abi Talib if Zayd fell, then 'Abdullah ibn Rawahah if Ja'far fell as well. All three were killed in the fighting, one after another, exactly as that grim chain of command anticipated.</p>
+
+      <p>With no appointed leader left standing, the army turned to Khalid, and he took up the banner. Rather than continue a battle that could only end in the annihilation of the entire Muslim force, Khalid engineered a fighting withdrawal, rotating units to make the army appear larger and more mobile than it actually was, probing weaknesses in the Byzantine lines, and gradually extracting the army from the field largely intact rather than allowing it to be surrounded and destroyed. When news of what had happened reached the Prophet ﷺ in Madinah, he is reported to have described Khalid as a sword among the many swords of Allah, drawn against His enemies. From that description came the title that has followed Khalid through fourteen centuries of history: Saifullah, the Sword of Allah.</p>
+
+      <h2>The Ridda Wars and the Battle Against a False Prophet</h2>
+
+      <p>When the Prophet ﷺ passed away in the eleventh year after the Hijrah, several Arab tribes who had previously entered Islam broke away, some rejecting the religion outright and others refusing specifically to pay zakah to the new leadership in Madinah. This crisis, known as the Ridda Wars, threatened to unravel the entire community the Prophet ﷺ had spent twenty-three years building. Caliph Abu Bakr responded with unwavering resolve, and Khalid became the primary military instrument of that response, leading campaign after campaign against the various uprisings across the Arabian Peninsula.</p>
+
+      <p>The hardest and most consequential of these campaigns was the confrontation with Musaylimah, a man who had declared himself a prophet and gathered a substantial following in the region of Yamama. The battle that followed was among the bloodiest the early Muslim community ever fought, with losses so severe among the Companions, including many who had memorised large portions of the Qur'an, that it directly prompted 'Umar ibn al-Khattab to urge Abu Bakr toward the formal compilation of the Qur'an into a single preserved manuscript, out of fear that further losses of this kind could see portions of the revelation lost from living memory. Khalid's forces ultimately prevailed, Musaylimah was killed in the fighting, and the most dangerous single threat to the unity of the early Muslim state was broken.</p>
+
+      <h2>Iraq, and a March Across the Desert</h2>
+
+      <p>With the Arabian Peninsula secured, Khalid turned his attention to the Persian Sassanid frontier in Iraq, winning a rapid succession of engagements against Persian and allied forces. It was here that one of the more legendary logistical feats of his career took place. Called urgently to reinforce Muslim forces massing against a growing Byzantine threat in Syria, Khalid chose a route across a stretch of waterless desert that most commanders would have considered impassable for an army of any size, relying on a technique of preparing camels by having them drink heavily in advance and then slaughtering select animals along the way to access the water stored in their stomachs when no other source could be found. The march succeeded, and Khalid's forces arrived in Syria in time to reshape the entire balance of the coming campaign, a journey still cited by military historians as a remarkable feat of planning under pressure.</p>
+
+      <h2>Yarmouk: The Battle That Ended an Empire's Reach</h2>
+
+      <p>The campaign in Syria reached its climax at the Battle of Yarmouk in the year 15 AH, fought against a Byzantine army considerably larger than the Muslim force opposing it. Command of the overall Muslim army had by then passed through several hands, but Khalid's tactical leadership on the field, particularly his handling of the cavalry and his ability to exploit gaps and hesitations in the Byzantine formation, proved decisive. The battle ended in a complete Muslim victory, and it effectively ended Byzantine rule over Syria for good, a result whose consequences reshaped the map of the entire region for centuries afterward.</p>
+
+      <h2>Dismissed by 'Umar, and a Lesson in Sincerity</h2>
+
+      <div class="method-card method-card--note">
+        <div class="method-name">Why a Winning General Was Removed From Command</div>
+        <p class="method-desc">Some time after Yarmouk, Caliph 'Umar ibn al-Khattab removed Khalid from his position of overall military command, a decision that has been discussed by historians ever since. The most widely reported reasoning was not any accusation of wrongdoing on Khalid's part, but a concern that people had begun attributing victory after victory specifically to Khalid's personal brilliance rather than to Allah, sometimes remarking that Khalid simply could not be defeated. 'Umar wished to remind the wider community, in the clearest possible way, that victory belongs to Allah alone, and that no single commander, however gifted, should ever become an object of that kind of dependence.</p>
+      </div>
+
+      <p>What makes this episode remarkable is not the dismissal itself, but Khalid's response to it. He accepted the decision without protest or bitterness, and continued serving in the very same campaigns as an ordinary soldier under commanders he had previously outranked, offering his skill and experience freely without insisting on the position or the recognition that had once been his. For a man who had commanded some of the most consequential battles of his era, this was arguably as demanding a test as anything he faced on a battlefield, and by every account he passed it with the same steadiness he had shown in war. It stands as one of the clearest illustrations in early Islamic history that his motivation had never been personal glory, but the cause he had come to serve.</p>
+
+      <h2>His Final Days</h2>
+
+      <p>Khalid died in the year 21 AH in the city of Homs in Syria, the very region where so many of his most consequential campaigns had unfolded. Despite a lifetime spent almost entirely on battlefields, tradition reports that he died in his own bed rather than in combat, and that he lamented this fact openly near the end of his life, remarking with evident sorrow that he had fought in so many engagements, seeking a martyr's death in every one of them, only to find his life ending quietly rather than on the field where he had spent so much of it. His tomb in Homs remains a well known historical site to this day, a lasting marker of a life that moved from opposing the Prophet ﷺ at Uhud to defending his message on some of the most consequential battlefields of the seventh century.</p>
+
+      <h2>Why He Is Still Remembered</h2>
+
+      <p>Khalid ibn al-Walid is often described as never having lost a single battle he personally commanded, a claim repeated so frequently across the historical tradition that it has become part of how he is remembered, even as any claim of this kind, spanning dozens of engagements across decades, deserves the ordinary caution any historian applies to sweeping records from a distant era. What is far less disputed is the sheer range of what he accomplished: a commander who inflicted real damage on the Muslims before Islam, who then became the general trusted to extract an army from near-certain destruction at Mu'tah, to crush the gravest internal threat the early Muslim state ever faced at Yamama, to out-march an army across an impassable desert, and to help break an empire's hold on an entire region at Yarmouk. Fewer stories in this history illustrate as clearly how completely a change of heart can redirect even the most formidable talents from one cause to its opposite.</p>
+
+      <h2>A Closing Counsel</h2>
+
+      <p>Khalid ibn al-Walid's life resists a simple summary, and that is precisely its value as a story worth knowing in full rather than in fragments. It is a story about how skill built in one cause can be redirected entirely once the heart behind it changes direction. It is a story about the discipline that separates victory from disaster, learned the hard way at Uhud and applied ever after. And it is, perhaps most importantly, a story about humility surviving success, visible in how easily a man once given command of empires accepted being asked to step back and simply serve. Few titles in history have been as earned, and as tempered by humility, as Saifullah, the Sword of Allah.</p>
+
+    </div>
+
+    <div class="article-footer">
+      <p class="article-footer-note">And Allah knows best. This article draws on the standard biographical works of Seerah and early Islamic history, and summarises a life that fills entire volumes on its own. If you notice an error, please write to us through the app to let us know.</p>
+      <a href="/blog.html" class="article-back">← Back to Blog</a>
+    </div>
+
+  </div>
+
+  <div class="cta-section">
+    <span class="tag">Go Deeper</span>
+    <h2 class="cta-title">Study the Seerah in the app</h2>
+    <p class="cta-sub">Levelled, sourced Q&amp;A in Seerah and six other disciplines, with quizzes to test your understanding.</p>
+    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/features.html">Features</a>
+        <a href="/disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال · Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>
