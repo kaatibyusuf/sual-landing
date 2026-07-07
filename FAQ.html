@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Sual — سُؤَال</title>
+  <meta name="description" content="Answers to common questions about Sual: what it covers, what's free, how Spaces and the Hifdh Simulator work, and how to get started." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --regal: #094570;
+      --pastel: #85CCFF;
+      --white: #ffffff;
+      --bg: #F0F8FF;
+      --text: #0d1b2a;
+      --muted: #4a6080;
+      --border: #c8d8e8;
+      --radius: 14px;
+      --font: 'Inter', sans-serif;
+      --arabic: 'Amiri', serif;
+      --card-bg: var(--white);
+      --page-bg: var(--white);
+      --nav-bg: rgba(255,255,255,0.95);
+      --mobile-menu-bg: rgba(255,255,255,0.98);
+    }
+
+    html[data-theme="dark"] {
+      --regal: #5cb3f0;
+      --pastel: #85CCFF;
+      --white: #14202e;
+      --bg: #1b2a3a;
+      --text: #eaf2fa;
+      --muted: #9fb4c9;
+      --border: #2c3f54;
+      --card-bg: #1b2a3a;
+      --page-bg: #0f1924;
+      --nav-bg: rgba(15,25,36,0.92);
+      --mobile-menu-bg: rgba(15,25,36,0.97);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
+    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--regal); }
+    .nav-cta {
+      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
+      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
+      transition: all 0.2s ease !important;
+    }
+    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
+    .theme-toggle, .theme-toggle-mobile {
+      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease; line-height: 1;
+    }
+    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
+    .theme-toggle-mobile { display: none; margin-right: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
+    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
+    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+
+    /* ── HERO ── */
+    .page-hero { padding: 140px 48px 56px; background: var(--page-bg); text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before {
+      content: 'سُؤَال'; font-family: var(--arabic); position: absolute;
+      font-size: 24vw; color: var(--regal); opacity: 0.04; top: 50%; left: 50%;
+      transform: translate(-50%,-50%); pointer-events: none; user-select: none; white-space: nowrap;
+    }
+    .page-hero-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .tag { display: inline-block; padding: 4px 14px; background: rgba(9,69,112,0.08); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--regal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .page-title { font-size: clamp(2rem,5vw,2.8rem); font-weight: 800; color: var(--regal); margin-bottom: 14px; letter-spacing: -0.02em; }
+    .page-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── FILTER TABS ── */
+    .faq-tabs {
+      max-width: 800px; margin: 0 auto; padding: 0 48px 8px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
+    .faq-tab {
+      padding: 9px 20px; background: var(--card-bg);
+      border: 1.5px solid var(--border); border-radius: 100px;
+      font-family: var(--font); font-size: 0.85rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: all 0.2s ease;
+    }
+    .faq-tab:hover { border-color: var(--pastel); color: var(--regal); }
+    .faq-tab.active { background: var(--regal); border-color: var(--regal); color: #ffffff; }
+    html[data-theme="dark"] .faq-tab.active { color: #0f1924; }
+
+    /* ── FAQ LIST ── */
+    .faq-wrap { max-width: 760px; margin: 0 auto; padding: 44px 48px 30px; }
+    .faq-group { margin-bottom: 44px; }
+    .faq-group-title {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--regal); margin-bottom: 6px; padding: 0 4px;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item.hidden { display: none; }
+    .faq-question {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+      padding: 20px 4px; cursor: pointer; background: none; border: none; width: 100%;
+      text-align: left; font-family: var(--font);
+    }
+    .faq-question-text { font-size: 0.98rem; font-weight: 700; color: var(--regal); line-height: 1.5; }
+    .faq-icon {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid var(--border); position: relative; margin-top: 2px;
+      transition: all 0.25s ease;
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: ''; position: absolute; background: var(--regal);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .faq-icon::before { width: 9px; height: 1.5px; }
+    .faq-icon::after { width: 1.5px; height: 9px; transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { border-color: var(--regal); background: var(--bg); }
+    .faq-item.open .faq-icon::after { transform: translate(-50%,-50%) rotate(90deg); opacity: 0; }
+
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-answer-inner { padding: 0 30px 22px 4px; color: var(--muted); font-size: 0.92rem; line-height: 1.85; }
+    .faq-answer-inner a { color: var(--regal); font-weight: 600; }
+
+    .faq-empty { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
+
+    /* ── CTA ── */
+    .cta-section { background: #06304d; padding: 76px 48px 60px; text-align: center; }
+    .cta-section .tag { background: rgba(255,255,255,0.15); color: var(--pastel); }
+    .cta-title { font-size: clamp(1.5rem,3vw,2rem); font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+    .cta-sub { font-size: 0.92rem; color: rgba(255,255,255,0.8); max-width: 460px; margin: 0 auto 28px; line-height: 1.7; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { padding: 13px 28px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-outline-white { padding: 13px 28px; background: transparent; color: #ffffff; border: 1.5px solid rgba(255,255,255,0.4); border-radius: 100px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.2s ease; display: inline-block; }
+    .btn-outline-white:hover { border-color: #ffffff; }
+
+    /* ── FOOTER ── */
+    footer { background: #06304d; padding: 0 48px 48px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
+    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--pastel); }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .theme-toggle-mobile { display: flex; }
+      .page-hero { padding: 110px 20px 44px; }
+      .faq-tabs { padding: 0 20px 8px; }
+      .faq-wrap { padding: 36px 20px 20px; }
+      .faq-question-text { font-size: 0.92rem; }
+      .cta-section { padding: 56px 20px 44px; }
+      footer { padding: 0 20px 40px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-arabic">سُؤَال</span>
+      <span class="nav-logo-latin">Sual</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/Features.html">Features</a></li>
+      <li><a href="/Disciplines.html">Disciplines</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/Classes.html">Classes</a></li>
+      <li><a href="/Spaces.html">Spaces</a></li>
+      <li><a href="/FAQ.html">FAQ</a></li>
+      <li><a href="/Waitlist.html">Waitlist</a></li>
+      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
+      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
+    </ul>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/Features.html" onclick="closeMenu()">Features</a>
+    <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
+    <a href="/blog.html" onclick="closeMenu()">Blog</a>
+    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
+    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
+    <a href="/FAQ.html" onclick="closeMenu()">FAQ</a>
+    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
+    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1 class="page-title">Questions, Answered</h1>
+      <p class="page-sub">Everything you need to know about Sual, what's free, what's paid, and how to get the most out of it.</p>
+    </div>
+  </div>
+
+  <div class="faq-tabs">
+    <button class="faq-tab active" data-filter="all" onclick="filterFaqs('all', this)">All</button>
+    <button class="faq-tab" data-filter="general" onclick="filterFaqs('general', this)">General</button>
+    <button class="faq-tab" data-filter="features" onclick="filterFaqs('features', this)">Features</button>
+    <button class="faq-tab" data-filter="spaces" onclick="filterFaqs('spaces', this)">Spaces &amp; Classes</button>
+    <button class="faq-tab" data-filter="account" onclick="filterFaqs('account', this)">Account &amp; Support</button>
+  </div>
+
+  <div class="faq-wrap" id="faqWrap">
+
+    <div class="faq-group" data-group="general">
+      <div class="faq-group-title">General</div>
+
+      <div class="faq-item" data-category="general">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What is Sual?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Sual is a companion app for the Islamic sciences. It brings together levelled, sourced Q&amp;A, quizzes, adhkar, a Hijri calendar, Tajweed lessons, and a community space into one place, covering seven disciplines: Fiqh, Seerah, Arabiyyah, Usul al-Fiqh, Sarf, Nahw, and Tafseer.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Is Sual free to use?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. The core app, including the Q&amp;A library, quizzes, adhkar, calendar, and Tajweed content, is free and always will be. Spaces, the paid community and class programme, is optional and separate from the free app.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Which Islamic sciences does Sual cover?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Seven disciplines: Fiqh, Seerah, Arabiyyah, Usul al-Fiqh, Sarf, Nahw, and Tafseer. Beginner and Intermediate content is live across these now, with Advanced content being added progressively.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What level is Sual meant for?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Content is organised across three levels, Beginner, Intermediate, and Advanced, so the app works whether you're just starting out or already deep into structured study. You choose your level per discipline, not once for the whole app.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Is the content sourced?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. Every entry in the Q&amp;A library is written with citations back to classical texts and authenticated references, rather than presented as an unsourced summary. If you ever spot something that looks wrong, you can report it directly from within the app.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-group" data-group="features">
+      <div class="faq-group-title">Features</div>
+
+      <div class="faq-item" data-category="features">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What is the Hifdh Simulator?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">The Hifdh Simulator is a memorisation tool built around spaced repetition and active recall: it schedules your review sessions at the intervals your memory actually needs and tests you on the material rather than simply showing it to you again, so what you memorise stays memorised.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="features">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">How does Quiz Mode work?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">You can quiz yourself per discipline or in a mixed format, filtered to your chosen level. Your scores are saved automatically, so you can track your progress over time instead of quizzing into the void.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="features">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What's included under Adhkar &amp; Duas?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Complete morning and evening adhkar, ruqyah verses with their methodology, and a library of authenticated duas, each with Arabic text, transliteration, translation, and its source.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="features">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Does Sual work offline?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. Once installed, you can study without an internet connection, which matters for anyone reading on a commute, while travelling, or wherever a signal isn't guaranteed.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="features">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Does the app support dark mode?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, the app includes a dark mode alongside the standard light theme, the same toggle you'll find in the top corner of this website.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-group" data-group="spaces">
+      <div class="faq-group-title">Spaces &amp; Classes</div>
+
+      <div class="faq-item" data-category="spaces">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What is Spaces?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Spaces is Sual's paid, private community for serious students: threaded discussions, direct scholar Q&amp;A, and structured live classes, separate from the free content in the main app.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="spaces">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">How much does Spaces cost?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Spaces membership is ₦2,500 per month, and includes full community access, both structured classes, scholar Q&amp;A responses, and class groups. You can see the current price and what's included on the <a href="/Spaces.html">Spaces page</a>.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="spaces">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">What classes are available inside Spaces?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Two structured classes: the Arabiyyah Class, running from Duruusu-l-Lughah at beginner level through to Alfiyyah Ibn Malik and Balaghah at advanced, and the Hadeeth Class, running from the Forty Hadith of An-Nawawi through to Sahih al-Bukhari with Fath al-Bari.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="spaces">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Can I cancel Spaces anytime?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, Spaces is a monthly membership with no lock-in period, and you can cancel whenever you like from inside the app.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-group" data-group="account">
+      <div class="faq-group-title">Account &amp; Support</div>
+
+      <div class="faq-item" data-category="account">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Do I need an account for the free features?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">You can browse most of the free content right away. Creating an account lets you save your quiz scores, your Hifdh Simulator progress, and your chosen level per discipline across sessions and devices.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">How do I report an error in the content?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Every Q&amp;A entry and blog article has a way to flag an issue directly from within the app. Corrections are reviewed and, where warranted, published as an update.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">Is my data private?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Your personal study data, such as quiz history and memorisation progress, is private to your account. Spaces community activity is visible to other members of that community, in line with what you'd expect from any group discussion space. Full details are in our <a href="/privacy.html">Privacy Policy</a>.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text">How do I contact support or suggest a feature?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">You can reach us through the app directly, or join the <a href="https://whatsapp.com/channel/0029Vb8gbnB5PO0ysEFozQ46" target="_blank">WhatsApp channel</a> where updates and requests are regularly discussed with the community.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="faq-empty" id="faqEmpty">No questions in this section yet.</p>
+
+  </div>
+
+  <div class="cta-section">
+    <h2 class="cta-title">We're happy to help directly</h2>
+    <p class="cta-sub">Can't find what you're looking for here? Reach out through the app or join the community on WhatsApp.</p>
+    <div class="cta-actions">
+      <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
+      <a href="https://whatsapp.com/channel/0029Vb8gbnB5PO0ysEFozQ46" target="_blank" class="btn-outline-white">Join WhatsApp Channel</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-arabic">سُؤَال</div>
+        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.usesual.com" target="_blank">Open App</a>
+        <a href="/Features.html">Features</a>
+        <a href="/Disciplines.html">Disciplines</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/Classes.html">Classes</a>
+        <a href="/Spaces.html">Spaces</a>
+        <a href="/FAQ.html">FAQ</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Sual | سُؤَال · Built for the students of Islamic knowledge. Free forever.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open')
+      document.getElementById('hamburger').classList.toggle('open')
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open')
+      document.getElementById('hamburger').classList.remove('open')
+    }
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item')
+      var answer = item.querySelector('.faq-answer')
+      var isOpen = item.classList.contains('open')
+
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        if (openItem !== item) {
+          openItem.classList.remove('open')
+          openItem.querySelector('.faq-answer').style.maxHeight = null
+        }
+      })
+
+      if (isOpen) {
+        item.classList.remove('open')
+        answer.style.maxHeight = null
+      } else {
+        item.classList.add('open')
+        answer.style.maxHeight = answer.scrollHeight + 'px'
+      }
+    }
+
+    function filterFaqs(category, btn) {
+      document.querySelectorAll('.faq-tab').forEach(function (t) { t.classList.remove('active') })
+      btn.classList.add('active')
+
+      var groups = document.querySelectorAll('.faq-group')
+      var visibleCount = 0
+
+      groups.forEach(function (group) {
+        var groupMatch = category === 'all' || group.getAttribute('data-group') === category
+        group.style.display = groupMatch ? '' : 'none'
+        if (groupMatch) {
+          group.querySelectorAll('.faq-item').forEach(function (item) {
+            item.classList.remove('hidden')
+            visibleCount++
+          })
+        }
+      })
+
+      var empty = document.getElementById('faqEmpty')
+      if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none'
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        document.documentElement.removeAttribute('data-theme')
+      }
+      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
+      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
+    }
+
+    function getPreferredTheme() {
+      var saved = localStorage.getItem('sual-theme')
+      if (saved) return saved
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      var next = current === 'dark' ? 'light' : 'dark'
+      localStorage.setItem('sual-theme', next)
+      applyTheme(next)
+    }
+
+    applyTheme(getPreferredTheme())
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  </script>
+</body>
+</html>

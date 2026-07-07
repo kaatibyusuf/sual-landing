@@ -119,7 +119,8 @@
   .mockup-brand .dot{width:6px;height:6px;border-radius:50%;background:#2ecc71}
   .mockup-body{display:grid;grid-template-columns:180px 1fr;min-height:280px}
   .mockup-side{background:var(--blue-900);padding:18px 14px;display:flex;flex-direction:column;gap:3px}
-  .mockup-item{padding:9px 10px;border-radius:6px;font-size:.74rem;color:rgba(255,255,255,.55)}
+  .mockup-item{padding:9px 10px;border-radius:6px;font-size:.74rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:9px}
+  .mockup-item svg{width:15px;height:15px;flex-shrink:0}
   .mockup-item.active{background:rgba(47,143,224,.22);color:#9cd0f5}
   .mockup-content{background:var(--alt);padding:18px}
   .mockup-title{font-size:.85rem;font-weight:700;color:var(--blue-700);margin-bottom:12px;font-family:var(--display)}
@@ -218,6 +219,26 @@
   .why-title{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:6px}
   .why-desc{font-size:.86rem;color:var(--muted);line-height:1.75}
 
+  /* FAQ */
+  .faq{background:var(--alt)}
+  .faq-list{display:flex;flex-direction:column;gap:10px;max-width:760px}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s ease}
+  .faq-item.open{border-color:var(--blue-500)}
+  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px 22px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--sans)}
+  .faq-q-text{font-size:.94rem;font-weight:600;color:var(--ink)}
+  .faq-icon{position:relative;width:20px;height:20px;flex-shrink:0}
+  .faq-icon::before,.faq-icon::after{content:'';position:absolute;top:50%;left:50%;background:var(--blue-700);
+    transform:translate(-50%,-50%);transition:transform .3s ease}
+  .faq-icon::before{width:12px;height:2px}
+  .faq-icon::after{width:2px;height:12px}
+  .faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+  .faq-item.open .faq-icon::before{transform:translate(-50%,-50%) rotate(180deg)}
+  .faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+  .faq-item.open .faq-a-wrap{grid-template-rows:1fr}
+  .faq-a-inner{overflow:hidden}
+  .faq-a{padding:0 22px 20px;font-size:.87rem;color:var(--muted);line-height:1.8}
+
   /* Waitlist */
   .waitlist{background:var(--alt)}
   .waitlist-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:44px}
@@ -314,6 +335,7 @@
     <li><a href="/Spaces.html">Spaces</a></li>
     <li><a href="/blog.html">Blog</a></li>
     <li><a href="/Why.html">Why Sual</a></li>
+    <li><a href="/FAQ.html">FAQ</a></li>
     <li><a href="/Waitlist.html">Waitlist</a></li>
     <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
     <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
@@ -328,6 +350,7 @@
   <a href="/Classes.html" onclick="closeMenu()">Classes</a>
   <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
   <a href="/Why.html" onclick="closeMenu()">Why Sual</a>
+  <a href="/FAQ.html" onclick="closeMenu()">FAQ</a>
   <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
   <a href="/blog.html" onclick="closeMenu()">Blog</a>
   <a href="https://app.usesual.com/" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
@@ -350,13 +373,13 @@
         </div>
         <div class="mockup-body">
           <div class="mockup-side">
-            <div class="mockup-item active">🏠 Home</div>
-            <div class="mockup-item">🎯 Quiz</div>
-            <div class="mockup-item">🤲 Adhkar</div>
-            <div class="mockup-item">📜 Stories</div>
-            <div class="mockup-item">🗓️ Calendar</div>
-            <div class="mockup-item">🌐 Spaces</div>
-            <div class="mockup-item">🎙️ Tajweed</div>
+            <div class="mockup-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg> Home</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5" fill="currentColor"/></svg> Quiz</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13V4a1 1 0 0 1 1-1 8 8 0 0 1 8 8v9z"/><path d="M13 20a7 7 0 0 0 7-7V4a1 1 0 0 0-1-1 8 8 0 0 0-8 8v9z"/></svg> Adhkar</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg> Stories</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Calendar</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="18" cy="9" r="2.5"/><path d="M22 21v-.6a3.5 3.5 0 0 0-3-3.46"/></svg> Spaces</div>
+            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5v6a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg> Tajweed</div>
           </div>
           <div class="mockup-content">
             <div class="mockup-title">Today's Questions</div>
@@ -578,6 +601,65 @@
   </div>
 </section>
 
+<section class="faq" id="faq">
+  <div class="inner">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="sec-title">Questions, answered</h2>
+    <p class="sec-sub">Everything students usually ask before getting started.</p>
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Is Sual actually free?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. The core app — 700+ scholarly Q&amp;A entries, quizzes, Adhkar &amp; Duas, Stories of the Salaf, the Islamic calendar, and the Tajweed section — is free and always will be, with no ads. Spaces, the paid community with live classes, is the only part that costs anything, because it involves real ongoing costs like scholar time and class hosting.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What's the difference between the free app and Spaces?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">The free app gives you all the knowledge content: Q&amp;A, quizzes, Adhkar, Tajweed, and more, across all seven disciplines. Spaces (₦2,500/month) adds a private community, direct scholar-verified answers to your own questions, and enrollment in the two structured live classes — Arabiyyah and Hadeeth.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Do I need to already know Arabic to use Sual?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">No. Beginner-level content assumes no prior background — Arabic terms are always given with tashkeel and a proper transliteration alongside the English. If you want to build real Arabic ability, the Arabiyyah Class inside Spaces takes you from the Duruusu-l-Lughah all the way to reading classical texts independently.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How is the content sourced and verified?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Every answer in the app cites its classical source rather than presenting a claim on its own authority. Content is written at the level of a serious student — detailed enough to be genuinely useful, without drifting from the classical tradition it's drawn from.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Does Sual work without an internet connection?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. Install the app and the knowledge content is available offline, so you can keep studying on a flight, during a commute with no signal, or anywhere else connectivity isn't guaranteed.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I cancel a Spaces membership anytime?</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes — Spaces is billed monthly with no lock-in, and you can cancel anytime. Cancelling only affects Spaces; the free app and all its content stay available to you regardless.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section class="waitlist" id="waitlist">
   <div class="inner">
     <span class="eyebrow">Stay Updated</span>
@@ -699,6 +781,15 @@
       if (el) animateCounter(el, c.target, 1800, c.suffix)
     })
   }
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item')
+    var wasOpen = item.classList.contains('open')
+    item.parentElement.querySelectorAll('.faq-item.open').forEach(function (el) {
+      el.classList.remove('open')
+    })
+    if (!wasOpen) item.classList.add('open')
+  }
+
   var statsSection = document.querySelector('.stats')
   var counted = false
   var observer = new IntersectionObserver(function (entries) {
