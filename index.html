@@ -3,799 +3,699 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sual | سُؤَال — Islamic Knowledge App</title>
-<meta name="description" content="Sual is your companion for the Islamic sciences — ask, learn, and test your knowledge in Fiqh, Seerah, Arabiyyah, Usul al-Fiqh, Sarf, Nahw, and Tafseer." />
+<title>Sual | سُؤَال — Islamic Knowledge, Verified</title>
+<meta name="description" content="Sual is where students learn the Islamic sciences with structure, teachers guide real circles, and parents can actually see the progress. Seven disciplines, Hifdh tracking, UTME exam prep, and a moderated scholarly community." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-  :root{
-    --blue-900:#06263f; --blue-700:#0a4a78; --blue-500:#1c7ed6; --blue-100:#eaf3fc;
-    --stats-tint:#eaf3fc; --stats-num:#0a4a78; --stats-label:#57657d;
-    --ink:#0b1526; --muted:#57657d; --line:#dde6f0;
-    --bg:#ffffff; --card:#ffffff; --alt:#f6f9fd;
-    --nav-bg:rgba(255,255,255,0.92); --menu-bg:rgba(255,255,255,0.98);
-    --shadow:rgba(10,74,120,0.12);
-    --display:'Space Grotesk',sans-serif; --arabic:'Amiri',serif; --sans:'Inter',sans-serif;
-  }
-  html[data-theme="dark"]{
-    --blue-900:#03131f; --blue-700:#4fa8e8; --blue-500:#2f8fe0; --blue-100:#0f2233;
-    --stats-tint:#06263f; --stats-num:#4fa8e8; --stats-label:rgba(255,255,255,.6);
-    --ink:#e9f0fa; --muted:#93a3be; --line:#1f2f42;
-    --bg:#0a1420; --card:#101d2e; --alt:#0d1a29;
-    --nav-bg:rgba(10,20,32,0.88); --menu-bg:rgba(10,20,32,0.97);
-    --shadow:rgba(0,0,0,0.45);
+  :root {
+    --deep-blue: #094570;
+    --sky-blue: #85ccff;
+    --bg-light: #f0f8ff;
+    --white: #ffffff;
+    --ink: #14232f;
+    --slate: #56728a;
+    --brass: #b7950b;
+    --border: #dceafb;
+    --shadow: 0 20px 45px -20px rgba(9, 69, 112, 0.25);
+    --radius: 16px;
   }
 
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.6;transition:background .3s ease,color .3s ease;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .arabic { font-family: 'Amiri', serif; }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: none; }
 
-  /* corner bracket — the recurring sharp signature mark */
-  .bracket{position:relative}
-  .bracket::before,.bracket::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--blue-500);opacity:0;transition:opacity .2s ease}
-  .bracket::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
-  .bracket::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
-  .bracket:hover::before,.bracket:hover::after,.bracket.show::before,.bracket.show::after{opacity:1}
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 88px 0; }
+  .section--tight { padding: 64px 0; }
+  .bg-light { background: var(--bg-light); }
 
-  /* ---- splash ---- */
-  #splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(155deg,#03131f,#06263f 55%,#0a4a78);
-    display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
-  #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-  .splash-inner{text-align:center;animation:splashIn .7s cubic-bezier(.16,1,.3,1) both}
-  @keyframes splashIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
-  .splash-arabic{font-family:var(--arabic);font-size:clamp(3rem,10vw,5.5rem);color:#fff;margin-bottom:8px;
-    animation:glow 1.8s ease-in-out infinite alternate}
-  @keyframes glow{from{text-shadow:0 0 16px rgba(47,143,224,.4)}to{text-shadow:0 0 40px rgba(47,143,224,.85)}}
-  .splash-latin{font-family:var(--display);font-weight:700;font-size:clamp(1rem,3vw,1.3rem);color:#6fb6ef;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px;animation:fadeUp .7s ease .25s both}
-  .splash-tag{font-family:var(--arabic);font-size:.95rem;color:rgba(255,255,255,.45);animation:fadeUp .7s ease .5s both}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; }
+  .btn-primary { background: var(--deep-blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(9,69,112,0.5); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(9,69,112,0.55); }
+  .btn-secondary { background: transparent; color: var(--deep-blue); border: 2px solid var(--sky-blue); }
+  .btn-secondary:hover { background: var(--bg-light); }
+  .btn-white { background: #fff; color: var(--deep-blue); }
+  .btn-white:hover { background: var(--sky-blue); color: var(--deep-blue); }
+  .btn:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 3px; }
 
-  /* ---- nav ---- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-    padding:16px 48px;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
-    transition:background .3s ease,border-color .3s ease}
-  .theme-toggle,.theme-toggle-mobile{background:transparent;border:1.5px solid var(--line);cursor:pointer;border-radius:8px;
-    width:34px;height:34px;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease}
-  .theme-toggle:hover,.theme-toggle-mobile:hover{border-color:var(--blue-500)}
-  .theme-toggle-mobile{display:none;margin-right:8px}
-  .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-  .nav-logo-arabic{font-family:var(--arabic);font-size:1.5rem;color:var(--blue-700);font-weight:700}
-  .nav-logo-latin{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--blue-700);letter-spacing:-0.01em}
-  .nav-links{display:flex;align-items:center;gap:26px;list-style:none}
-  .nav-links a{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:500;transition:color .15s}
-  .nav-links li a:not(.nav-cta):hover{color:var(--blue-700)}
-  .nav-cta{padding:10px 22px;background:var(--blue-700);color:#fff!important;border-radius:8px;font-weight:600!important;
-    font-size:.83rem!important;transition:all .2s ease!important}
-  .nav-cta:hover{background:var(--blue-500);box-shadow:0 4px 14px rgba(28,126,214,.35)}
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); }
+  .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .nav-links a:hover { color: var(--deep-blue); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-login { font-weight: 600; font-size: 0.92rem; color: var(--deep-blue); }
+  .nav-toggle { display: none; background: none; padding: 8px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--deep-blue); margin: 5px 0; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
-  .hamburger span{display:block;width:22px;height:2px;background:var(--blue-700);border-radius:1px;transition:all .3s ease}
-  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .hamburger.open span:nth-child(2){opacity:0}
-  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  /* Mobile hamburger menu panel — carries the FULL page list */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .mobile-menu.open { max-height: 620px; overflow-y: auto; }
+  .mobile-menu a {
+    padding: 14px 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:hover { background: var(--bg-light); color: var(--deep-blue); }
 
-  .mobile-menu{display:none;position:fixed;top:65px;left:0;right:0;z-index:99;background:var(--menu-bg);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);padding:10px 20px 20px;flex-direction:column;gap:2px}
-  .mobile-menu.open{display:flex;animation:slideDown .25s ease both}
-  @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-  .mobile-menu a{padding:12px 14px;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;display:block;border-bottom:1px solid var(--line)}
-  .mobile-menu .mobile-cta{margin-top:10px;background:var(--blue-700);color:#fff!important;text-align:center;border-radius:8px;border-bottom:none}
-
-  /* ---- hero ---- */
-  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:130px 48px 70px;
-    background:
-      linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%),
-      repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px),
-      repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px);
-    background-blend-mode:normal; position:relative;overflow:hidden}
-  html[data-theme="dark"] .hero{opacity:1}
-  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%, var(--bg) 30%, transparent 100%);pointer-events:none}
-  .hero-inner{max-width:860px;text-align:center;position:relative;z-index:1}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:var(--blue-100);
-    border-radius:100px;font-size:.76rem;font-weight:600;color:var(--blue-700);margin-bottom:26px}
-  .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue-500);animation:pulse 1.6s ease infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  .hero-arabic{font-family:var(--arabic);font-size:clamp(2.6rem,7vw,4.6rem);color:var(--blue-700);line-height:1.15;margin-bottom:6px}
-  .hero-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.5rem);color:var(--ink);margin-bottom:18px;letter-spacing:-0.02em}
-  .hero-title span{color:var(--blue-500)}
-  .hero-sub{font-size:clamp(1rem,2.3vw,1.14rem);color:var(--muted);max-width:560px;margin:0 auto 38px;line-height:1.75}
-  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
-  .btn-primary{padding:14px 30px;background:var(--blue-700);color:#fff;border-radius:8px;font-weight:600;font-size:.92rem;
-    text-decoration:none;transition:all .2s ease;box-shadow:0 6px 20px rgba(10,74,120,.25)}
-  .btn-primary:hover{background:var(--blue-500);transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,126,214,.35)}
-  .btn-secondary{padding:14px 30px;background:transparent;color:var(--blue-700);border:1.5px solid var(--line);border-radius:8px;
-    font-weight:600;font-size:.92rem;text-decoration:none;transition:all .2s ease}
-  .btn-secondary:hover{border-color:var(--blue-700);transform:translateY(-2px)}
-
-  /* app mockup — sharp, minimal, no macOS dots */
-  .mockup{max-width:720px;margin:0 auto;position:relative}
-  .mockup-frame{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 70px var(--shadow);overflow:hidden}
-  html[data-theme="dark"] .mockup-frame{border-color:#2a3f56;box-shadow:0 0 0 1px rgba(47,143,224,.15), 0 30px 70px rgba(0,0,0,.6), 0 0 60px rgba(28,126,214,.1)}
-  .mockup-top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
-  .mockup-brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:.85rem;color:var(--blue-700)}
-  .mockup-brand .dot{width:6px;height:6px;border-radius:50%;background:#2ecc71}
-  .mockup-body{display:grid;grid-template-columns:180px 1fr;min-height:280px}
-  .mockup-side{background:var(--blue-900);padding:18px 14px;display:flex;flex-direction:column;gap:3px}
-  .mockup-item{padding:9px 10px;border-radius:6px;font-size:.74rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:9px}
-  .mockup-item svg{width:15px;height:15px;flex-shrink:0}
-  .mockup-item.active{background:rgba(47,143,224,.22);color:#9cd0f5}
-  .mockup-content{background:var(--alt);padding:18px}
-  .mockup-title{font-size:.85rem;font-weight:700;color:var(--blue-700);margin-bottom:12px;font-family:var(--display)}
-  .mockup-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px;margin-bottom:8px}
-  .mockup-q{font-size:.76rem;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.5}
-  .mockup-tags{display:flex;gap:5px}
-  .mockup-tag{padding:2px 9px;background:var(--blue-100);border-radius:100px;font-size:.64rem;color:var(--blue-700);font-weight:600}
-
-  /* ---- stats ---- */
-  .stats{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
-  .stats-inner{max-width:1100px;margin:0 auto;padding:64px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:40px;text-align:center}
-  .stat-num{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--blue-700);line-height:1}
-  .stat-label{font-size:.78rem;color:var(--muted);font-weight:500;margin-top:6px}
-  html[data-theme="dark"] .stat-num{color:var(--blue-500)}
-
-  /* ---- sections ---- */
-  section{padding:88px 48px;transition:background .3s ease}
-  .inner{max-width:1020px;margin:0 auto}
-  .eyebrow{display:inline-block;padding:4px 12px;background:var(--blue-100);border-radius:6px;font-size:.72rem;font-weight:700;color:var(--blue-700);
-    text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
-  .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--ink);margin-bottom:12px;letter-spacing:-0.02em}
-  .sec-sub{font-size:.98rem;color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:46px}
-  .sec-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--blue-700);
-    text-decoration:none;margin-top:22px;transition:gap .15s ease}
-  .sec-link:hover{gap:10px}
-
-  /* Features */
-  .features{background:var(--card)}
-  .features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  .feature-card{padding:26px;background:var(--alt);border:1px solid var(--line);border-radius:10px;transition:all .2s ease}
-  .feature-card:hover{border-color:var(--blue-500);transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow)}
-  .feature-icon{width:38px;height:38px;border-radius:8px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--blue-700)}
-  .feature-icon svg{width:20px;height:20px}
-  .feature-name{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:8px}
-  .feature-desc{font-size:.86rem;color:var(--muted);line-height:1.75}
-
-  /* Disciplines */
-  .disciplines{background:var(--alt)}
-  .disc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-  .disc-card{padding:24px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;
-    transition:all .2s ease;text-decoration:none}
-  .disc-card:hover{border-color:var(--blue-500);transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow)}
-  .disc-arabic{font-family:var(--arabic);font-size:1.4rem;color:var(--blue-700);margin-bottom:8px}
-  .disc-name{font-size:.88rem;font-weight:600;color:var(--ink)}
-
-  /* Levels */
-  .levels{background:var(--blue-900)}
-  .levels .eyebrow{background:rgba(255,255,255,.1);color:#9cd0f5}
-  .levels .sec-title{color:#fff}
-  .levels .sec-sub{color:rgba(255,255,255,.65)}
-  .levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-  .level-card{padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04);transition:all .2s ease}
-  .level-card:hover{background:rgba(255,255,255,.07);border-color:rgba(47,143,224,.5)}
-  .level-badge{display:inline-block;padding:4px 12px;border-radius:6px;font-size:.72rem;font-weight:700;margin-bottom:14px}
-  .level-title{font-family:var(--display);font-size:1rem;font-weight:600;color:#fff;margin-bottom:6px}
-  .level-arabic{font-family:var(--arabic);font-size:1rem;color:#6fb6ef;margin-bottom:10px}
-  .level-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.75}
-
-  /* Classes */
-  .classes{background:var(--card)}
-  .classes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .class-card{padding:28px;background:var(--alt);border:1px solid var(--line);border-radius:10px}
-  .class-name{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:2px}
-  .class-arabic{font-family:var(--arabic);font-size:1rem;color:var(--blue-700);margin-bottom:12px}
-  .class-desc{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:16px}
-  .class-levels{display:flex;gap:6px;flex-wrap:wrap}
-  .class-level-tag{font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--blue-100);color:var(--blue-700)}
-
-  /* Spaces */
-  .spaces-section{background:var(--alt)}
-  .spaces-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:44px;
-    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .spaces-title{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-  .spaces-arabic{font-family:var(--arabic);font-size:1.1rem;color:var(--blue-700);margin-bottom:16px}
-  .spaces-desc{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:22px}
-  .spaces-features-list{display:flex;flex-direction:column;gap:11px}
-  .spaces-feature{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--ink)}
-  .spaces-feature .check{width:18px;height:18px;border-radius:5px;background:var(--blue-100);color:var(--blue-700);
-    display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .spaces-feature .check svg{width:11px;height:11px}
-  .spaces-price-display{background:var(--blue-900);border-radius:10px;padding:30px;text-align:center;color:#fff}
-  .spaces-price-label{font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-  .spaces-price-amount{font-family:var(--display);font-size:2.3rem;font-weight:700;color:#6fb6ef}
-  .spaces-price-period{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:20px}
-  .spaces-price-items{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;text-align:left}
-  .spaces-price-item{font-size:.8rem;color:rgba(255,255,255,.85)}
-  .spaces-btn{display:block;padding:13px 24px;background:var(--blue-500);color:#fff;border-radius:8px;
-    font-weight:600;font-size:.88rem;text-decoration:none;transition:all .2s ease}
-  .spaces-btn:hover{background:#4fa8e8}
-
-  /* Why */
-  .why{background:var(--card)}
-  .why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px 30px}
-  .why-item{display:flex;gap:14px}
-  .why-item .mark{width:8px;height:8px;border-radius:2px;background:var(--blue-500);flex-shrink:0;margin-top:7px}
-  .why-title{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:6px}
-  .why-desc{font-size:.86rem;color:var(--muted);line-height:1.75}
-
-  /* FAQ */
-  .faq{background:var(--alt)}
-  .faq-list{display:flex;flex-direction:column;gap:10px;max-width:760px}
-  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s ease}
-  .faq-item.open{border-color:var(--blue-500)}
-  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:20px 22px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--sans)}
-  .faq-q-text{font-size:.94rem;font-weight:600;color:var(--ink)}
-  .faq-icon{position:relative;width:20px;height:20px;flex-shrink:0}
-  .faq-icon::before,.faq-icon::after{content:'';position:absolute;top:50%;left:50%;background:var(--blue-700);
-    transform:translate(-50%,-50%);transition:transform .3s ease}
-  .faq-icon::before{width:12px;height:2px}
-  .faq-icon::after{width:2px;height:12px}
-  .faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
-  .faq-item.open .faq-icon::before{transform:translate(-50%,-50%) rotate(180deg)}
-  .faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
-  .faq-item.open .faq-a-wrap{grid-template-rows:1fr}
-  .faq-a-inner{overflow:hidden}
-  .faq-a{padding:0 22px 20px;font-size:.87rem;color:var(--muted);line-height:1.8}
-
-  /* Waitlist */
-  .waitlist{background:var(--alt)}
-  .waitlist-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:44px}
-  .waitlist-stats{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:40px;flex-wrap:wrap}
-  .waitlist-stat{text-align:center}
-  .waitlist-stat-num{display:block;font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--blue-700);line-height:1;margin-bottom:4px}
-  .waitlist-stat-label{font-size:.75rem;color:var(--muted)}
-  .waitlist-divider{width:1px;height:36px;background:var(--line)}
-  .waitlist-form{display:flex;flex-direction:column;align-items:center;gap:12px}
-  .waitlist-btn{display:inline-block;padding:16px 46px;background:var(--blue-700);color:#fff;
-    border-radius:8px;font-weight:700;font-size:.98rem;text-decoration:none;transition:all .2s ease;box-shadow:0 6px 20px rgba(10,74,120,.25)}
-  .waitlist-btn:hover{background:var(--blue-500);transform:translateY(-2px);box-shadow:0 10px 28px rgba(28,126,214,.35)}
-  .waitlist-note{font-size:.76rem;color:var(--muted)}
-
-  /* Community */
-  .community{background:var(--blue-900);text-align:center}
-  .community .sec-title{color:#fff}
-  .community .sec-sub{color:rgba(255,255,255,.75);margin:0 auto 34px}
-  .community .eyebrow{background:rgba(255,255,255,.1);color:#9cd0f5}
-  .community-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn-white{padding:14px 30px;background:#fff;color:var(--blue-900);border-radius:8px;font-weight:700;font-size:.92rem;text-decoration:none;transition:all .2s ease}
-  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  .btn-outline-white{padding:14px 30px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);
-    border-radius:8px;font-weight:700;font-size:.92rem;text-decoration:none;transition:all .2s ease}
-  .btn-outline-white:hover{border-color:#fff}
-
-  /* Footer */
-  footer{background:#03131f;padding:48px 48px 36px}
-  .footer-inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:start}
-  .footer-arabic{font-family:var(--arabic);font-size:1.8rem;color:#6fb6ef;margin-bottom:6px}
-  .footer-tagline{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:18px;max-width:340px;line-height:1.7}
-  .footer-social{display:flex;gap:10px}
-  .footer-social a{padding:7px 14px;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:rgba(255,255,255,.65);
-    text-decoration:none;font-size:.76rem;font-weight:600;transition:all .15s}
-  .footer-social a:hover{border-color:var(--blue-500);color:#6fb6ef}
-  .footer-links{display:flex;flex-direction:column;gap:11px;align-items:flex-end}
-  .footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.82rem}
-  .footer-links a:hover{color:#6fb6ef}
-  .footer-copy{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:22px;text-align:center;font-size:.74rem;color:rgba(255,255,255,.35)}
-
-  @media (max-width:768px){
-    nav{padding:14px 20px}
-    .nav-links{display:none}
-    .hamburger{display:flex}
-    .theme-toggle-mobile{display:flex}
-    .hero{padding:110px 20px 56px}
-    .mockup-side{display:none}
-    .mockup-body{grid-template-columns:1fr}
-    section{padding:60px 20px}
-    .stats-inner{padding:44px 20px}
-    footer{padding:40px 20px 30px}
-    .footer-inner{grid-template-columns:1fr}
-    .footer-links{align-items:flex-start}
-    .hero-actions,.community-actions{flex-direction:column;align-items:center}
-    .waitlist-card{padding:26px 20px}
-    .waitlist-divider{display:none}
-    .spaces-card{grid-template-columns:1fr;padding:28px}
-    .levels{padding:60px 20px}
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .mobile-menu { display: flex; }
   }
 
-  @keyframes heroFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  .hero-inner>*{animation:heroFadeUp .55s ease both}
-  .hero-inner>*:nth-child(1){animation-delay:.06s}
-  .hero-inner>*:nth-child(2){animation-delay:.12s}
-  .hero-inner>*:nth-child(3){animation-delay:.18s}
-  .hero-inner>*:nth-child(4){animation-delay:.24s}
-  .hero-inner>*:nth-child(5){animation-delay:.3s}
-  .hero-inner>*:nth-child(6){animation-delay:.36s}
+  /* Hero */
+  .hero { padding: 80px 0 100px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); margin-bottom: 20px; }
+  .hero-sub { font-size: 1.08rem; color: var(--slate); max-width: 480px; margin-bottom: 32px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+  .hero-note { font-size: 0.85rem; color: var(--slate); display: flex; align-items: center; gap: 8px; }
+  .hero-note svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  /* Hero mockup */
+  .mockup-card {
+    background: var(--white); border-radius: 20px; padding: 22px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .mockup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .mockup-title { font-size: 0.95rem; font-weight: 700; color: var(--deep-blue); }
+  .mockup-badge { font-size: 0.72rem; font-weight: 700; color: var(--brass); background: rgba(183,149,11,0.1); padding: 4px 10px; border-radius: 999px; }
+  .moon-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 18px; }
+  .moon-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .moon-cell span { font-size: 0.68rem; color: var(--slate); font-weight: 600; }
+  .quiz-mini { background: var(--bg-light); border-radius: 14px; padding: 16px; }
+  .quiz-mini-q { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .quiz-mini-opt { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 8px 10px; border-radius: 8px; background: #fff; margin-bottom: 6px; border: 1px solid var(--border); }
+  .quiz-mini-opt.correct { border-color: #2e7d32; background: rgba(46,125,50,0.07); color: #1b5e20; font-weight: 600; }
+  .quiz-mini-letter { width: 20px; height: 20px; border-radius: 50%; background: var(--deep-blue); color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .quiz-mini-opt.correct .quiz-mini-letter { background: #2e7d32; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Audience tabs */
+  .tabs-nav { display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border); color: var(--slate);
+    padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+    transition: all 0.15s ease;
+  }
+  .tab-btn[aria-selected="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: #fff; }
+  .tab-btn:hover:not([aria-selected="true"]) { border-color: var(--sky-blue); color: var(--deep-blue); }
+
+  .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .benefit-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .benefit-icon {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--bg-light);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .benefit-icon svg { width: 24px; height: 24px; stroke: var(--deep-blue); }
+  .benefit-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .benefit-card p { font-size: 0.9rem; color: var(--slate); }
+
+  @media (max-width: 800px) {
+    .benefit-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Trust strip */
+  .trust-strip { text-align: center; }
+  .trust-label { font-size: 0.85rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 28px; }
+  .trust-row { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .trust-item { text-align: center; }
+  .trust-num { font-size: 2rem; font-weight: 800; color: var(--deep-blue); font-variant-numeric: tabular-nums; }
+  .trust-item span { display: block; font-size: 0.82rem; color: var(--slate); margin-top: 4px; }
+
+  /* Feature cards (overview grid) — icon + text only, no images */
+  .feature-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 30px; opacity: 0; transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.35s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.2s ease;
+  }
+  .feature-card.in-view { opacity: 1; transform: translateY(0); }
+  .feature-card:hover { box-shadow: var(--shadow); border-color: var(--sky-blue); transform: translateY(-4px); }
+  .feature-card-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--bg-light);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    transition: background 0.2s ease;
+  }
+  .feature-card-icon svg { width: 26px; height: 26px; stroke: var(--deep-blue); transition: stroke 0.2s ease; }
+  .feature-card h3 { font-size: 1.08rem; margin-bottom: 10px; transition: color 0.2s ease; }
+  .feature-card p { font-size: 0.92rem; color: var(--slate); transition: color 0.2s ease; }
+
+  .feature-card.active { background: var(--deep-blue); border-color: var(--deep-blue); }
+  .feature-card.active h3,
+  .feature-card.active p { color: #fff; }
+  .feature-card.active .feature-card-icon { background: rgba(255,255,255,0.16); }
+  .feature-card.active .feature-card-icon svg { stroke: #fff; }
+
+  @media (max-width: 900px) {
+    .feature-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .feature-cards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Feature deep-dive rows */
+  .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .feature-row.reverse .feature-copy { order: 2; }
+  .feature-row.reverse .feature-visual { order: 1; }
+  .feature-copy h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 16px; }
+  .feature-copy p { color: var(--slate); font-size: 1rem; margin-bottom: 18px; }
+  .feature-list { display: flex; flex-direction: column; gap: 12px; }
+  .feature-list-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; color: var(--ink); }
+  .feature-list-item svg { width: 18px; height: 18px; stroke: #2e7d32; flex-shrink: 0; margin-top: 2px; }
+
+  .feature-visual { background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+
+  @media (max-width: 900px) {
+    .feature-row, .feature-row.reverse { grid-template-columns: 1fr; }
+    .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; }
+  }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .price-card {
+    background: #fff; border: 2px solid var(--border); border-radius: 20px;
+    padding: 32px; display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .price-card.in-view { opacity: 1; transform: translateY(0); }
+  .price-card:hover { box-shadow: var(--shadow); }
+  .price-card.featured { border-color: var(--deep-blue); position: relative; }
+  .price-card.featured::before {
+    content: 'Most Popular'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--deep-blue); color: #fff; font-size: 0.7rem; font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; letter-spacing: 0.03em;
+  }
+  .price-name { font-size: 1.1rem; font-weight: 800; color: var(--deep-blue); margin-bottom: 6px; }
+  .price-sub { font-size: 0.85rem; color: var(--slate); margin-bottom: 20px; min-height: 40px; }
+  .price-amount { font-size: 2.1rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .price-amount span { font-size: 0.95rem; font-weight: 600; color: var(--slate); }
+  .price-alt { font-size: 0.8rem; color: var(--brass); font-weight: 700; margin-bottom: 20px; }
+  .price-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; flex: 1; }
+  .price-list-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; color: var(--ink); }
+  .price-list-item svg { width: 16px; height: 16px; stroke: #2e7d32; flex-shrink: 0; margin-top: 2px; }
+  .price-cta { text-align: center; }
+
+  @media (max-width: 900px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Testimonials */
+  .testi-wrap { position: relative; max-width: 720px; margin: 0 auto; }
+  .testi-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 40px; text-align: center; box-shadow: var(--shadow); }
+  .testi-quote { font-size: 1.15rem; color: var(--ink); margin-bottom: 22px; font-weight: 500; }
+  .testi-person { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .testi-name { font-weight: 700; font-size: 0.92rem; color: var(--deep-blue); }
+  .testi-role { font-size: 0.82rem; color: var(--slate); }
+  .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+  .testi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .testi-dot[aria-current="true"] { background: var(--deep-blue); width: 22px; border-radius: 4px; }
+
+  /* Final CTA + Footer — one continuous colour block */
+  .final-cta { background: var(--deep-blue); text-align: center; padding: 90px 0; }
+  .final-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 16px; }
+  .final-cta p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 32px; }
+
+  footer.site-footer { background: var(--deep-blue); color: rgba(255,255,255,0.75); padding: 44px 0 28px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer-links a:hover { color: #fff; }
+  .footer-social { display: flex; gap: 14px; }
+  .footer-social a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+  .footer-social svg { width: 16px; height: 16px; stroke: #fff; }
+  .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+    .feature-card, .price-card { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div id="splash">
-  <div class="splash-inner">
-    <div class="splash-arabic">سُؤَال</div>
-    <div class="splash-latin">Sual</div>
-    <div class="splash-tag">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيم</div>
-  </div>
-</div>
-
-<nav>
-  <a href="/" class="nav-logo">
-    <span class="nav-logo-arabic">سُؤَال</span>
-    <span class="nav-logo-latin">Sual</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/Features.html">Features</a></li>
-    <li><a href="/Disciplines.html">Disciplines</a></li>
-    <li><a href="/Classes.html">Classes</a></li>
-    <li><a href="/Spaces.html">Spaces</a></li>
-    <li><a href="/blog.html">Blog</a></li>
-    <li><a href="/Why.html">Why Sual</a></li>
-    <li><a href="/FAQ.html">FAQ</a></li>
-    <li><a href="/Waitlist.html">Waitlist</a></li>
-    <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
-    <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
-  </ul>
-  <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/Features.html" onclick="closeMenu()">Features</a>
-  <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
-  <a href="/Classes.html" onclick="closeMenu()">Classes</a>
-  <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
-  <a href="/Why.html" onclick="closeMenu()">Why Sual</a>
-  <a href="/FAQ.html" onclick="closeMenu()">FAQ</a>
-  <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
-  <a href="/blog.html" onclick="closeMenu()">Blog</a>
-  <a href="https://app.usesual.com/" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
-</div>
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-arabic">سُؤَال</div>
-    <h1 class="hero-title">The Islamic <span>knowledge</span> app</h1>
-    <p class="hero-sub">Ask. Learn. Test. Your companion for the seven Islamic sciences, built on classical scholarship and designed for the serious student.</p>
-    <div class="hero-actions">
-      <a href="https://app.usesual.com/" target="_blank" class="btn-primary">Open Sual App →</a>
-      <a href="/Features.html" class="btn-secondary">Explore Features</a>
-    </div>
-    <div class="mockup bracket">
-      <div class="mockup-frame">
-        <div class="mockup-top">
-          <div class="mockup-brand"><span class="dot"></span> Sual</div>
-          <div style="font-size:.7rem;color:var(--muted)">Usul al-Fiqh · Intermediate</div>
-        </div>
-        <div class="mockup-body">
-          <div class="mockup-side">
-            <div class="mockup-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg> Home</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5" fill="currentColor"/></svg> Quiz</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13V4a1 1 0 0 1 1-1 8 8 0 0 1 8 8v9z"/><path d="M13 20a7 7 0 0 0 7-7V4a1 1 0 0 0-1-1 8 8 0 0 0-8 8v9z"/></svg> Adhkar</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg> Stories</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Calendar</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="18" cy="9" r="2.5"/><path d="M22 21v-.6a3.5 3.5 0 0 0-3-3.46"/></svg> Spaces</div>
-            <div class="mockup-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5v6a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg> Tajweed</div>
-          </div>
-          <div class="mockup-content">
-            <div class="mockup-title">Today's Questions</div>
-            <div class="mockup-card">
-              <div class="mockup-q">What are the five essential objectives of Shariah (Maqasid Ash-Shariah)?</div>
-              <div class="mockup-tags"><span class="mockup-tag">maqasid</span><span class="mockup-tag">intermediate</span></div>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-q">What is the difference between qat'i and zanni evidence?</div>
-              <div class="mockup-tags"><span class="mockup-tag">usul</span><span class="mockup-tag">daleel</span></div>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-q">What is Al-Qiyas and what are its four pillars?</div>
-              <div class="mockup-tags"><span class="mockup-tag">qiyas</span><span class="mockup-tag">illah</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="Features.html">Features</a>
+      <a href="Disciplines.html">Disciplines</a>
+      <a href="Community.html">Community</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="FAQ.html">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-login" href="https://app.usesual.com">Log In</a>
+      <a class="btn btn-primary" href="https://app.usesual.com" style="padding:10px 20px;">Get Started Free</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
-</div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="Features.html">Features</a>
+    <a href="Disciplines.html">Disciplines</a>
+    <a href="Classes.html">Classes</a>
+    <a href="Community.html">Community</a>
+    <a href="Spaces.html">Spaces</a>
+    <a href="blog.html">Blog</a>
+    <a href="Why.html">Why Sual</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="Waitlist.html">Waitlist</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="delete-account.html">Delete Account</a>
+  </nav>
+</header>
 
-<div class="stats">
-  <div class="stats-inner">
-    <div><div class="stat-num" id="stat1">700+</div><div class="stat-label">Scholarly Q&amp;A Entries</div></div>
-    <div><div class="stat-num" id="stat2">420+</div><div class="stat-label">Quiz Questions</div></div>
-    <div><div class="stat-num" id="stat3">7</div><div class="stat-label">Islamic Disciplines</div></div>
-    <div><div class="stat-num" id="stat4">3</div><div class="stat-label">Learning Levels</div></div>
-    <div><div class="stat-num" id="stat5">2</div><div class="stat-label">Live Classes</div></div>
-    <div><div class="stat-num" id="stat6">7000+</div><div class="stat-label">Community Members</div></div>
-  </div>
-</div>
-
-<section class="features" id="features">
-  <div class="inner">
-    <span class="eyebrow">Features</span>
-    <h2 class="sec-title">Everything you need to study Islam</h2>
-    <p class="sec-sub">Built for the serious student who wants depth, not surface-level summaries.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <div class="feature-name">Levelled Scholarly Q&amp;A</div>
-        <div class="feature-desc">700+ curated questions and detailed answers across three levels — Beginner, Intermediate, and Advanced. Sourced from classical texts and authenticated references.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5" fill="currentColor"/></svg></div>
-        <div class="feature-name">Levelled Quiz Mode</div>
-        <div class="feature-desc">Test your knowledge per discipline or in mixed format, filtered by your level. Scores are saved and tracked to measure your progress over time.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13V4a1 1 0 0 1 1-1 8 8 0 0 1 8 8v9z"/><path d="M13 20a7 7 0 0 0 7-7V4a1 1 0 0 0-1-1 8 8 0 0 0-8 8v9z"/></svg></div>
-        <div class="feature-name">Adhkar &amp; Duas</div>
-        <div class="feature-desc">Complete morning and evening adhkar, ruqyah verses with methodology, and a library of authenticated duas — with Arabic text, transliteration, translation, and sources.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></div>
-        <div class="feature-name">Stories of the Salaf</div>
-        <div class="feature-desc">Detailed biographical narratives of the Companions and Successors with primary source citations and lessons for modern Muslim life.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div class="feature-name">Islamic Calendar</div>
-        <div class="feature-desc">A full Hijri calendar with important Islamic dates — Ayyamul-Bid, Ashura, Eid, Laylatul-Qadr — with location-based Maghrib adjustment for accurate date transitions.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5v6a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
-        <div class="feature-name">Tajweed Science</div>
-        <div class="feature-desc">Ten comprehensive sections covering Noon Saakinah, Madd, Qalqalah, Tafkheem, Waqf, Ghunnah, and more — with rules, examples, and Quranic illustrations.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="18" cy="9" r="2.5"/><path d="M22 21v-.6a3.5 3.5 0 0 0-3-3.46"/></svg></div>
-        <div class="feature-name">Spaces Community</div>
-        <div class="feature-desc">A paid members-only space for discussion, scholar Q&amp;A, and structured classes in Arabiyyah and Hadeeth. The serious student's community.</div>
-      </div>
-    </div>
-    <a href="/Features.html" class="sec-link">See all features →</a>
-  </div>
-</section>
-
-<section class="disciplines" id="disciplines">
-  <div class="inner">
-    <span class="eyebrow">Disciplines</span>
-    <h2 class="sec-title">Seven Islamic sciences</h2>
-    <p class="sec-sub">Each discipline treated with the depth it deserves — a serious introduction to the classical tradition, now with Beginner and Intermediate content live.</p>
-    <div class="disc-grid">
-      <a href="https://app.usesual.com/discipline/fiqh" target="_blank" class="disc-card"><div class="disc-arabic">الفِقْه</div><div class="disc-name">Fiqh</div></a>
-      <a href="https://app.usesual.com/discipline/seerah" target="_blank" class="disc-card"><div class="disc-arabic">السِّيرَة</div><div class="disc-name">Seerah</div></a>
-      <a href="https://app.usesual.com/discipline/arabiyyah" target="_blank" class="disc-card"><div class="disc-arabic">العَرَبِيَّة</div><div class="disc-name">Arabiyyah</div></a>
-      <a href="https://app.usesual.com/discipline/usul" target="_blank" class="disc-card"><div class="disc-arabic">أُصُولُ الفِقْه</div><div class="disc-name">Usul al-Fiqh</div></a>
-      <a href="https://app.usesual.com/discipline/sarf" target="_blank" class="disc-card"><div class="disc-arabic">الصَّرْف</div><div class="disc-name">Sarf</div></a>
-      <a href="https://app.usesual.com/discipline/nahw" target="_blank" class="disc-card"><div class="disc-arabic">النَّحْو</div><div class="disc-name">Nahw</div></a>
-      <a href="https://app.usesual.com/discipline/tafseer" target="_blank" class="disc-card"><div class="disc-arabic">التَّفْسِير</div><div class="disc-name">Tafseer</div></a>
-    </div>
-    <a href="/Disciplines.html" class="sec-link">Learn more about each discipline →</a>
-  </div>
-</section>
-
-<section class="levels" id="levels">
-  <div class="inner">
-    <span class="eyebrow">Learning Levels</span>
-    <h2 class="sec-title">Three levels. One clear path.</h2>
-    <p class="sec-sub">Wherever you are in your journey, Sual meets you there and takes you further.</p>
-    <div class="levels-grid">
-      <div class="level-card">
-        <span class="level-badge" style="background:rgba(46,204,113,.18);color:#7fe3a6">Beginner — مُبْتَدِئ</span>
-        <div class="level-title">Foundations of the Faith</div>
-        <div class="level-arabic">أُسُسُ الدِّين</div>
-        <div class="level-desc">Core rulings, essential fiqh, introductory seerah, basic Arabic grammar, and the fundamental principles every Muslim must know. Accessible, deep, and sourced.</div>
-      </div>
-      <div class="level-card">
-        <span class="level-badge" style="background:rgba(47,143,224,.18);color:#7fc1ef">Intermediate — مُتَوَسِّط</span>
-        <div class="level-title">Deeper into the Sciences</div>
-        <div class="level-arabic">أَعْمَقُ فِي العُلُوم</div>
-        <div class="level-desc">Technical usul, detailed morphological and syntactic analysis, advanced seerah narrations, classical fiqh positions with their evidences, and Quranic linguistic depth.</div>
-      </div>
-      <div class="level-card">
-        <span class="level-badge" style="background:rgba(155,120,224,.2);color:#c5a8f2">Advanced — مُتَقَدِّم</span>
-        <div class="level-title">Classical Scholarship</div>
-        <div class="level-arabic">العِلْمُ الكِلَاسِيكِيّ</div>
-        <div class="level-desc">Study at the level of classical Islamic scholarship — primary texts, scholarly commentary, advanced usul disputes, and the sciences that produce independent students of knowledge.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="classes" id="classes">
-  <div class="inner">
-    <span class="eyebrow">Live Classes</span>
-    <h2 class="sec-title">Structured learning. Real progress.</h2>
-    <p class="sec-sub">Two structured classes now open inside Spaces for paid members. Join a cohort and learn with others under guidance.</p>
-    <div class="classes-grid">
-      <div class="class-card">
-        <div class="class-name">Arabiyyah Class</div>
-        <div class="class-arabic">فَصْلُ العَرَبِيَّة</div>
-        <div class="class-desc">A complete structured Arabic programme from the Duruusu-l-Lughah at beginner level, through Nahw, Sarf, and Insha at intermediate, to Alfiyyah Ibn Malik and Balaghah at advanced. The goal: independent reading of classical Arabic texts.</div>
-        <div class="class-levels">
-          <span class="class-level-tag">Duruusu-l-Lughah</span>
-          <span class="class-level-tag">Nahw, Sarf, Insha</span>
-          <span class="class-level-tag">Alfiyyah, Balaghah</span>
-        </div>
-      </div>
-      <div class="class-card">
-        <div class="class-name">Hadeeth Class</div>
-        <div class="class-arabic">فَصْلُ الحَدِيث</div>
-        <div class="class-desc">A structured hadeeth memorization and study programme from the complete Forty Hadith of Imam An-Nawawi at beginner level, through Bulugh Al-Maram and Umdat Al-Ahkam at intermediate, to Sahih Al-Bukhari with Fath Al-Bari at advanced.</div>
-        <div class="class-levels">
-          <span class="class-level-tag">Al-Arba'oon An-Nawawi</span>
-          <span class="class-level-tag">Bulughul-Maram</span>
-          <span class="class-level-tag">Sahih Al-Bukhari</span>
-        </div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:32px"><a href="/Classes.html" class="btn-primary">Explore Both Classes →</a></div>
-  </div>
-</section>
-
-<section class="spaces-section" id="spaces">
-  <div class="inner">
-    <span class="eyebrow">Spaces</span>
-    <h2 class="sec-title">The serious student's community</h2>
-    <p class="sec-sub">An exclusive paid community for members who want guidance, accountability, and company on the path.</p>
-    <div class="spaces-card">
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <div class="spaces-title">Spaces — فَضَاءَات</div>
-        <div class="spaces-arabic">مُجْتَمَعُ طُلَّابِ العِلْم</div>
-        <div class="spaces-desc">Spaces is where the Sual community lives. Ask questions, start discussions, get scholar-verified answers, and join structured classes — all in a private, moderated environment for serious students.</div>
-        <div class="spaces-features-list">
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Direct scholar answers on your questions</div>
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Arabiyyah Class — Beginner to Advanced</div>
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Hadeeth Class — An-Nawawi to Al-Bukhari</div>
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Threaded discussions across six categories</div>
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Private community of serious students</div>
-          <div class="spaces-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span> Class groups for each level</div>
+        <h1>Empowering students, supporting teachers, reassuring parents</h1>
+        <p class="hero-sub">Sual brings the seven Islamic sciences, Hifdh tracking, and real scholarly guidance into one structured platform — so a student always knows what to study next, a teacher can actually see who's falling behind, and a parent doesn't have to guess how it's going.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://app.usesual.com">Start Free Trial</a>
+          <a class="btn btn-secondary" href="https://app.usesual.com/exam-prep">Practice Exam</a>
+        </div>
+        <p class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          Content reviewed against classical sources, not generated blind
+        </p>
+      </div>
+
+      <div class="mockup-card">
+        <div class="mockup-header">
+          <span class="mockup-title">Hifdh — Al-Baqarah</span>
+          <span class="mockup-badge">Safar 1448 AH</span>
+        </div>
+        <div class="moon-row" id="heroMoons"></div>
+        <div class="quiz-mini">
+          <p class="quiz-mini-q">Complete: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي ____"</p>
+          <div class="quiz-mini-opt"><span class="quiz-mini-letter">A</span> بَعِيدٌ</div>
+          <div class="quiz-mini-opt correct"><span class="quiz-mini-letter">B</span> قَرِيبٌ</div>
+          <div class="quiz-mini-opt"><span class="quiz-mini-letter">C</span> غَافِلٌ</div>
         </div>
       </div>
-      <div class="spaces-price-display">
-        <div class="spaces-price-label">Monthly Membership</div>
-        <div class="spaces-price-amount">₦2,500</div>
-        <div class="spaces-price-period">per month · cancel anytime</div>
-        <div class="spaces-price-items">
-          <div class="spaces-price-item">✓ Full community access</div>
-          <div class="spaces-price-item">✓ Arabiyyah Class enrollment</div>
-          <div class="spaces-price-item">✓ Hadeeth Class enrollment</div>
-          <div class="spaces-price-item">✓ Scholar Q&amp;A responses</div>
-          <div class="spaces-price-item">✓ Class groups</div>
+    </div>
+  </section>
+
+  <!-- Audience tabs -->
+  <section class="section bg-light" id="audience">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom: 40px;">
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">One platform, three real needs</h2>
+      </div>
+
+      <div class="tabs-nav" role="tablist" aria-label="Audience">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="students">For Students</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="teachers">For Teachers</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="parents">For Parents</button>
+      </div>
+
+      <div class="benefit-grid" id="benefitGrid"></div>
+    </div>
+  </section>
+
+  <!-- Trust strip (animated counters) -->
+  <section class="section--tight trust-strip">
+    <div class="wrap">
+      <p class="trust-label">Trusted by a growing community of students</p>
+      <div class="trust-row">
+        <div class="trust-item"><div class="trust-num" data-target="1000" data-suffix="+">0</div><span>Active students</span></div>
+        <div class="trust-item"><div class="trust-num" data-target="7" data-suffix="">0</div><span>Islamic disciplines, beginner to advanced</span></div>
+        <div class="trust-item"><div class="trust-num" data-target="114" data-suffix="">0</div><span>Surahs in the Hifdh dataset</span></div>
+        <div class="trust-item"><div class="trust-num" data-target="100" data-suffix="%">0</div><span>Sourced from verified texts, never invented</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature cards overview -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom: 44px;">
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">What Sual actually does</h2>
+        <p style="color: var(--slate); margin-top: 10px; font-size: 0.9rem;">Tap a card to keep it open</p>
+      </div>
+      <div class="feature-cards-grid" id="featureCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Feature deep dives, alternating -->
+  <section class="section bg-light">
+    <div class="wrap feature-row">
+      <div class="feature-copy">
+        <h2>See exactly what's been memorized, not just "studying"</h2>
+        <p>Hifdh tracking follows the Leitner spaced-repetition method, and the calendar around it tracks the real lunar month, not a generic grid, so students, teachers, and parents all see the same honest picture of where memorization actually stands.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Weak, building, and strong surahs, tracked separately</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Voice recitation checks, no typing required</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Reviews scheduled automatically as retention builds</div>
         </div>
-        <a href="https://app.usesual.com/spaces" target="_blank" class="spaces-btn">Join Spaces →</a>
+      </div>
+      <div class="feature-visual">
+        <div class="mockup-header"><span class="mockup-title">Memorization Map</span><span class="mockup-badge">Juz 30</span></div>
+        <div class="moon-row" id="featureMoons1"></div>
+        <div class="moon-row" id="featureMoons2" style="margin-top:-4px;"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="why" id="why">
-  <div class="inner">
-    <span class="eyebrow">Why Sual</span>
-    <h2 class="sec-title">Built on classical scholarship</h2>
-    <p class="sec-sub">Sual is not another generic Islamic app. Every piece of content is grounded in the classical tradition.</p>
-    <div class="why-grid">
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Primary Source Citations</div><div class="why-desc">Every answer cites its classical source.</div></div>
+  <section class="section">
+    <div class="wrap feature-row reverse">
+      <div class="feature-copy">
+        <h2>Turn any Arabic text, or the real UTME syllabus, into a quiz</h2>
+        <p>Upload a kitab, a photo of a page, or study from the real JAMB Islamic Studies and Arabic syllabus, and get questions built to actually test understanding, main idea, detail, reasoning, not the same shallow question five times.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Book Quiz — from PDF, scan, or a photo of a page</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> UTME/JAMB exam prep, grounded in the real syllabus</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Timed mock exams with full post-exam review</div>
+        </div>
       </div>
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Scholarly Voice</div><div class="why-desc">Content written at the level of a serious student of knowledge — not simplified to the point of distortion, not inaccessible to the point of uselessness.</div></div>
-      </div>
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Arabic-First</div><div class="why-desc">Arabic terminology preserved throughout with full tashkeel, proper transliteration with sun and moon letter rules, and linguistic analysis where relevant.</div></div>
-      </div>
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Seven Sciences Together</div><div class="why-desc">No other free app covers Fiqh, Seerah, Arabiyyah, Usulul-Fiqh, Sarf, Nahw, and Tafseer at this depth across three structured learning levels.</div></div>
-      </div>
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Free at Its Core</div><div class="why-desc">No ads. No paywalls on the knowledge content. Spaces is paid because it costs real resources, but the app itself is free and always will be.</div></div>
-      </div>
-      <div class="why-item"><span class="mark"></span>
-        <div><div class="why-title">Works Offline</div><div class="why-desc">Install it and study without an internet connection. Built for the student in every circumstance.</div></div>
+      <div class="feature-visual">
+        <div class="mockup-header"><span class="mockup-title">UTME Mock Exam</span><span class="mockup-badge">⏱ 24:10</span></div>
+        <div class="quiz-mini" style="margin-bottom:12px;">
+          <p class="quiz-mini-q">Which Caliph compiled the Qur'an into a single Mushaf?</p>
+          <div class="quiz-mini-opt"><span class="quiz-mini-letter">A</span> Umar ibn Al-Khattab</div>
+          <div class="quiz-mini-opt correct"><span class="quiz-mini-letter">B</span> Uthman ibn Affan</div>
+          <div class="quiz-mini-opt"><span class="quiz-mini-letter">C</span> Abu Bakr As-Siddiq</div>
+          <div class="quiz-mini-opt"><span class="quiz-mini-letter">D</span> Ali ibn Abi Talib</div>
+        </div>
       </div>
     </div>
-    <a href="/why.html" class="sec-link">See the full comparison →</a>
-  </div>
-</section>
+  </section>
 
-<section class="faq" id="faq">
-  <div class="inner">
-    <span class="eyebrow">FAQ</span>
-    <h2 class="sec-title">Questions, answered</h2>
-    <p class="sec-sub">Everything students usually ask before getting started.</p>
-    <div class="faq-list">
-
-      <div class="faq-item open">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">Is Sual actually free?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. The core app — 700+ scholarly Q&amp;A entries, quizzes, Adhkar &amp; Duas, Stories of the Salaf, the Islamic calendar, and the Tajweed section — is free and always will be, with no ads. Spaces, the paid community with live classes, is the only part that costs anything, because it involves real ongoing costs like scholar time and class hosting.</p></div></div>
+  <!-- Pricing -->
+  <section class="section bg-light" id="pricing">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom: 44px;">
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">Start free. Pay only for what you need more of.</h2>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">What's the difference between the free app and Spaces?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">The free app gives you all the knowledge content: Q&amp;A, quizzes, Adhkar, Tajweed, and more, across all seven disciplines. Spaces (₦2,500/month) adds a private community, direct scholar-verified answers to your own questions, and enrollment in the two structured live classes — Arabiyyah and Hadeeth.</p></div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">Do I need to already know Arabic to use Sual?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">No. Beginner-level content assumes no prior background — Arabic terms are always given with tashkeel and a proper transliteration alongside the English. If you want to build real Arabic ability, the Arabiyyah Class inside Spaces takes you from the Duruusu-l-Lughah all the way to reading classical texts independently.</p></div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">How is the content sourced and verified?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Every answer in the app cites its classical source rather than presenting a claim on its own authority. Content is written at the level of a serious student — detailed enough to be genuinely useful, without drifting from the classical tradition it's drawn from.</p></div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">Does Sual work without an internet connection?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. Install the app and the knowledge content is available offline, so you can keep studying on a flight, during a commute with no signal, or anywhere else connectivity isn't guaranteed.</p></div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          <span class="faq-q-text">Can I cancel a Spaces membership anytime?</span>
-          <span class="faq-icon"></span>
-        </button>
-        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes — Spaces is billed monthly with no lock-in, and you can cancel anytime. Cancelling only affects Spaces; the free app and all its content stay available to you regardless.</p></div></div>
-      </div>
-
+      <div class="pricing-grid" id="pricingGrid"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="waitlist" id="waitlist">
-  <div class="inner">
-    <span class="eyebrow">Stay Updated</span>
-    <h2 class="sec-title">Be the first to know</h2>
-    <p class="sec-sub">Join the waitlist and get notified the moment new features, content updates, and Advanced level content drops on Sual.</p>
-    <div class="waitlist-card">
-      <div class="waitlist-stats">
-        <div class="waitlist-stat"><span class="waitlist-stat-num">7,000+</span><span class="waitlist-stat-label">Community members</span></div>
-        <div class="waitlist-divider"></div>
-        <div class="waitlist-stat"><span class="waitlist-stat-num">700+</span><span class="waitlist-stat-label">Q&amp;As live</span></div>
-        <div class="waitlist-divider"></div>
-        <div class="waitlist-stat"><span class="waitlist-stat-num">Free</span><span class="waitlist-stat-label">Always and forever</span></div>
-        <div class="waitlist-divider"></div>
-        <div class="waitlist-stat"><span class="waitlist-stat-num">7</span><span class="waitlist-stat-label">Islamic sciences</span></div>
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="wrap">
+      <div style="text-align:center; margin-bottom: 40px;">
+        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">From students, teachers, and parents</h2>
       </div>
-      <div class="waitlist-form">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdRT2qg71V_r0m68BOgxrxW92TRQ0XgqQPbMaBPITjyr6rPOw/viewform" target="_blank" class="waitlist-btn">Join the Waitlist</a>
-        <p class="waitlist-note">No spam. Just meaningful updates when something real drops.</p>
+      <div class="testi-wrap">
+        <div class="testi-card" id="testiCard"></div>
+        <div class="testi-dots" id="testiDots"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="community" id="community">
-  <div class="inner">
-    <span class="eyebrow">Community</span>
-    <h2 class="sec-title">Join the Sual Community</h2>
-    <p class="sec-sub">Daily Islamic knowledge questions, discussions, and updates. Over 7,000 students learning together.</p>
-    <div class="community-actions">
-      <a href="https://whatsapp.com/channel/0029Vb8gbnB5PO0ysEFozQ46" target="_blank" class="btn-white">Join WhatsApp Channel</a>
-      <a href="https://app.usesual.com/" target="_blank" class="btn-outline-white">Open the App →</a>
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Ready to bring structure to your Islamic learning?</h2>
+      <p>Free to start. No card required.</p>
+      <a class="btn btn-white" href="https://app.usesual.com" style="padding:16px 36px; font-size:1.05rem;">Create Your Free Account Now</a>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-arabic">سُؤَال</div>
-      <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
-      <div class="footer-social">
-        <a href="https://x.com/use_sual" target="_blank">𝕏 @ask_sual</a>
-        <a href="https://whatsapp.com/channel/0029Vb8gbnB5PO0ysEFozQ46" target="_blank">WhatsApp</a>
-      </div>
-    </div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
     <div class="footer-links">
-      <a href="https://app.usesual.com/" target="_blank">Open App</a>
-      <a href="/Features.html">Features</a>
-      <a href="/Disciplines.html">Disciplines</a>
-      <a href="/Classes.html">Classes</a>
-      <a href="/Spaces.html">Spaces</a>
-      <a href="/Community.html">Community</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/Why.html">Why Sual</a>
-      <a href="/Waitlist.html">Waitlist</a>
-      <a href="/privacy.html">Privacy Policy</a>
+      <a href="blog.html">Blog</a>
+      <a href="Why.html">About</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="delete-account.html">Delete Account</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
     </div>
   </div>
-  <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
+  <p class="footer-bottom">© 2026 Sual. In the name of Allah, the Most Gracious, the Most Merciful.</p>
 </footer>
 
 <script>
-  window.addEventListener('load', function () {
-    setTimeout(function () { document.getElementById('splash').classList.add('hidden') }, 2000)
-  })
+  // ── Hamburger menu ────────────────────────────────────────────────
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 
-  function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open')
-    document.getElementById('hamburger').classList.toggle('open')
+  // ── Moon-phase strips (real math, mirrors the app's own Hifdh
+  // calendar signature, not decorative dots) ────────────────────────
+  function moonSVG(t, size, lit, dark) {
+    const r = size / 2;
+    const k = (1 - Math.cos(2 * Math.PI * t)) / 2;
+    const waxing = t < 0.5;
+    const offset = (waxing ? -1 : 1) * 2 * r * k;
+    const id = 'm' + Math.round(t * 1000) + '_' + Math.round(offset * 10);
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><circle cx="${r}" cy="${r}" r="${r}" fill="${lit}"/><g clip-path="url(#${id})"><circle cx="${r + offset}" cy="${r}" r="${r}" fill="${dark}"/></g></svg>`;
   }
-  function closeMenu() {
-    document.getElementById('mobileMenu').classList.remove('open')
-    document.getElementById('hamburger').classList.remove('open')
+  function fillMoonRow(id, days, size) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let html = '';
+    for (let d = 1; d <= days; d++) {
+      const t = (d - 1) / days;
+      html += `<div class="moon-cell">${moonSVG(t, size, '#e7c77a', '#0b1e3a')}<span>${d}</span></div>`;
+    }
+    el.innerHTML = html;
   }
+  fillMoonRow('heroMoons', 7, 26);
+  fillMoonRow('featureMoons1', 7, 22);
+  fillMoonRow('featureMoons2', 7, 22);
 
-  function applyTheme(theme) {
-    if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark') }
-    else { document.documentElement.removeAttribute('data-theme') }
-    ;[document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')].forEach(function (el) {
-      if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙'
-    })
-  }
-  function getPreferredTheme() {
-    var saved = localStorage.getItem('sual-theme')
-    if (saved) return saved
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  }
-  function toggleTheme() {
-    var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-    var next = current === 'dark' ? 'light' : 'dark'
-    localStorage.setItem('sual-theme', next)
-    applyTheme(next)
-  }
-  applyTheme(getPreferredTheme())
-  document.getElementById('themeToggle').addEventListener('click', toggleTheme)
-  document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
+  // ── Audience tabs ─────────────────────────────────────────────────
+  const audienceData = {
+    students: [
+      { icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z', title: 'Seven disciplines, structured', text: 'Fiqh, Seerah, Arabiyyah, Tafseer, and more — beginner through advanced, so you\'re never stuck between "too basic" and "too far over your head."' },
+      { icon: 'M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z', title: 'Hifdh that actually schedules review', text: 'Spaced repetition tells you exactly what\'s due today, not just what you\'ve memorized in general.' },
+      { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', title: 'Test yourself, not just read', text: 'Every discipline comes with quizzes built to check real understanding, not just recognition.' },
+    ],
+    teachers: [
+      { icon: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z', title: 'Answer real questions directly', text: 'Spaces lets a scholar respond to a student\'s actual question, publicly, so the answer helps everyone reading it.' },
+      { icon: 'M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2', title: 'Run real study circles', text: 'Sahaabah Circles and accountability pairing keep small groups honest, without you manually chasing anyone down.' },
+      { icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z M9 8h7 M9 12h4', title: 'Content you control', text: 'Draft daily lessons and class material with AI assistance, but nothing publishes until you\'ve reviewed it.' },
+    ],
+    parents: [
+      { icon: 'M4 21v-8a8 8 0 0 1 16 0v8M2 21h20M12 3v4', title: 'UTME & JAMB exam prep', text: 'Islamic Studies and Arabic, grounded in the real syllabus, so your child studies what\'s actually going to be on the exam.' },
+      { icon: 'M18 20V10M12 20V4M6 20v-6', title: 'Real progress, not a guess', text: 'See memorization strength and quiz history directly, not a vague "they\'re doing fine" from a WhatsApp group.' },
+      { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', title: 'A moderated, serious space', text: 'Spaces is a paid, moderated community for serious study, not an open feed your child scrolls unsupervised.' },
+    ],
+  };
 
-  function animateCounter(el, target, duration, suffix) {
-    var start = 0
-    var step = target / (duration / 16)
-    var timer = setInterval(function () {
-      start += step
-      if (start >= target) { start = target; clearInterval(timer) }
-      var display = target >= 1000 ? (Math.floor(start / 100) * 100).toLocaleString() : Math.floor(start)
-      el.textContent = display + suffix
-    }, 16)
+  function renderBenefits(key) {
+    const grid = document.getElementById('benefitGrid');
+    grid.innerHTML = audienceData[key].map(b => `
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${b.icon}"/></svg></div>
+        <h3>${b.title}</h3>
+        <p>${b.text}</p>
+      </div>
+    `).join('');
   }
-  function runCounters() {
-    var counters = [
-      { id: 'stat1', target: 700, suffix: '+' },
-      { id: 'stat2', target: 420, suffix: '+' },
-      { id: 'stat3', target: 7, suffix: '' },
-      { id: 'stat4', target: 3, suffix: '' },
-      { id: 'stat5', target: 2, suffix: '' },
-      { id: 'stat6', target: 7000, suffix: '+' },
-    ]
-    counters.forEach(function (c) {
-      var el = document.getElementById(c.id)
-      if (el) animateCounter(el, c.target, 1800, c.suffix)
-    })
-  }
-  function toggleFaq(btn) {
-    var item = btn.closest('.faq-item')
-    var wasOpen = item.classList.contains('open')
-    item.parentElement.querySelectorAll('.faq-item.open').forEach(function (el) {
-      el.classList.remove('open')
-    })
-    if (!wasOpen) item.classList.add('open')
-  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      renderBenefits(btn.dataset.tab);
+    });
+  });
+  renderBenefits('students');
 
-  var statsSection = document.querySelector('.stats')
-  var counted = false
-  var observer = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting && !counted) { counted = true; runCounters() }
-  }, { threshold: 0.3 })
-  if (statsSection) observer.observe(statsSection)
+  // ── Feature cards overview (icon + text, no images) ──────────────
+  const featureCards = [
+    { icon: 'M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z', title: 'Hifdh Tracker', text: 'Spaced-repetition memorization review, scheduled automatically, with voice recitation checks.' },
+    { icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z M9 8h7 M9 12h4', title: 'Book Quiz', text: 'Upload any Arabic PDF, scan, or photo of a page — get a real study quiz generated from it.' },
+    { icon: 'M4 21v-8a8 8 0 0 1 16 0v8M2 21h20M12 3v4', title: 'UTME Exam Prep', text: 'Islamic Studies and Arabic, grounded in the real JAMB syllabus. Practice by topic or full timed mock exams.' },
+    { icon: 'M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2', title: 'Spaces Community', text: 'Scholar-answered questions, accountability partners, and Sahaabah Circles for serious students.' },
+    { icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z', title: 'Seven Disciplines', text: 'Fiqh, Seerah, Arabiyyah, Tafseer, and more, structured beginner through advanced.' },
+    { icon: 'M3 5.5A2.5 2.5 0 0 1 5.5 3H19v15H5.5A2.5 2.5 0 0 0 3 20.5v-15ZM8 8h6M8 12h4', title: 'Islamic Calendar', text: 'A Hijri calendar where every day shows its real moon phase, since that\'s literally what a lunar month is.' },
+  ];
+
+  const featureGridEl = document.getElementById('featureCardsGrid');
+  featureGridEl.innerHTML = featureCards.map((f, i) => `
+    <button class="feature-card" type="button" aria-pressed="false" data-idx="${i}" style="text-align:left; width:100%;">
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${f.icon}"/></svg></div>
+      <h3>${f.title}</h3>
+      <p>${f.text}</p>
+    </button>
+  `).join('');
+
+  featureGridEl.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isActive = card.classList.toggle('active');
+      card.setAttribute('aria-pressed', String(isActive));
+    });
+  });
+
+  // ── Pricing ───────────────────────────────────────────────────────
+  const pricingPlans = [
+    {
+      name: 'Free', sub: 'Everything you need to start learning', amount: '₦0', amountSuffix: '/forever', alt: '',
+      items: [
+        'All seven Islamic disciplines, beginner to advanced',
+        'Hifdh tracker with spaced repetition',
+        'Prayer times, duas, Islamic calendar, and stories',
+        'UTME/JAMB exam prep — practice and mock exams',
+        '2 free Book Quiz generations',
+      ],
+      cta: 'Get Started Free', ctaClass: 'btn-secondary', featured: false,
+    },
+    {
+      name: 'Spaces', sub: 'A moderated community with real scholarly guidance', amount: '₦2,500', amountSuffix: '/month', alt: '',
+      items: [
+        'Scholar-answered questions, publicly visible',
+        'Accountability partners and Sahaabah Circles',
+        'Arabiyyah and Hadeeth structured classes',
+        'Daily Tafseer with a short test',
+        'Everything in Free',
+      ],
+      cta: 'Subscribe to Spaces', ctaClass: 'btn-primary', featured: true,
+    },
+    {
+      name: 'Book Quiz Unlimited', sub: 'For anyone studying from their own books regularly', amount: '₦2,000', amountSuffix: '/month', alt: 'or ₦20,000/year',
+      items: [
+        'Unlimited AI-generated quizzes from any book',
+        'Works with text-based PDFs, scans, and photos',
+        'Mixed multiple-choice and fill-in-the-blank questions',
+        'Everything in Free',
+      ],
+      cta: 'Get Book Quiz', ctaClass: 'btn-secondary', featured: false,
+    },
+  ];
+  document.getElementById('pricingGrid').innerHTML = pricingPlans.map(p => `
+    <div class="price-card ${p.featured ? 'featured' : ''}">
+      <div class="price-name">${p.name}</div>
+      <div class="price-sub">${p.sub}</div>
+      <div class="price-amount">${p.amount} <span>${p.amountSuffix}</span></div>
+      ${p.alt ? `<div class="price-alt">${p.alt}</div>` : '<div style="height:20px;"></div>'}
+      <div class="price-list">
+        ${p.items.map(i => `<div class="price-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> ${i}</div>`).join('')}
+      </div>
+      <div class="price-cta"><a class="btn ${p.ctaClass}" href="https://app.usesual.com" style="width:100%;">${p.cta}</a></div>
+    </div>
+  `).join('');
+
+  // ── Testimonials ──────────────────────────────────────────────────
+  const testimonials = [
+    { quote: 'I finally know which surahs I actually need to revise today, instead of guessing.', name: 'Amira', role: 'Hifdh student', color: '#094570' },
+    { quote: 'Spaces means I answer a question once and it helps the whole circle, not just one person in DMs.', name: 'Ustadh Muhammad', role: 'Halaqah leader', color: '#b7950b' },
+    { quote: 'I can actually see my son\'s progress instead of just hoping the classes are going well.', name: 'Umm Yusuf', role: 'Parent', color: '#2e7d32' },
+  ];
+  let testiIndex = 0;
+  function renderTesti() {
+    const t = testimonials[testiIndex];
+    document.getElementById('testiCard').innerHTML = `
+      <p class="testi-quote">"${t.quote}"</p>
+      <div class="testi-person">
+        <div class="avatar" style="background:${t.color}">${t.name[0]}</div>
+        <div style="text-align:left;">
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>`;
+    document.getElementById('testiDots').innerHTML = testimonials.map((_, i) =>
+      `<span class="testi-dot" aria-current="${i === testiIndex}"></span>`
+    ).join('');
+  }
+  renderTesti();
+  setInterval(() => {
+    testiIndex = (testiIndex + 1) % testimonials.length;
+    renderTesti();
+  }, 6000);
+
+  // ── Scroll-reveal for feature/pricing cards ──────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in-view'), i * 80);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.feature-card, .price-card').forEach(el => revealObserver.observe(el));
+
+  // ── Animated counters, run once when scrolled into view ──────────
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(target * eased);
+      el.textContent = value.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.trust-num').forEach(el => counterObserver.observe(el));
 </script>
 </body>
 </html>
