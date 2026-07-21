@@ -31,6 +31,7 @@
     background: var(--white);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); margin: 0; line-height: 1.15; }
   p { margin: 0; }
@@ -44,17 +45,76 @@
   .section--tight { padding: 64px 0; }
   .bg-light { background: var(--bg-light); }
 
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; }
+  /* ═══════════ SPLASH INTRO — book opens, Sual pops ═══════════ */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: radial-gradient(ellipse at 50% 40%, #0d5586, #062f4a 75%);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  #splash.splash-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .splash-stage { position: relative; width: 220px; height: 170px; perspective: 1400px; }
+  .splash-spine {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px;
+    background: linear-gradient(180deg, var(--brass), #8a6a1f);
+    border-radius: 3px; box-shadow: 0 0 30px rgba(183,149,11,0.6);
+    opacity: 0; animation: spineIn 0.5s ease 0.15s forwards;
+  }
+  @keyframes spineIn { to { opacity: 1; } }
+  .splash-page {
+    position: absolute; top: 6px; bottom: 6px; width: 104px;
+    background: linear-gradient(135deg, #fdfbf6, #eef2f6);
+    border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transform-origin: left center;
+  }
+  .splash-page--left { left: 50%; margin-left: -104px; transform-origin: right center; transform: rotateY(0deg); animation: pageOpenLeft 1s cubic-bezier(.6,.05,.3,1) 0.5s forwards; }
+  .splash-page--right { left: 50%; transform: rotateY(0deg); animation: pageOpenRight 1s cubic-bezier(.6,.05,.3,1) 0.5s forwards; }
+  @keyframes pageOpenLeft { to { transform: rotateY(35deg); } }
+  @keyframes pageOpenRight { to { transform: rotateY(-35deg); } }
+  .splash-glow {
+    position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: #fff; opacity: 0; filter: blur(2px);
+    animation: glowBurst 0.8s ease 1.35s forwards;
+  }
+  @keyframes glowBurst {
+    0% { opacity: 0; width: 10px; height: 10px; box-shadow: 0 0 0 rgba(255,255,255,0); }
+    40% { opacity: 1; }
+    100% { opacity: 0; width: 480px; height: 480px; box-shadow: 0 0 120px 60px rgba(255,255,255,0.15); }
+  }
+  .splash-word {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.4);
+    text-align: center; opacity: 0;
+    animation: wordPop 0.7s cubic-bezier(.2,1.4,.4,1) 1.5s forwards;
+  }
+  @keyframes wordPop { 0% { opacity: 0; transform: translate(-50%,-50%) scale(0.4); } 60% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); } 100% { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+  .splash-word .ar { font-family: 'Amiri', serif; font-size: 3rem; color: #fff; text-shadow: 0 0 30px rgba(133,204,255,0.6); }
+  .splash-word .en { display: block; margin-top: 4px; font-size: 0.72rem; letter-spacing: 0.35em; color: var(--sky-blue); text-transform: uppercase; }
+  .splash-skip {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.55); font-size: 0.8rem; font-weight: 600;
+    opacity: 0; animation: fadeInSimple 0.5s ease 2s forwards;
+  }
+  @keyframes fadeInSimple { to { opacity: 1; } }
+  .splash-skip:hover { color: #fff; }
+
+  /* ═══════════ Buttons ═══════════ */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; overflow: hidden; }
   .btn-primary { background: var(--deep-blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(9,69,112,0.5); }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform 0.6s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(120%); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(9,69,112,0.55); }
   .btn-secondary { background: transparent; color: var(--deep-blue); border: 2px solid var(--sky-blue); }
-  .btn-secondary:hover { background: var(--bg-light); }
+  .btn-secondary:hover { background: var(--bg-light); transform: translateY(-2px); }
   .btn-white { background: #fff; color: var(--deep-blue); }
-  .btn-white:hover { background: var(--sky-blue); color: var(--deep-blue); }
+  .btn-white:hover { background: var(--sky-blue); color: var(--deep-blue); transform: translateY(-2px); }
   .btn:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 3px; }
 
-  /* Nav */
+  /* ═══════════ Nav ═══════════ */
   header.nav {
     position: sticky; top: 0; z-index: 50;
     background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
@@ -64,8 +124,10 @@
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); }
   .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
   .nav-links { display: flex; gap: 28px; }
-  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); position: relative; padding-bottom: 3px; }
+  .nav-links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--sky-blue); transition: width 0.25s ease; }
   .nav-links a:hover { color: var(--deep-blue); }
+  .nav-links a:hover::after { width: 100%; }
   .nav-right { display: flex; align-items: center; gap: 18px; }
   .nav-login { font-weight: 600; font-size: 0.92rem; color: var(--deep-blue); }
   .nav-toggle { display: none; background: none; padding: 8px; }
@@ -73,93 +135,61 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  /* Mobile hamburger menu panel — carries the FULL page list */
-  .mobile-menu {
-    display: none;
-    flex-direction: column;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.25s ease;
-  }
+  .mobile-menu { display: none; flex-direction: column; background: #fff; border-top: 1px solid var(--border); max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
   .mobile-menu.open { max-height: 620px; overflow-y: auto; }
-  .mobile-menu a {
-    padding: 14px 24px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--ink);
-    border-bottom: 1px solid var(--border);
-  }
+  .mobile-menu a { padding: 14px 24px; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-bottom: 1px solid var(--border); }
   .mobile-menu a:hover { background: var(--bg-light); color: var(--deep-blue); }
+  @media (max-width: 860px) { .nav-links { display: none; } .nav-toggle { display: block; } .mobile-menu { display: flex; } }
 
-  @media (max-width: 860px) {
-    .nav-links { display: none; }
-    .nav-toggle { display: block; }
-    .mobile-menu { display: flex; }
+  /* ═══════════ Hero ═══════════ */
+  .hero { padding: 80px 0 100px; overflow: hidden; position: relative; }
+  .hero-spotlight {
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(133,204,255,0.25), transparent 70%);
+    pointer-events: none; z-index: 0; transition: transform 0.15s ease-out;
+    top: -100px; left: 50%;
   }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--deep-blue); background: var(--bg-light); padding: 7px 16px; border-radius: 999px; margin-bottom: 18px; opacity: 0; animation: heroIn 0.6s ease 0.1s forwards; }
+  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #2e7d32; animation: pulseDot 1.6s ease-in-out infinite; }
+  @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(46,125,50,0.5); } 50% { box-shadow: 0 0 0 6px rgba(46,125,50,0); } }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); margin-bottom: 20px; opacity: 0; animation: heroIn 0.6s ease 0.2s forwards; }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--deep-blue), #1a7fc4, var(--deep-blue));
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shineText 5s linear infinite;
+  }
+  @keyframes shineText { to { background-position: 200% center; } }
+  .hero-sub { font-size: 1.08rem; color: var(--slate); max-width: 480px; margin-bottom: 32px; opacity: 0; animation: heroIn 0.6s ease 0.32s forwards; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; opacity: 0; animation: heroIn 0.6s ease 0.44s forwards; }
+  .hero-note { font-size: 0.85rem; color: var(--slate); display: flex; align-items: center; gap: 8px; opacity: 0; animation: heroIn 0.6s ease 0.56s forwards; }
+  .hero-note svg { width: 16px; height: 16px; flex-shrink: 0; stroke: #2e7d32; }
 
-  /* Hero */
-  .hero { padding: 80px 0 100px; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); margin-bottom: 20px; }
-  .hero-sub { font-size: 1.08rem; color: var(--slate); max-width: 480px; margin-bottom: 32px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
-  .hero-note { font-size: 0.85rem; color: var(--slate); display: flex; align-items: center; gap: 8px; }
-  .hero-note svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-  /* Hero mockup */
   .mockup-card {
     background: var(--white); border-radius: 20px; padding: 22px;
     box-shadow: var(--shadow); border: 1px solid var(--border);
+    opacity: 0; animation: heroIn 0.7s ease 0.3s forwards;
+    transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
   }
+  .mockup-card:hover { box-shadow: 0 30px 60px -20px rgba(9,69,112,0.35); }
   .mockup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .mockup-title { font-size: 0.95rem; font-weight: 700; color: var(--deep-blue); }
   .mockup-badge { font-size: 0.72rem; font-weight: 700; color: var(--brass); background: rgba(183,149,11,0.1); padding: 4px 10px; border-radius: 999px; }
   .moon-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 18px; }
-  .moon-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .moon-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.2s ease; }
+  .moon-cell:hover { transform: translateY(-4px); }
   .moon-cell span { font-size: 0.68rem; color: var(--slate); font-weight: 600; }
   .quiz-mini { background: var(--bg-light); border-radius: 14px; padding: 16px; }
   .quiz-mini-q { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
-  .quiz-mini-opt { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 8px 10px; border-radius: 8px; background: #fff; margin-bottom: 6px; border: 1px solid var(--border); }
+  .quiz-mini-opt { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 8px 10px; border-radius: 8px; background: #fff; margin-bottom: 6px; border: 1px solid var(--border); transition: all 0.2s ease; }
   .quiz-mini-opt.correct { border-color: #2e7d32; background: rgba(46,125,50,0.07); color: #1b5e20; font-weight: 600; }
   .quiz-mini-letter { width: 20px; height: 20px; border-radius: 50%; background: var(--deep-blue); color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
   .quiz-mini-opt.correct .quiz-mini-letter { background: #2e7d32; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Audience tabs */
-  .tabs-nav { display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
-  .tab-btn {
-    background: #fff; border: 2px solid var(--border); color: var(--slate);
-    padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
-    transition: all 0.15s ease;
-  }
-  .tab-btn[aria-selected="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: #fff; }
-  .tab-btn:hover:not([aria-selected="true"]) { border-color: var(--sky-blue); color: var(--deep-blue); }
-
-  .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .benefit-card {
-    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 28px; transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-  .benefit-icon {
-    width: 48px; height: 48px; border-radius: 12px; background: var(--bg-light);
-    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-  }
-  .benefit-icon svg { width: 24px; height: 24px; stroke: var(--deep-blue); }
-  .benefit-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .benefit-card p { font-size: 0.9rem; color: var(--slate); }
-
-  @media (max-width: 800px) {
-    .benefit-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Trust strip */
+  /* ═══════════ Trust strip with count-up ═══════════ */
   .trust-strip { text-align: center; }
   .trust-label { font-size: 0.85rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 28px; }
   .trust-row { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
@@ -167,7 +197,42 @@
   .trust-num { font-size: 2rem; font-weight: 800; color: var(--deep-blue); font-variant-numeric: tabular-nums; }
   .trust-item span { display: block; font-size: 0.82rem; color: var(--slate); margin-top: 4px; }
 
-  /* Feature cards (overview grid) — icon + text only, no images */
+  /* ═══════════ Audience tabs / benefits ═══════════ */
+  .tabs-nav { display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+  .tab-btn { background: #fff; border: 2px solid var(--border); color: var(--slate); padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; transition: all 0.15s ease; }
+  .tab-btn[aria-selected="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: #fff; }
+  .tab-btn:hover:not([aria-selected="true"]) { border-color: var(--sky-blue); color: var(--deep-blue); }
+  .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .benefit-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--sky-blue); }
+  .benefit-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--bg-light); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; transition: background 0.2s ease, transform 0.3s ease; }
+  .benefit-card:hover .benefit-icon { background: var(--deep-blue); transform: rotate(-6deg) scale(1.08); }
+  .benefit-icon svg { width: 24px; height: 24px; stroke: var(--deep-blue); transition: stroke 0.2s ease; }
+  .benefit-card:hover .benefit-icon svg { stroke: #fff; }
+  .benefit-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .benefit-card p { font-size: 0.9rem; color: var(--slate); }
+  @media (max-width: 800px) { .benefit-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════ Mission band with photo ═══════════ */
+  .mission-band {
+    position: relative; border-radius: 24px; overflow: hidden; min-height: 340px;
+    display: flex; align-items: center; isolation: isolate;
+  }
+  .mission-band::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1491398625058-068a549b86d6?w=1600&q=80&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    transform: scale(1.05); transition: transform 6s ease;
+    z-index: -2;
+  }
+  .mission-band:hover::before { transform: scale(1.12); }
+  .mission-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6,47,74,0.93), rgba(9,69,112,0.72)); z-index: -1; }
+  .mission-content { padding: 56px; max-width: 640px; }
+  .mission-content .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky-blue); background: rgba(255,255,255,0.1); padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+  .mission-content h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+  .mission-content p { color: rgba(255,255,255,0.85); font-size: 1rem; }
+
+  /* ═══════════ Feature cards ═══════════ */
   .feature-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .feature-card {
     background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
@@ -175,30 +240,35 @@
     transition: opacity 0.55s ease, transform 0.35s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.2s ease;
   }
   .feature-card.in-view { opacity: 1; transform: translateY(0); }
-  .feature-card:hover { box-shadow: var(--shadow); border-color: var(--sky-blue); transform: translateY(-4px); }
-  .feature-card-icon {
-    width: 52px; height: 52px; border-radius: 14px; background: var(--bg-light);
-    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
-    transition: background 0.2s ease;
+
+  /* ── Touch/hover state: card flips to a blue background ── */
+  .feature-card:hover {
+    background: linear-gradient(160deg, #094570, #062f4a);
+    border-color: var(--deep-blue);
+    box-shadow: 0 20px 45px -16px rgba(9,69,112,0.45);
+    transform: translateY(-4px);
   }
+  .feature-card:hover .feature-card-icon {
+    background: rgba(255,255,255,0.16);
+  }
+  .feature-card:hover .feature-card-icon svg {
+    stroke: #fff;
+  }
+  .feature-card:hover h3 {
+    color: #fff;
+  }
+  .feature-card:hover p {
+    color: rgba(255,255,255,0.82);
+  }
+
+  .feature-card-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--bg-light); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: background 0.2s ease; }
   .feature-card-icon svg { width: 26px; height: 26px; stroke: var(--deep-blue); transition: stroke 0.2s ease; }
   .feature-card h3 { font-size: 1.08rem; margin-bottom: 10px; transition: color 0.2s ease; }
   .feature-card p { font-size: 0.92rem; color: var(--slate); transition: color 0.2s ease; }
+  @media (max-width: 900px) { .feature-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .feature-cards-grid { grid-template-columns: 1fr; } }
 
-  .feature-card.active { background: var(--deep-blue); border-color: var(--deep-blue); }
-  .feature-card.active h3,
-  .feature-card.active p { color: #fff; }
-  .feature-card.active .feature-card-icon { background: rgba(255,255,255,0.16); }
-  .feature-card.active .feature-card-icon svg { stroke: #fff; }
-
-  @media (max-width: 900px) {
-    .feature-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 620px) {
-    .feature-cards-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Feature deep-dive rows */
+  /* ═══════════ Feature deep-dive with photo visual ═══════════ */
   .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
   .feature-row.reverse .feature-copy { order: 2; }
   .feature-row.reverse .feature-visual { order: 1; }
@@ -207,15 +277,18 @@
   .feature-list { display: flex; flex-direction: column; gap: 12px; }
   .feature-list-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; color: var(--ink); }
   .feature-list-item svg { width: 18px; height: 18px; stroke: #2e7d32; flex-shrink: 0; margin-top: 2px; }
-
-  .feature-visual { background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); }
-
-  @media (max-width: 900px) {
-    .feature-row, .feature-row.reverse { grid-template-columns: 1fr; }
-    .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; }
+  .feature-visual {
+    position: relative; border-radius: 20px; overflow: hidden; min-height: 300px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    background-image: url('https://images.unsplash.com/photo-1757175461743-97f5dc343c58?w=1200&q=80&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    transition: transform 0.4s ease;
   }
+  .feature-visual:hover { transform: scale(1.015); }
+  .feature-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(9,69,112,0.1), rgba(9,69,112,0.5)); }
+  @media (max-width: 900px) { .feature-row, .feature-row.reverse { grid-template-columns: 1fr; } .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; } }
 
-  /* Pricing */
+  /* ═══════════ Pricing ═══════════ */
   .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .price-card {
     background: #fff; border: 2px solid var(--border); border-radius: 20px;
@@ -224,13 +297,9 @@
     transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
   .price-card.in-view { opacity: 1; transform: translateY(0); }
-  .price-card:hover { box-shadow: var(--shadow); }
+  .price-card:hover { box-shadow: var(--shadow); transform: translateY(-6px); }
   .price-card.featured { border-color: var(--deep-blue); position: relative; }
-  .price-card.featured::before {
-    content: 'Most Popular'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-    background: var(--deep-blue); color: #fff; font-size: 0.7rem; font-weight: 700;
-    padding: 4px 14px; border-radius: 999px; letter-spacing: 0.03em;
-  }
+  .price-card.featured::before { content: 'Most Popular'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--deep-blue); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 14px; border-radius: 999px; letter-spacing: 0.03em; }
   .price-name { font-size: 1.1rem; font-weight: 800; color: var(--deep-blue); margin-bottom: 6px; }
   .price-sub { font-size: 0.85rem; color: var(--slate); margin-bottom: 20px; min-height: 40px; }
   .price-amount { font-size: 2.1rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
@@ -240,44 +309,64 @@
   .price-list-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; color: var(--ink); }
   .price-list-item svg { width: 16px; height: 16px; stroke: #2e7d32; flex-shrink: 0; margin-top: 2px; }
   .price-cta { text-align: center; }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
 
-  @media (max-width: 900px) {
-    .pricing-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Testimonials */
+  /* ═══════════ Testimonials ═══════════ */
   .testi-wrap { position: relative; max-width: 720px; margin: 0 auto; }
-  .testi-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 40px; text-align: center; box-shadow: var(--shadow); }
+  .testi-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 40px; text-align: center; box-shadow: var(--shadow); transition: opacity 0.3s ease; }
   .testi-quote { font-size: 1.15rem; color: var(--ink); margin-bottom: 22px; font-weight: 500; }
   .testi-person { display: flex; align-items: center; justify-content: center; gap: 12px; }
   .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.95rem; }
   .testi-name { font-weight: 700; font-size: 0.92rem; color: var(--deep-blue); }
   .testi-role { font-size: 0.82rem; color: var(--slate); }
   .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
-  .testi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .testi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all 0.25s ease; cursor: pointer; }
   .testi-dot[aria-current="true"] { background: var(--deep-blue); width: 22px; border-radius: 4px; }
 
-  /* Final CTA + Footer — one continuous colour block */
-  .final-cta { background: var(--deep-blue); text-align: center; padding: 90px 0; }
-  .final-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 16px; }
-  .final-cta p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 32px; }
-
+  /* ═══════════ Final CTA + footer ═══════════ */
+  .final-cta { background: var(--deep-blue); text-align: center; padding: 90px 0; position: relative; overflow: hidden; }
+  .final-cta::before {
+    content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(133,204,255,0.15), transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+    animation: floatBg 12s ease-in-out infinite;
+  }
+  @keyframes floatBg { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 30px); } }
+  .final-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 16px; position: relative; }
+  .final-cta p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 32px; position: relative; }
   footer.site-footer { background: var(--deep-blue); color: rgba(255,255,255,0.75); padding: 44px 0 28px; }
   .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
   .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; }
   .footer-links a:hover { color: #fff; }
   .footer-social { display: flex; gap: 14px; }
-  .footer-social a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+  .footer-social a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, transform 0.2s ease; }
+  .footer-social a:hover { background: var(--sky-blue); transform: translateY(-3px); }
   .footer-social svg { width: 16px; height: 16px; stroke: #fff; }
   .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
 
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto !important; }
-    .feature-card, .price-card { opacity: 1 !important; transform: none !important; }
+    * { animation: none !important; transition: none !important; }
+    .feature-card, .price-card, .hero *, #splash { opacity: 1 !important; transform: none !important; }
+    #splash { display: none !important; }
   }
 </style>
 </head>
 <body>
+
+<!-- ═══════════ SPLASH ═══════════ -->
+<div id="splash">
+  <div class="splash-stage">
+    <div class="splash-spine"></div>
+    <div class="splash-page splash-page--left"></div>
+    <div class="splash-page splash-page--right"></div>
+    <div class="splash-glow"></div>
+    <div class="splash-word">
+      <span class="ar arabic">سُؤَال</span>
+      <span class="en">Sual</span>
+    </div>
+  </div>
+  <button class="splash-skip" id="splashSkip">Skip →</button>
+</div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -285,9 +374,8 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="Features.html">Features</a>
       <a href="Disciplines.html">Disciplines</a>
-      <a href="Community.html">Community</a>
+      <a href="Classes.html">Classes</a>
       <a href="blog.html">Blog</a>
-      <a href="index.html#pricing">Pricing</a>
       <a href="FAQ.html">FAQ</a>
     </nav>
     <div class="nav-right">
@@ -301,401 +389,341 @@
     <a href="Features.html">Features</a>
     <a href="Disciplines.html">Disciplines</a>
     <a href="Classes.html">Classes</a>
-    <a href="Community.html">Community</a>
-    <a href="Spaces.html">Spaces</a>
     <a href="blog.html">Blog</a>
-    <a href="Why.html">Why Sual</a>
-    <a href="index.html#pricing">Pricing</a>
     <a href="FAQ.html">FAQ</a>
-    <a href="Waitlist.html">Waitlist</a>
+    <a href="Guide.html">User Guide</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="delete-account.html">Delete Account</a>
   </nav>
 </header>
 
-<main>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Empowering students, supporting teachers, reassuring parents</h1>
-        <p class="hero-sub">Sual brings the seven Islamic sciences, Hifdh tracking, and real scholarly guidance into one structured platform — so a student always knows what to study next, a teacher can actually see who's falling behind, and a parent doesn't have to guess how it's going.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://app.usesual.com">Start Free Trial</a>
-          <a class="btn btn-secondary" href="https://app.usesual.com/exam-prep">Practice Exam</a>
-        </div>
-        <p class="hero-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-          Content reviewed against classical sources, not generated blind
-        </p>
+<section class="hero">
+  <div class="hero-spotlight" id="heroSpotlight"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Learn the Islamic sciences with <span class="grad">real structure</span>, not scattered content.</h1>
+      <p class="hero-sub">Seven disciplines, Hifdh tracking, UTME &amp; JUPEB exam prep, and a moderated scholarly community, Sual is built for students who want to actually finish what they start.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://app.usesual.com">Get Started Free →</a>
+        <a class="btn btn-secondary" href="Features.html">See Features</a>
       </div>
+      <p class="hero-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        No card required to start. Free forever for core learning.
+      </p>
+    </div>
 
-      <div class="mockup-card">
-        <div class="mockup-header">
-          <span class="mockup-title">Hifdh — Al-Baqarah</span>
-          <span class="mockup-badge">Safar 1448 AH</span>
-        </div>
-        <div class="moon-row" id="heroMoons"></div>
-        <div class="quiz-mini">
-          <p class="quiz-mini-q">Complete: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي ____"</p>
-          <div class="quiz-mini-opt"><span class="quiz-mini-letter">A</span> بَعِيدٌ</div>
-          <div class="quiz-mini-opt correct"><span class="quiz-mini-letter">B</span> قَرِيبٌ</div>
-          <div class="quiz-mini-opt"><span class="quiz-mini-letter">C</span> غَافِلٌ</div>
-        </div>
+    <div class="mockup-card" id="mockupCard">
+      <div class="mockup-header">
+        <span class="mockup-title">📅 Islamic Calendar</span>
+        <span class="mockup-badge">Live moon phases</span>
+      </div>
+      <div class="moon-row" id="moonRow"></div>
+      <div class="quiz-mini">
+        <p class="quiz-mini-q">Which surah is known as "the Heart of the Qur'an"?</p>
+        <div class="quiz-mini-opt"><span class="quiz-mini-letter">A</span> Surah Al-Baqarah</div>
+        <div class="quiz-mini-opt correct"><span class="quiz-mini-letter">B</span> Surah Yaseen</div>
+        <div class="quiz-mini-opt"><span class="quiz-mini-letter">C</span> Surah Al-Kahf</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Audience tabs -->
-  <section class="section bg-light" id="audience">
-    <div class="wrap">
-      <div style="text-align:center; margin-bottom: 40px;">
-        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">One platform, three real needs</h2>
-      </div>
-
-      <div class="tabs-nav" role="tablist" aria-label="Audience">
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="students">For Students</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="teachers">For Teachers</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="parents">For Parents</button>
-      </div>
-
-      <div class="benefit-grid" id="benefitGrid"></div>
+<section class="section--tight">
+  <div class="wrap trust-strip">
+    <p class="trust-label">Real numbers, not projections</p>
+    <div class="trust-row">
+      <div class="trust-item"><span class="trust-num" data-count="1000">0</span><span>Active students</span></div>
+      <div class="trust-item"><span class="trust-num" data-count="7">0</span><span>Core disciplines</span></div>
+      <div class="trust-item"><span class="trust-num" data-count="2">0</span><span>Exam boards covered</span></div>
+      <div class="trust-item"><span class="trust-num" data-count="42">0</span><span>Hadith in Hifdh track</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Trust strip (animated counters) -->
-  <section class="section--tight trust-strip">
-    <div class="wrap">
-      <p class="trust-label">Trusted by a growing community of students</p>
-      <div class="trust-row">
-        <div class="trust-item"><div class="trust-num" data-target="1000" data-suffix="+">0</div><span>Active students</span></div>
-        <div class="trust-item"><div class="trust-num" data-target="7" data-suffix="">0</div><span>Islamic disciplines, beginner to advanced</span></div>
-        <div class="trust-item"><div class="trust-num" data-target="114" data-suffix="">0</div><span>Surahs in the Hifdh dataset</span></div>
-        <div class="trust-item"><div class="trust-num" data-target="100" data-suffix="%">0</div><span>Sourced from verified texts, never invented</span></div>
+<section class="section bg-light">
+  <div class="wrap">
+    <span class="hero-eyebrow" style="margin-bottom:14px;">Built for how you actually learn</span>
+    <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 40px; max-width:560px;">Whoever you are, there's a real path here</h2>
+
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn" aria-selected="true" data-tab="student">Students</button>
+      <button class="tab-btn" aria-selected="false" data-tab="parent">Parents</button>
+      <button class="tab-btn" aria-selected="false" data-tab="teacher">Teachers</button>
+    </div>
+
+    <div class="benefit-grid" id="benefitGrid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="mission-band">
+      <div class="mission-content">
+        <span class="tag">Why Sual Exists</span>
+        <h2>Knowledge deserves the same rigor as any other serious subject.</h2>
+        <p>Every lesson, hadith, and tafseer entry on Sual is written or reviewed before it goes live. Not generated and forgotten, checked. That's the whole point.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Feature cards overview -->
-  <section class="section" id="features">
-    <div class="wrap">
-      <div style="text-align:center; margin-bottom: 44px;">
-        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">What Sual actually does</h2>
-        <p style="color: var(--slate); margin-top: 10px; font-size: 0.9rem;">Tap a card to keep it open</p>
-      </div>
-      <div class="feature-cards-grid" id="featureCardsGrid"></div>
-    </div>
-  </section>
+<section class="section bg-light">
+  <div class="wrap">
+    <h2 style="text-align:center; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom:12px;">Everything you need, in one place</h2>
+    <p style="text-align:center; color:var(--slate); max-width:560px; margin: 0 auto 44px;">No juggling five different apps for five different subjects.</p>
+    <div class="feature-cards-grid" id="featureGrid"></div>
+  </div>
+</section>
 
-  <!-- Feature deep dives, alternating -->
-  <section class="section bg-light">
-    <div class="wrap feature-row">
+<section class="section">
+  <div class="wrap">
+    <div class="feature-row">
       <div class="feature-copy">
-        <h2>See exactly what's been memorized, not just "studying"</h2>
-        <p>Hifdh tracking follows the Leitner spaced-repetition method, and the calendar around it tracks the real lunar month, not a generic grid, so students, teachers, and parents all see the same honest picture of where memorization actually stands.</p>
+        <span class="hero-eyebrow" style="margin-bottom:14px;">Memorization</span>
+        <h2>Hifdh that actually tracks what you know</h2>
+        <p>Spaced repetition means what you know well comes back less often, and what you're shaky on comes back sooner. Recite out loud or type, your choice.</p>
         <div class="feature-list">
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Weak, building, and strong surahs, tracked separately</div>
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Voice recitation checks, no typing required</div>
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Reviews scheduled automatically as retention builds</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Voice recitation checked against the real text</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> A genuine memory check, not a tajweed grade</div>
         </div>
       </div>
-      <div class="feature-visual">
-        <div class="mockup-header"><span class="mockup-title">Memorization Map</span><span class="mockup-badge">Juz 30</span></div>
-        <div class="moon-row" id="featureMoons1"></div>
-        <div class="moon-row" id="featureMoons2" style="margin-top:-4px;"></div>
-      </div>
+      <div class="feature-visual"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section">
-    <div class="wrap feature-row reverse">
-      <div class="feature-copy">
-        <h2>Turn any Arabic text, or the real UTME syllabus, into a quiz</h2>
-        <p>Upload a kitab, a photo of a page, or study from the real JAMB Islamic Studies and Arabic syllabus, and get questions built to actually test understanding, main idea, detail, reasoning, not the same shallow question five times.</p>
-        <div class="feature-list">
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Book Quiz — from PDF, scan, or a photo of a page</div>
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> UTME/JAMB exam prep, grounded in the real syllabus</div>
-          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Timed mock exams with full post-exam review</div>
-        </div>
-      </div>
-      <div class="feature-visual">
-        <div class="mockup-header"><span class="mockup-title">UTME Mock Exam</span><span class="mockup-badge">⏱ 24:10</span></div>
-        <div class="quiz-mini" style="margin-bottom:12px;">
-          <p class="quiz-mini-q">Which Caliph compiled the Qur'an into a single Mushaf?</p>
-          <div class="quiz-mini-opt"><span class="quiz-mini-letter">A</span> Umar ibn Al-Khattab</div>
-          <div class="quiz-mini-opt correct"><span class="quiz-mini-letter">B</span> Uthman ibn Affan</div>
-          <div class="quiz-mini-opt"><span class="quiz-mini-letter">C</span> Abu Bakr As-Siddiq</div>
-          <div class="quiz-mini-opt"><span class="quiz-mini-letter">D</span> Ali ibn Abi Talib</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="pricing" class="section bg-light">
+  <div class="wrap">
+    <h2 style="text-align:center; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom:12px;">Free to start, real depth when you're ready</h2>
+    <p style="text-align:center; color:var(--slate); max-width:560px; margin: 0 auto 44px;">Core learning tools are free. Spaces and Book Quiz unlock deeper, structured practice.</p>
+    <div class="pricing-grid" id="pricingGrid"></div>
+  </div>
+</section>
 
-  <!-- Pricing -->
-  <section class="section bg-light" id="pricing">
-    <div class="wrap">
-      <div style="text-align:center; margin-bottom: 44px;">
-        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">Start free. Pay only for what you need more of.</h2>
-      </div>
-      <div class="pricing-grid" id="pricingGrid"></div>
+<section class="section">
+  <div class="wrap">
+    <h2 style="text-align:center; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom:44px;">What students are saying</h2>
+    <div class="testi-wrap">
+      <div class="testi-card" id="testiCard"></div>
+      <div class="testi-dots" id="testiDots"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Testimonials -->
-  <section class="section">
-    <div class="wrap">
-      <div style="text-align:center; margin-bottom: 40px;">
-        <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">From students, teachers, and parents</h2>
-      </div>
-      <div class="testi-wrap">
-        <div class="testi-card" id="testiCard"></div>
-        <div class="testi-dots" id="testiDots"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="final-cta">
-    <div class="wrap">
-      <h2>Ready to bring structure to your Islamic learning?</h2>
-      <p>Free to start. No card required.</p>
-      <a class="btn btn-white" href="https://app.usesual.com" style="padding:16px 36px; font-size:1.05rem;">Create Your Free Account Now</a>
-    </div>
-  </section>
-</main>
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Start learning, properly, today.</h2>
+    <p>Free to join. No card required.</p>
+    <a class="btn btn-white" href="https://app.usesual.com">Get Started Free →</a>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
+    <a class="logo" href="index.html" style="color:#fff;"><span class="logo-arabic">سُؤَال</span> Sual</a>
     <div class="footer-links">
-      <a href="blog.html">Blog</a>
-      <a href="Why.html">About</a>
+      <a href="Features.html">Features</a>
+      <a href="Disciplines.html">Disciplines</a>
       <a href="FAQ.html">FAQ</a>
+      <a href="Guide.html">User Guide</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="delete-account.html">Delete Account</a>
+      <a href="mailto:hello@usesual.com">Contact</a>
     </div>
     <div class="footer-social">
-      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-      <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
     </div>
   </div>
-  <p class="footer-bottom">© 2026 Sual. In the name of Allah, the Most Gracious, the Most Merciful.</p>
+  <p class="footer-bottom">© 2026 Sual. All rights reserved.</p>
 </footer>
 
 <script>
-  // ── Hamburger menu ────────────────────────────────────────────────
-  const navToggle = document.getElementById('navToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
+  // ── Splash: play once per browser session ──
+  const splash = document.getElementById('splash')
+  const skipBtn = document.getElementById('splashSkip')
+  function hideSplash() {
+    splash.classList.add('splash-hide')
+    sessionStorage.setItem('sual_splash_seen', '1')
+  }
+  if (sessionStorage.getItem('sual_splash_seen')) {
+    splash.style.display = 'none'
+  } else {
+    setTimeout(hideSplash, 2600)
+  }
+  skipBtn.addEventListener('click', hideSplash)
+
+  // ── Mobile nav ──
+  const navToggle = document.getElementById('navToggle')
+  const mobileMenu = document.getElementById('mobileMenu')
   navToggle.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
+    const isOpen = mobileMenu.classList.toggle('open')
+    navToggle.setAttribute('aria-expanded', isOpen)
+  })
 
-  // ── Moon-phase strips (real math, mirrors the app's own Hifdh
-  // calendar signature, not decorative dots) ────────────────────────
-  function moonSVG(t, size, lit, dark) {
-    const r = size / 2;
-    const k = (1 - Math.cos(2 * Math.PI * t)) / 2;
-    const waxing = t < 0.5;
-    const offset = (waxing ? -1 : 1) * 2 * r * k;
-    const id = 'm' + Math.round(t * 1000) + '_' + Math.round(offset * 10);
-    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><circle cx="${r}" cy="${r}" r="${r}" fill="${lit}"/><g clip-path="url(#${id})"><circle cx="${r + offset}" cy="${r}" r="${r}" fill="${dark}"/></g></svg>`;
+  // ── Hero spotlight follows cursor ──
+  const hero = document.querySelector('.hero')
+  const spotlight = document.getElementById('heroSpotlight')
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect()
+    spotlight.style.transform = `translate(${e.clientX - r.left - 250}px, ${e.clientY - r.top - 250}px)`
+  })
+
+  // ── Mockup card subtle 3D tilt ──
+  const mockup = document.getElementById('mockupCard')
+  mockup.addEventListener('mousemove', e => {
+    const r = mockup.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    mockup.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`
+  })
+  mockup.addEventListener('mouseleave', () => { mockup.style.transform = 'rotateY(0) rotateX(0)' })
+
+  // ── Moon phase row (illustrative, real app shows real phases) ──
+  const phases = ['🌑','🌒','🌓','🌔','🌕','🌖','🌗']
+  const moonRow = document.getElementById('moonRow')
+  const days = ['S','M','T','W','T','F','S']
+  phases.forEach((p, i) => {
+    const cell = document.createElement('div')
+    cell.className = 'moon-cell'
+    cell.innerHTML = `<span style="font-size:1.3rem;">${p}</span><span>${days[i]}</span>`
+    moonRow.appendChild(cell)
+  })
+
+  // ── Count-up trust numbers ──
+  const counters = document.querySelectorAll('.trust-num')
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return
+      const el = entry.target
+      const target = parseInt(el.dataset.count, 10)
+      let current = 0
+      const step = Math.max(1, Math.ceil(target / 40))
+      const tick = () => {
+        current += step
+        if (current >= target) { el.textContent = target.toLocaleString() + (target >= 1000 ? '+' : ''); return }
+        el.textContent = current.toLocaleString()
+        requestAnimationFrame(tick)
+      }
+      tick()
+      countObserver.unobserve(el)
+    })
+  }, { threshold: 0.5 })
+  counters.forEach(c => countObserver.observe(c))
+
+  // ── Audience tabs + benefit grid ──
+  const benefitData = {
+    student: [
+      { icon: '<path d="M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z"/><line x1="12" y1="18.5" x2="12" y2="21"/>', title: 'Track your Hifdh', desc: 'Spaced repetition and voice recitation, so review actually sticks.' },
+      { icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>', title: 'Test yourself daily', desc: 'Quizzes across every discipline, at your own level.' },
+      { icon: '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/>', title: 'Prep for real exams', desc: 'UTME and JUPEB, built on the actual syllabus.' },
+    ],
+    parent: [
+      { icon: '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>', title: 'See real progress', desc: 'A dashboard showing quizzes taken, scores, and level, not guesswork.' },
+      { icon: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>', title: 'A moderated community', desc: 'Every scholar answer is real, and content is reviewed before publishing.' },
+      { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Structured, not random', desc: 'A real curriculum path, not disconnected content.' },
+    ],
+    teacher: [
+      { icon: '<path d="M12 6.5c-1.5-1.2-3.6-1.7-6-1.7v13.5c2.4 0 4.5.5 6 1.7 1.5-1.2 3.6-1.7 6-1.7V4.8c-2.4 0-4.5.5-6 1.7z"/>', title: 'Teach structured courses', desc: 'Record real lessons, organized into sections your students can track.' },
+      { icon: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>', title: 'Answer real questions', desc: 'Your responses are marked as verified scholar answers in Spaces.' },
+      { icon: '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>', title: 'See what students struggle with', desc: 'Real quiz and progress data to guide what to teach next.' },
+    ],
   }
-  function fillMoonRow(id, days, size) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    let html = '';
-    for (let d = 1; d <= days; d++) {
-      const t = (d - 1) / days;
-      html += `<div class="moon-cell">${moonSVG(t, size, '#e7c77a', '#0b1e3a')}<span>${d}</span></div>`;
-    }
-    el.innerHTML = html;
-  }
-  fillMoonRow('heroMoons', 7, 26);
-  fillMoonRow('featureMoons1', 7, 22);
-  fillMoonRow('featureMoons2', 7, 22);
-
-  // ── Audience tabs ─────────────────────────────────────────────────
-  const audienceData = {
-    students: [
-      { icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z', title: 'Seven disciplines, structured', text: 'Fiqh, Seerah, Arabiyyah, Tafseer, and more — beginner through advanced, so you\'re never stuck between "too basic" and "too far over your head."' },
-      { icon: 'M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z', title: 'Hifdh that actually schedules review', text: 'Spaced repetition tells you exactly what\'s due today, not just what you\'ve memorized in general.' },
-      { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', title: 'Test yourself, not just read', text: 'Every discipline comes with quizzes built to check real understanding, not just recognition.' },
-    ],
-    teachers: [
-      { icon: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z', title: 'Answer real questions directly', text: 'Spaces lets a scholar respond to a student\'s actual question, publicly, so the answer helps everyone reading it.' },
-      { icon: 'M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2', title: 'Run real study circles', text: 'Sahaabah Circles and accountability pairing keep small groups honest, without you manually chasing anyone down.' },
-      { icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z M9 8h7 M9 12h4', title: 'Content you control', text: 'Draft daily lessons and class material with AI assistance, but nothing publishes until you\'ve reviewed it.' },
-    ],
-    parents: [
-      { icon: 'M4 21v-8a8 8 0 0 1 16 0v8M2 21h20M12 3v4', title: 'UTME & JAMB exam prep', text: 'Islamic Studies and Arabic, grounded in the real syllabus, so your child studies what\'s actually going to be on the exam.' },
-      { icon: 'M18 20V10M12 20V4M6 20v-6', title: 'Real progress, not a guess', text: 'See memorization strength and quiz history directly, not a vague "they\'re doing fine" from a WhatsApp group.' },
-      { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', title: 'A moderated, serious space', text: 'Spaces is a paid, moderated community for serious study, not an open feed your child scrolls unsupervised.' },
-    ],
-  };
-
-  function renderBenefits(key) {
-    const grid = document.getElementById('benefitGrid');
-    grid.innerHTML = audienceData[key].map(b => `
-      <div class="benefit-card">
-        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${b.icon}"/></svg></div>
-        <h3>${b.title}</h3>
-        <p>${b.text}</p>
-      </div>
-    `).join('');
+  function renderBenefits(tab) {
+    const grid = document.getElementById('benefitGrid')
+    grid.innerHTML = ''
+    benefitData[tab].forEach((b, i) => {
+      const card = document.createElement('div')
+      card.className = 'benefit-card'
+      card.style.animationDelay = `${i * 0.08}s`
+      card.innerHTML = `<div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b.icon}</svg></div><h3>${b.title}</h3><p>${b.desc}</p>`
+      grid.appendChild(card)
+    })
   }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
-      btn.setAttribute('aria-selected', 'true');
-      renderBenefits(btn.dataset.tab);
-    });
-  });
-  renderBenefits('students');
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'))
+      btn.setAttribute('aria-selected', 'true')
+      renderBenefits(btn.dataset.tab)
+    })
+  })
+  renderBenefits('student')
 
-  // ── Feature cards overview (icon + text, no images) ──────────────
-  const featureCards = [
-    { icon: 'M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z', title: 'Hifdh Tracker', text: 'Spaced-repetition memorization review, scheduled automatically, with voice recitation checks.' },
-    { icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z M9 8h7 M9 12h4', title: 'Book Quiz', text: 'Upload any Arabic PDF, scan, or photo of a page — get a real study quiz generated from it.' },
-    { icon: 'M4 21v-8a8 8 0 0 1 16 0v8M2 21h20M12 3v4', title: 'UTME Exam Prep', text: 'Islamic Studies and Arabic, grounded in the real JAMB syllabus. Practice by topic or full timed mock exams.' },
-    { icon: 'M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2', title: 'Spaces Community', text: 'Scholar-answered questions, accountability partners, and Sahaabah Circles for serious students.' },
-    { icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z', title: 'Seven Disciplines', text: 'Fiqh, Seerah, Arabiyyah, Tafseer, and more, structured beginner through advanced.' },
-    { icon: 'M3 5.5A2.5 2.5 0 0 1 5.5 3H19v15H5.5A2.5 2.5 0 0 0 3 20.5v-15ZM8 8h6M8 12h4', title: 'Islamic Calendar', text: 'A Hijri calendar where every day shows its real moon phase, since that\'s literally what a lunar month is.' },
-  ];
+  // ── Feature cards ──
+  const features = [
+    { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Disciplines', desc: 'Fiqh, Seerah, Arabiyyah, Tajweed, Tawheed, Usul al-Fiqh, Sarf, Nahw, Tafseer.' },
+    { icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>', title: 'Quiz & Flashcards', desc: 'Test yourself with full explanations after every question.' },
+    { icon: '<path d="M12 3a4.5 4.5 0 0 0-4.5 4.5c0 1.2.5 2.3 1.2 3.1A4.5 4.5 0 0 0 7.5 14a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0-1.2-3.4c.7-.8 1.2-1.9 1.2-3.1A4.5 4.5 0 0 0 12 3z"/>', title: 'Hifdh Memorization', desc: 'Spaced repetition with real voice recitation checking.' },
+    { icon: '<path d="M12 6.5c-1.5-1.2-3.6-1.7-6-1.7v13.5c2.4 0 4.5.5 6 1.7 1.5-1.2 3.6-1.7 6-1.7V4.8c-2.4 0-4.5.5-6 1.7z"/>', title: 'Book Quiz', desc: 'Upload any Arabic PDF, scan, or photo, get a real quiz from it.' },
+    { icon: '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/>', title: 'Exam Prep', desc: 'Free UTME and JUPEB prep, built on the real syllabus.' },
+    { icon: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>', title: 'Spaces Community', desc: 'Scholar answers, accountability partners, and structured courses.' },
+  ]
+  const featureGrid = document.getElementById('featureGrid')
+  features.forEach((f, i) => {
+    const card = document.createElement('div')
+    card.className = 'feature-card'
+    card.style.transitionDelay = `${i * 0.06}s`
+    card.innerHTML = `<div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${f.icon}</svg></div><h3>${f.title}</h3><p>${f.desc}</p>`
+    featureGrid.appendChild(card)
+  })
+  const cardObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); cardObserver.unobserve(entry.target) } })
+  }, { threshold: 0.15 })
+  document.querySelectorAll('.feature-card').forEach(c => cardObserver.observe(c))
 
-  const featureGridEl = document.getElementById('featureCardsGrid');
-  featureGridEl.innerHTML = featureCards.map((f, i) => `
-    <button class="feature-card" type="button" aria-pressed="false" data-idx="${i}" style="text-align:left; width:100%;">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${f.icon}"/></svg></div>
-      <h3>${f.title}</h3>
-      <p>${f.text}</p>
-    </button>
-  `).join('');
+  // ── Pricing cards ──
+  const plans = [
+    { name: 'Free', sub: 'Everything to get started', amount: '₦0', alt: '', featured: false, items: ['Quizzes, flashcards, and disciplines', 'Hifdh tracking', 'Daily Tafseer and its test', '2 free Book Quiz generations'] },
+    { name: 'Spaces', sub: 'Community, accountability, courses', amount: '₦2,500', period: '/month', alt: '', featured: true, items: ['Full community access', 'Scholar-answered questions', 'Structured Arabiyyah & Hadeeth courses', 'Accountability partners & circles'] },
+    { name: 'Book Quiz', sub: 'Unlimited quiz generation', amount: '₦2,000', period: '/month', alt: 'Or ₦20,000/year', featured: false, items: ['Unlimited quiz generations', 'PDFs, scans, and photos', 'Every answer checked against your text'] },
+  ]
+  const pricingGrid = document.getElementById('pricingGrid')
+  plans.forEach((p, i) => {
+    const card = document.createElement('div')
+    card.className = 'price-card' + (p.featured ? ' featured' : '')
+    card.style.transitionDelay = `${i * 0.08}s`
+    card.innerHTML = `
+      <p class="price-name">${p.name}</p>
+      <p class="price-sub">${p.sub}</p>
+      <p class="price-amount">${p.amount}${p.period ? `<span>${p.period}</span>` : ''}</p>
+      ${p.alt ? `<p class="price-alt">${p.alt}</p>` : '<div style="margin-bottom:20px;"></div>'}
+      <div class="price-list">${p.items.map(it => `<div class="price-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>${it}</div>`).join('')}</div>
+      <div class="price-cta"><a class="btn ${p.featured ? 'btn-primary' : 'btn-secondary'}" style="width:100%;" href="https://app.usesual.com">Get Started →</a></div>
+    `
+    pricingGrid.appendChild(card)
+  })
+  document.querySelectorAll('.price-card').forEach(c => cardObserver.observe(c))
 
-  featureGridEl.querySelectorAll('.feature-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const isActive = card.classList.toggle('active');
-      card.setAttribute('aria-pressed', String(isActive));
-    });
-  });
-
-  // ── Pricing ───────────────────────────────────────────────────────
-  const pricingPlans = [
-    {
-      name: 'Free', sub: 'Everything you need to start learning', amount: '₦0', amountSuffix: '/forever', alt: '',
-      items: [
-        'All seven Islamic disciplines, beginner to advanced',
-        'Hifdh tracker with spaced repetition',
-        'Prayer times, duas, Islamic calendar, and stories',
-        'UTME/JAMB exam prep — practice and mock exams',
-        '2 free Book Quiz generations',
-      ],
-      cta: 'Get Started Free', ctaClass: 'btn-secondary', featured: false,
-    },
-    {
-      name: 'Spaces', sub: 'A moderated community with real scholarly guidance', amount: '₦2,500', amountSuffix: '/month', alt: '',
-      items: [
-        'Scholar-answered questions, publicly visible',
-        'Accountability partners and Sahaabah Circles',
-        'Arabiyyah and Hadeeth structured classes',
-        'Daily Tafseer with a short test',
-        'Everything in Free',
-      ],
-      cta: 'Subscribe to Spaces', ctaClass: 'btn-primary', featured: true,
-    },
-    {
-      name: 'Book Quiz Unlimited', sub: 'For anyone studying from their own books regularly', amount: '₦2,000', amountSuffix: '/month', alt: 'or ₦20,000/year',
-      items: [
-        'Unlimited AI-generated quizzes from any book',
-        'Works with text-based PDFs, scans, and photos',
-        'Mixed multiple-choice and fill-in-the-blank questions',
-        'Everything in Free',
-      ],
-      cta: 'Get Book Quiz', ctaClass: 'btn-secondary', featured: false,
-    },
-  ];
-  document.getElementById('pricingGrid').innerHTML = pricingPlans.map(p => `
-    <div class="price-card ${p.featured ? 'featured' : ''}">
-      <div class="price-name">${p.name}</div>
-      <div class="price-sub">${p.sub}</div>
-      <div class="price-amount">${p.amount} <span>${p.amountSuffix}</span></div>
-      ${p.alt ? `<div class="price-alt">${p.alt}</div>` : '<div style="height:20px;"></div>'}
-      <div class="price-list">
-        ${p.items.map(i => `<div class="price-list-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> ${i}</div>`).join('')}
-      </div>
-      <div class="price-cta"><a class="btn ${p.ctaClass}" href="https://app.usesual.com" style="width:100%;">${p.cta}</a></div>
-    </div>
-  `).join('');
-
-  // ── Testimonials ──────────────────────────────────────────────────
+  // ── Testimonials carousel ──
   const testimonials = [
-    { quote: 'I finally know which surahs I actually need to revise today, instead of guessing.', name: 'Amira', role: 'Hifdh student', color: '#094570' },
-    { quote: 'Spaces means I answer a question once and it helps the whole circle, not just one person in DMs.', name: 'Ustadh Muhammad', role: 'Halaqah leader', color: '#b7950b' },
-    { quote: 'I can actually see my son\'s progress instead of just hoping the classes are going well.', name: 'Umm Yusuf', role: 'Parent', color: '#2e7d32' },
-  ];
-  let testiIndex = 0;
+    { quote: '"I finally have a real place to review Hifdh instead of a scattered notebook."', name: 'Beginner Arabiyyah student', role: 'Spaces member', color: '#094570' },
+    { quote: '"The mock exam felt exactly like the real UTME format. That mattered more than I expected."', name: 'UTME candidate', role: 'Exam Prep user', color: '#2e7d32' },
+    { quote: '"Getting an accountability partner changed how consistent I actually am."', name: 'Intermediate Hadeeth student', role: 'Spaces member', color: '#b7950b' },
+  ]
+  let testiIndex = 0
+  const testiCard = document.getElementById('testiCard')
+  const testiDots = document.getElementById('testiDots')
   function renderTesti() {
-    const t = testimonials[testiIndex];
-    document.getElementById('testiCard').innerHTML = `
-      <p class="testi-quote">"${t.quote}"</p>
-      <div class="testi-person">
-        <div class="avatar" style="background:${t.color}">${t.name[0]}</div>
-        <div style="text-align:left;">
-          <div class="testi-name">${t.name}</div>
-          <div class="testi-role">${t.role}</div>
-        </div>
-      </div>`;
-    document.getElementById('testiDots').innerHTML = testimonials.map((_, i) =>
-      `<span class="testi-dot" aria-current="${i === testiIndex}"></span>`
-    ).join('');
+    const t = testimonials[testiIndex]
+    testiCard.style.opacity = 0
+    setTimeout(() => {
+      testiCard.innerHTML = `
+        <p class="testi-quote">${t.quote}</p>
+        <div class="testi-person">
+          <div class="avatar" style="background:${t.color}">${t.name.charAt(0)}</div>
+          <div style="text-align:left;">
+            <p class="testi-name">${t.name}</p>
+            <p class="testi-role">${t.role}</p>
+          </div>
+        </div>`
+      testiCard.style.opacity = 1
+    }, 200)
+    testiDots.innerHTML = testimonials.map((_, i) => `<span class="testi-dot" data-i="${i}" ${i === testiIndex ? 'aria-current="true"' : ''}></span>`).join('')
+    testiDots.querySelectorAll('.testi-dot').forEach(dot => dot.addEventListener('click', () => { testiIndex = parseInt(dot.dataset.i); renderTesti() }))
   }
-  renderTesti();
-  setInterval(() => {
-    testiIndex = (testiIndex + 1) % testimonials.length;
-    renderTesti();
-  }, 6000);
-
-  // ── Scroll-reveal for feature/pricing cards ──────────────────────
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('in-view'), i * 80);
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.feature-card, .price-card').forEach(el => revealObserver.observe(el));
-
-  // ── Animated counters, run once when scrolled into view ──────────
-  function animateCounter(el) {
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1400;
-    const start = performance.now();
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const value = Math.round(target * eased);
-      el.textContent = value.toLocaleString() + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.trust-num').forEach(el => counterObserver.observe(el));
+  renderTesti()
+  setInterval(() => { testiIndex = (testiIndex + 1) % testimonials.length; renderTesti() }, 6000)
 </script>
+
 </body>
 </html>

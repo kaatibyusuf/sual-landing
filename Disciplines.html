@@ -1,419 +1,415 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Seven Islamic Sciences | Sual — سُؤَال</title>
-  <meta name="description" content="Explore the seven Islamic sciences taught on Sual — Fiqh, Seerah, Arabiyyah, Usul al-Fiqh, Sarf, Nahw, and Tafseer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Disciplines | Sual — The Seven Islamic Sciences</title>
+<meta name="description" content="Fiqh, Seerah, Arabiyyah, Tajweed, Tawheed, Usul al-Fiqh, Sarf, Nahw, and Tafseer. Structured lessons across every core Islamic discipline, in one app." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --deep-blue: #094570;
+    --deep-blue-2: #062f4a;
+    --sky-blue: #85ccff;
+    --bg-light: #f0f8ff;
+    --white: #ffffff;
+    --ink: #14232f;
+    --slate: #56728a;
+    --brass: #b7950b;
+    --border: #dceafb;
+    --shadow: 0 20px 45px -20px rgba(9, 69, 112, 0.25);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .arabic { font-family: 'Amiri', serif; }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: none; }
 
-    :root {
-      --regal: #094570;
-      --pastel: #85CCFF;
-      --white: #ffffff;
-      --bg: #F0F8FF;
-      --text: #0d1b2a;
-      --muted: #4a6080;
-      --border: #c8d8e8;
-      --radius: 14px;
-      --font: 'Inter', sans-serif;
-      --arabic: 'Amiri', serif;
-      --card-bg: var(--white);
-      --page-bg: var(--white);
-      --nav-bg: rgba(255,255,255,0.95);
-      --mobile-menu-bg: rgba(255,255,255,0.98);
-    }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 88px 0; }
+  .section--tight { padding: 64px 0; }
+  .bg-light { background: var(--bg-light); }
 
-    html[data-theme="dark"] {
-      --regal: #5cb3f0;
-      --pastel: #85CCFF;
-      --white: #14202e;
-      --bg: #1b2a3a;
-      --text: #eaf2fa;
-      --muted: #9fb4c9;
-      --border: #2c3f54;
-      --card-bg: #1b2a3a;
-      --page-bg: #0f1924;
-      --nav-bg: rgba(15,25,36,0.92);
-      --mobile-menu-bg: rgba(15,25,36,0.97);
-    }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; }
+  .btn-primary { background: var(--deep-blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(9,69,112,0.5); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(9,69,112,0.55); }
+  .btn-white { background: #fff; color: var(--deep-blue); }
+  .btn-white:hover { background: var(--sky-blue); color: var(--deep-blue); }
+  .btn:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 3px; }
 
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); }
+  .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .nav-links a:hover { color: var(--deep-blue); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-login { font-weight: 600; font-size: 0.92rem; color: var(--deep-blue); }
+  .nav-toggle { display: none; background: none; padding: 8px; border:none; cursor:pointer; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--deep-blue); margin: 5px 0; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; flex-direction: column; background: #fff;
+    border-top: 1px solid var(--border); max-height: 0; overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .mobile-menu.open { max-height: 620px; overflow-y: auto; }
+  .mobile-menu a { padding: 14px 24px; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-bottom: 1px solid var(--border); }
+  .mobile-menu a:hover { background: var(--bg-light); color: var(--deep-blue); }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .mobile-menu { display: flex; }
+  }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 48px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
-    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--regal); }
-    .nav-cta {
-      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
-      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
-      transition: all 0.2s ease !important;
-    }
-    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
-    .theme-toggle, .theme-toggle-mobile {
-      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
-      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s ease; line-height: 1;
-    }
-    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
-    .theme-toggle-mobile { display: none; margin-right: 8px; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .mobile-menu {
-      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
-      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
-    }
-    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
-    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
-    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+  .page-hero { text-align: center; padding: 70px 0 50px; }
+  .page-hero .badge { display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--brass); background:rgba(183,149,11,0.1); padding:5px 14px; border-radius:999px; margin-bottom:18px; }
+  .page-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 16px; }
+  .page-hero p { color: var(--slate); max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
 
-    /* ── HERO ── */
-    .page-hero {
-      padding: 140px 48px 60px;
-      background: var(--page-bg);
-      text-align: center; position: relative; overflow: hidden;
-    }
-    .page-hero::before {
-      content: 'سُؤَال'; font-family: var(--arabic); position: absolute;
-      font-size: 24vw; color: var(--regal); opacity: 0.04; top: 50%; left: 50%;
-      transform: translate(-50%,-50%); pointer-events: none; user-select: none; white-space: nowrap;
-    }
-    .page-hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
-    .tag { display: inline-block; padding: 4px 14px; background: rgba(9,69,112,0.08); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--regal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
-    .page-title { font-size: clamp(2rem,5vw,3rem); font-weight: 800; color: var(--regal); margin-bottom: 16px; letter-spacing: -0.02em; }
-    .page-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+  @keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 
-    /* ── DISCIPLINE BLOCKS ── */
-    .disciplines-list { max-width: 920px; margin: 0 auto; padding: 60px 48px 100px; display: flex; flex-direction: column; gap: 20px; }
-    .disc-block {
-      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 36px; display: grid; grid-template-columns: auto 1fr; gap: 24px;
-      transition: all 0.2s ease;
-    }
-    .disc-block:hover { border-color: var(--pastel); box-shadow: 0 10px 32px rgba(9,69,112,0.1); }
-    .disc-icon-wrap {
-      width: 64px; height: 64px; border-radius: 16px; background: var(--bg);
-      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0;
-    }
-    .disc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
-    .disc-name { font-size: 1.3rem; font-weight: 800; color: var(--regal); }
-    .disc-arabic { font-family: var(--arabic); font-size: 1.3rem; color: var(--muted); }
-    .disc-summary { font-size: 0.78rem; font-weight: 600; color: var(--pastel); background: rgba(9,69,112,0.08); display: inline-block; padding: 3px 12px; border-radius: 100px; margin-bottom: 14px; }
-    html[data-theme="dark"] .disc-summary { color: var(--regal); background: rgba(133,204,255,0.12); }
-    .disc-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 18px; }
-    .disc-levels { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .disc-level-tag { font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 100px; }
-    .level-beginner { background: #e8f5e9; color: #2e7d32; }
-    .level-intermediate { background: #fff3e0; color: #e65100; }
-    .level-advanced { background: #f3e5f5; color: #6a1b9a; }
-    html[data-theme="dark"] .level-beginner { background: rgba(46,125,50,0.2); color: #a5d6a7; }
-    html[data-theme="dark"] .level-intermediate { background: rgba(230,81,0,0.2); color: #ffcc80; }
-    html[data-theme="dark"] .level-advanced { background: rgba(106,27,154,0.2); color: #ce93d8; }
-    .disc-link {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700;
-      color: var(--regal); text-decoration: none; transition: gap 0.15s ease;
-    }
-    .disc-link:hover { gap: 10px; }
+  .disc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-    @media (max-width: 640px) {
-      .disc-block { grid-template-columns: 1fr; }
-      .disc-icon-wrap { margin-bottom: 4px; }
-    }
+  .disc-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: 240px;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px 22px;
+    isolation: isolate;
+    box-shadow: 0 14px 34px -16px rgba(9,69,112,0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    animation: cardFadeUp 0.6s ease forwards;
+  }
+  .disc-card:nth-child(1) { animation-delay: 0.04s; }
+  .disc-card:nth-child(2) { animation-delay: 0.10s; }
+  .disc-card:nth-child(3) { animation-delay: 0.16s; }
+  .disc-card:nth-child(4) { animation-delay: 0.22s; }
+  .disc-card:nth-child(5) { animation-delay: 0.28s; }
+  .disc-card:nth-child(6) { animation-delay: 0.34s; }
+  .disc-card:nth-child(7) { animation-delay: 0.40s; }
+  .disc-card:nth-child(8) { animation-delay: 0.46s; }
+  .disc-card:nth-child(9) { animation-delay: 0.52s; }
 
-    /* ── CTA ── */
-    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
-    .cta-section .tag { background: rgba(255,255,255,0.15); color: var(--pastel); }
-    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: var(--white); margin-bottom: 14px; }
-    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
-    .btn-white { padding: 14px 32px; background: var(--white); color: var(--regal); border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .disc-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: var(--card-img);
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    transition: transform 0.5s ease;
+    z-index: -2;
+  }
+  .disc-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(200deg, rgba(6,47,74,0.5), rgba(9,69,112,0.85) 55%, rgba(6,47,74,0.97));
+    background-size: 220% 220%;
+    animation: gradientShift 8s ease-in-out infinite;
+    z-index: -1;
+  }
+  .disc-card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px -18px rgba(9,69,112,0.5); }
+  .disc-card:hover::before { transform: scale(1.14); }
 
-    /* ── FOOTER ── */
-    footer { background: #06304d; padding: 0 48px 48px; }
-    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; }
-    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
-    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
-    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
-    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
-    .footer-links a:hover { color: var(--pastel); }
-    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .disc-card-arabic { font-family: 'Amiri', serif; font-size: 1.4rem; color: rgba(255,255,255,0.65); margin-bottom: 4px; position: relative; z-index: 1; }
+  .disc-card h3 { font-size: 1.15rem; color: #fff; position: relative; z-index: 1; margin-bottom: 6px; }
+  .disc-card p { font-size: 0.88rem; color: rgba(255,255,255,0.82); position: relative; z-index: 1; }
 
-    @media (max-width: 768px) {
-      nav { padding: 14px 20px; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .theme-toggle-mobile { display: flex; }
-      .page-hero { padding: 110px 20px 48px; }
-      .disciplines-list { padding: 40px 20px 70px; }
-      .cta-section { padding: 60px 20px; }
-      footer { padding: 40px 20px; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-links { align-items: flex-start; }
-    }
-  </style>
+  @media (max-width: 900px) { .disc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .disc-grid { grid-template-columns: 1fr; } }
+
+  .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .feature-row.reverse .feature-copy { order: 2; }
+  .feature-row.reverse .feature-visual { order: 1; }
+  .feature-copy .tag { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--brass); background:rgba(183,149,11,0.1); padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+  .feature-copy h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 16px; }
+  .feature-copy p { color: var(--slate); font-size: 1rem; margin-bottom: 18px; }
+  .feature-list { display: flex; flex-direction: column; gap: 12px; }
+  .feature-list-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; color: var(--ink); }
+  .feature-list-item svg { width: 18px; height: 18px; stroke: #2e7d32; flex-shrink: 0; margin-top: 2px; }
+  .feature-visual {
+    position: relative; border-radius: 20px; overflow: hidden; min-height: 260px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    background-size: cover; background-position: center;
+  }
+  .feature-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(9,69,112,0.15), rgba(9,69,112,0.55));
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 70px 0; }
+  @media (max-width: 900px) {
+    .feature-row, .feature-row.reverse { grid-template-columns: 1fr; }
+    .feature-row.reverse .feature-copy, .feature-row.reverse .feature-visual { order: initial; }
+  }
+
+  .cta-band { background: var(--deep-blue); border-radius: 20px; text-align: center; padding: 56px 32px; }
+  .cta-band h3 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 12px; }
+  .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 26px; }
+
+  footer.site-footer { background: var(--deep-blue); color: rgba(255,255,255,0.75); padding: 44px 0 28px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .disc-card { animation: none; opacity: 1; }
+    .disc-card::after { animation: none; }
+  }
+</style>
 </head>
 <body>
 
-  <nav>
-    <a href="/" class="nav-logo">
-      <span class="nav-logo-arabic">سُؤَال</span>
-      <span class="nav-logo-latin">Sual</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/Features.html">Features</a></li>
-      <li><a href="/Disciplines.html">Disciplines</a></li>
-      <li><a href="/Classes.html">Classes</a></li>
-      <li><a href="/Spaces.html">Spaces</a></li>
-      <li><a href="/blog.html">Blog</a></li>
-      <li><a href="/Why.html">Why Sual</a></li>
-      <li><a href="/Waitlist.html">Waitlist</a></li>
-      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
-      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
-    </ul>
-    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="Features.html">Features</a>
+      <a href="Disciplines.html">Disciplines</a>
+      <a href="Community.html">Community</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="FAQ.html">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-login" href="https://app.usesual.com">Log In</a>
+      <a class="btn btn-primary" href="https://app.usesual.com" style="padding:10px 20px;">Get Started Free</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="Features.html">Features</a>
+    <a href="Disciplines.html">Disciplines</a>
+    <a href="Classes.html">Classes</a>
+    <a href="Community.html">Community</a>
+    <a href="Spaces.html">Spaces</a>
+    <a href="blog.html">Blog</a>
+    <a href="Why.html">Why Sual</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="Waitlist.html">Waitlist</a>
+    <a href="Guide.html">User Guide</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="delete-account.html">Delete Account</a>
   </nav>
+</header>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/Features.html" onclick="closeMenu()">Features</a>
-    <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
-    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
-    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
-    <a href="/Why.html" onclick="closeMenu()">Why Sual</a>
-    <a href="/blog.html" onclick="closeMenu()">Blog</a>
-    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
-    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
-  </div>
+<section class="page-hero wrap">
+  <h1>The Seven Islamic Sciences</h1>
+  <p>Structured lessons across every core discipline of Islamic learning.</p>
+</section>
 
-  <div class="page-hero">
-    <div class="page-hero-inner">
-      <span class="tag">Disciplines</span>
-      <h1 class="page-title">The Seven Islamic Sciences</h1>
-      <p class="page-sub">Each discipline on Sual is treated with the depth it deserves — a serious introduction to the classical tradition, structured across Beginner, Intermediate, and Advanced levels.</p>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="disc-grid">
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1579206629791-68c52ee49b84?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">الفِقْه</p>
+          <h3>Fiqh</h3>
+          <p>Islamic jurisprudence, how rulings are derived and applied to daily life.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1640497186899-3f68570378ed?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">السِّيرَة</p>
+          <h3>Seerah</h3>
+          <p>The life of the Prophet Muhammad ﷺ, told as connected, readable history.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1758622799499-24576f36c464?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">العَرَبِيَّة</p>
+          <h3>Arabiyyah</h3>
+          <p>The Arabic language, from your first letter to real fluency in classical texts.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">التَّجْوِيد</p>
+          <h3>Tajweed</h3>
+          <p>The rules that govern how the Qur'an is correctly recited.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1774688593343-6a500716c1d6?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">التَّوْحِيد</p>
+          <h3>Tawheed</h3>
+          <p>The oneness of Allah, and the core creed every Muslim builds their faith on.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1711843250893-21a3f56624ff?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">أُصُول الفِقْه</p>
+          <h3>Usul al-Fiqh</h3>
+          <p>The principles and methodology behind how Islamic law is actually derived.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1518133835878-5a93cc3f89e5?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">الصَّرْف</p>
+          <h3>Sarf</h3>
+          <p>Arabic morphology, the internal structure and patterns of every word.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1758622799499-24576f36c464?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">النَّحْو</p>
+          <h3>Nahw</h3>
+          <p>Arabic syntax, the rules governing how words relate inside a sentence.</p>
+        </div>
+      </div>
+
+      <div class="disc-card" style="--card-img: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=900&q=80&auto=format&fit=crop')">
+        <div>
+          <p class="disc-card-arabic">التَّفْسِير</p>
+          <h3>Tafseer</h3>
+          <p>The meanings and scholarly commentary behind the Qur'an, verse by verse.</p>
+        </div>
+      </div>
+
     </div>
   </div>
+</section>
 
-  <div class="disciplines-list">
+<section class="section bg-light">
+  <div class="wrap">
 
-    <div class="disc-block">
-      <div class="disc-icon-wrap">⚖️</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Fiqh</span>
-          <span class="disc-arabic">الفِقْه</span>
+    <div class="feature-row">
+      <div class="feature-copy">
+        <span class="tag">الفِقْه</span>
+        <h2>Fiqh — how rulings actually get derived</h2>
+        <p>Fiqh isn't a list of rules memorized in isolation, it's the reasoning that connects a ruling back to its source. Sual's Fiqh lessons walk through real cases, the evidence behind them, and where scholars have differed, so you understand the "why," not just the "what."</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Structured by topic, worship, transactions, family law</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Test your understanding with real quiz questions after each lesson</div>
         </div>
-        <span class="disc-summary">Islamic Jurisprudence</span>
-        <p class="disc-desc">Fiqh is the science of deriving practical rulings from the sources of Islamic law — covering worship, transactions, family law, and everyday conduct. On Sual, you'll work through core rulings on salah, zakah, sawm, and hajj at the beginner level, then move into the evidences and scholarly positions behind classical fiqh questions at intermediate and advanced levels.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/fiqh" target="_blank" class="disc-link">Study Fiqh →</a>
       </div>
+      <div class="feature-visual" style="background-image: url('https://images.unsplash.com/photo-1579206629791-68c52ee49b84?w=1000&q=80&auto=format&fit=crop')"></div>
     </div>
 
-    <div class="disc-block">
-      <div class="disc-icon-wrap">🌙</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Seerah</span>
-          <span class="disc-arabic">السِّيرَة</span>
+    <hr class="divider" />
+
+    <div class="feature-row reverse">
+      <div class="feature-copy">
+        <span class="tag">السِّيرَة</span>
+        <h2>Seerah — the life of the Prophet ﷺ, as connected history</h2>
+        <p>Rather than isolated facts to memorize, Sual's Seerah lessons are written as a continuous narrative, cause and effect, context and consequence, the way real history is actually understood.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> From Makkah to Madinah, told as one continuous story</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Also available as readable Stories, not just structured lessons</div>
         </div>
-        <span class="disc-summary">Prophetic Biography</span>
-        <p class="disc-desc">Seerah is the study of the life of the Prophet Muhammad ﷺ — his character, his struggles, his companions, and the lessons drawn from his biography. Sual covers the major events of his life chronologically, from before prophethood through the Makkan and Madinan periods, with attention to the wisdom behind each episode.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/seerah" target="_blank" class="disc-link">Study Seerah →</a>
       </div>
+      <div class="feature-visual" style="background-image: url('https://images.unsplash.com/photo-1640497186899-3f68570378ed?w=1000&q=80&auto=format&fit=crop')"></div>
     </div>
 
-    <div class="disc-block">
-      <div class="disc-icon-wrap">✍️</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Arabiyyah</span>
-          <span class="disc-arabic">العَرَبِيَّة</span>
+    <hr class="divider" />
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <span class="tag">العَرَبِيَّة</span>
+        <h2>Arabiyyah — from your first letter to real fluency</h2>
+        <p>Arabic underlies almost every other discipline on this page, so Sual treats it as its own full track: reading and writing from scratch, grammar (Nahw), morphology (Sarf), and eventually reading unvowelled classical texts independently.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Structured levels: Beginner, Intermediate, Advanced</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Deeper, taught courses available through Spaces membership</div>
         </div>
-        <span class="disc-summary">Arabic Language</span>
-        <p class="disc-desc">Arabiyyah is the gateway to every other Islamic science — the language in which the Quran, hadith, and the entire classical tradition were written. Sual's Arabiyyah content covers vocabulary, sentence structure, and reading comprehension, building toward independent engagement with classical Arabic texts.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/arabiyyah" target="_blank" class="disc-link">Study Arabiyyah →</a>
       </div>
+      <div class="feature-visual" style="background-image: url('https://images.unsplash.com/photo-1758622799499-24576f36c464?w=1000&q=80&auto=format&fit=crop')"></div>
     </div>
 
-    <div class="disc-block">
-      <div class="disc-icon-wrap">📐</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Usul al-Fiqh</span>
-          <span class="disc-arabic">أُصُولُ الفِقْه</span>
-        </div>
-        <span class="disc-summary">Principles of Jurisprudence</span>
-        <p class="disc-desc">Usul al-Fiqh is the methodology behind fiqh — how scholars derive rulings from the Quran, Sunnah, ijma, and qiyas. It covers the rules of interpretation, the categories of evidence, and the principles that govern juristic reasoning. This discipline is essential for understanding why scholars differ and how rulings are actually reached.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/usul" target="_blank" class="disc-link">Study Usul al-Fiqh →</a>
-      </div>
-    </div>
+    <hr class="divider" />
 
-    <div class="disc-block">
-      <div class="disc-icon-wrap">🔤</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Sarf</span>
-          <span class="disc-arabic">الصَّرْف</span>
+    <div class="feature-row reverse">
+      <div class="feature-copy">
+        <span class="tag">التَّفْسِير</span>
+        <h2>Tafseer — the Qur'an, verse by verse</h2>
+        <p>A new verse is explained daily with real, scholarly commentary, not a surface-level summary, going into the grammar, the classical commentators' views, and the practical lessons drawn from the text.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full archive, catch up on any verse you missed</div>
+          <div class="feature-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> A short daily test to check real understanding, not just reading</div>
         </div>
-        <span class="disc-summary">Arabic Morphology</span>
-        <p class="disc-desc">Sarf is the study of word formation in Arabic — how a single root branches into dozens of related words through patterns of derivation. Understanding Sarf unlocks the internal logic of the Arabic lexicon, making it possible to recognize and derive new words rather than memorizing them in isolation.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/sarf" target="_blank" class="disc-link">Study Sarf →</a>
       </div>
-    </div>
-
-    <div class="disc-block">
-      <div class="disc-icon-wrap">📝</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Nahw</span>
-          <span class="disc-arabic">النَّحْو</span>
-        </div>
-        <span class="disc-summary">Arabic Syntax</span>
-        <p class="disc-desc">Nahw is Arabic grammar — the rules governing how words relate to one another within a sentence, including case endings, sentence structure, and grammatical function. Mastery of Nahw is what allows a student to correctly parse a verse of the Quran or a line of classical prose and understand precisely what each word is doing.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/nahw" target="_blank" class="disc-link">Study Nahw →</a>
-      </div>
-    </div>
-
-    <div class="disc-block">
-      <div class="disc-icon-wrap">📖</div>
-      <div>
-        <div class="disc-head">
-          <span class="disc-name">Tafseer</span>
-          <span class="disc-arabic">التَّفْسِير</span>
-        </div>
-        <span class="disc-summary">Quranic Exegesis</span>
-        <p class="disc-desc">Tafseer is the science of explaining the Quran — its meanings, context of revelation, linguistic nuances, and the rulings and lessons derived from each verse. Sual draws on classical tafseer works to present the meaning of selected verses alongside the scholarly reasoning behind each interpretation.</p>
-        <div class="disc-levels">
-          <span class="disc-level-tag level-beginner">Beginner — live</span>
-          <span class="disc-level-tag level-intermediate">Intermediate — live</span>
-          <span class="disc-level-tag level-advanced">Advanced — live</span>
-        </div>
-        <a href="https://app.usesual.com/discipline/tafseer" target="_blank" class="disc-link">Study Tafseer →</a>
-      </div>
+      <div class="feature-visual" style="background-image: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=1000&q=80&auto=format&fit=crop')"></div>
     </div>
 
   </div>
+</section>
 
-  <div class="cta-section">
-    <span class="tag">Get Started</span>
-    <h2 class="cta-title">Start with any discipline today</h2>
-    <p class="cta-sub">Every discipline is free to study. No paywalls, no ads — just structured, sourced Islamic knowledge.</p>
-    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-arabic">سُؤَال</div>
-        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://app.usesual.com" target="_blank">Open App</a>
-        <a href="/Features.html">Features</a>
-        <a href="/Disciplines.html">Disciplines</a>
-        <a href="/Classes.html">Classes</a>
-        <a href="/Spaces.html">Spaces</a>
-        <a href="/Why.html">Why Sual</a>
-        <a href="/Waitlist.html">Waitlist</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/privacy.html">Privacy Policy</a>
-      </div>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <h3>Start with any discipline</h3>
+      <p>Every subject is free to begin. No card required.</p>
+      <a class="btn btn-white" href="https://app.usesual.com">Get Started Free →</a>
     </div>
-    <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open')
-      document.getElementById('hamburger').classList.toggle('open')
-    }
-    function closeMenu() {
-      document.getElementById('mobileMenu').classList.remove('open')
-      document.getElementById('hamburger').classList.remove('open')
-    }
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="index.html" style="color:#fff;"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <div class="footer-links">
+      <a href="Features.html">Features</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="Guide.html">User Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:hello@usesual.com">Contact</a>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 Sual. All rights reserved.</p>
+</footer>
 
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark')
-      } else {
-        document.documentElement.removeAttribute('data-theme')
-      }
-      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
-      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
-    }
+<script>
+  const navToggle = document.getElementById('navToggle')
+  const mobileMenu = document.getElementById('mobileMenu')
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open')
+    navToggle.setAttribute('aria-expanded', isOpen)
+  })
+</script>
 
-    function getPreferredTheme() {
-      var saved = localStorage.getItem('sual-theme')
-      if (saved) return saved
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
-
-    function toggleTheme() {
-      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-      var next = current === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('sual-theme', next)
-      applyTheme(next)
-    }
-
-    applyTheme(getPreferredTheme())
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
-    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
-  </script>
 </body>
 </html>

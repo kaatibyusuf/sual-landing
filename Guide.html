@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Guide | Sual — Getting Started as a Free or Paid Member</title>
+<meta name="description" content="A complete guide to using Sual: Disciplines, Quiz, Hifdh, Book Quiz, Exam Prep, and everything Spaces membership unlocks, accountability partners, circles, classes, and structured courses." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --deep-blue: #094570;
+    --sky-blue: #85ccff;
+    --bg-light: #f0f8ff;
+    --white: #ffffff;
+    --ink: #14232f;
+    --slate: #56728a;
+    --brass: #b7950b;
+    --border: #dceafb;
+    --shadow: 0 20px 45px -20px rgba(9, 69, 112, 0.25);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .arabic { font-family: 'Amiri', serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 88px 0; }
+  .section--tight { padding: 64px 0; }
+  .bg-light { background: var(--bg-light); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; }
+  .btn-primary { background: var(--deep-blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(9,69,112,0.5); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(9,69,112,0.55); }
+  .btn-secondary { background: transparent; color: var(--deep-blue); border: 2px solid var(--sky-blue); }
+  .btn-secondary:hover { background: var(--bg-light); }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); }
+  .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .nav-links a:hover { color: var(--deep-blue); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-login { font-weight: 600; font-size: 0.92rem; color: var(--deep-blue); }
+  .nav-toggle { display: none; background: none; padding: 8px; border: none; cursor: pointer; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--deep-blue); margin: 5px 0; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; flex-direction: column; background: #fff;
+    border-top: 1px solid var(--border); max-height: 0; overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .mobile-menu.open { max-height: 620px; overflow-y: auto; }
+  .mobile-menu a { padding: 14px 24px; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-bottom: 1px solid var(--border); }
+  .mobile-menu a:hover { background: var(--bg-light); color: var(--deep-blue); }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .mobile-menu { display: flex; }
+  }
+
+  /* Guide-specific layout */
+  .guide-hero { text-align: center; padding-bottom: 40px; }
+  .guide-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px; }
+  .guide-hero p { color: var(--slate); max-width: 620px; margin: 0 auto 28px; font-size: 1.05rem; }
+
+  .guide-toc {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-top: 20px;
+  }
+  .guide-toc a {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; font-weight: 700; font-size: 0.9rem; color: var(--deep-blue);
+    transition: all 0.15s ease;
+  }
+  .guide-toc a:hover { border-color: var(--sky-blue); box-shadow: var(--shadow); transform: translateY(-2px); }
+
+  .guide-section h2 { font-size: 1.5rem; margin-bottom: 6px; }
+  .guide-section .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--brass); background: rgba(183,149,11,0.1);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .guide-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px 28px; margin-bottom: 18px;
+  }
+  .guide-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .guide-card p, .guide-card li { color: var(--slate); font-size: 0.95rem; }
+  .guide-card ol, .guide-card ul { margin: 10px 0 0; padding-left: 20px; }
+  .guide-card li { margin-bottom: 6px; }
+  .guide-card strong { color: var(--ink); }
+
+  .guide-faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .guide-faq-item:last-child { border-bottom: none; }
+  .guide-faq-item p.q { font-weight: 700; color: var(--ink); margin-bottom: 6px; font-size: 0.98rem; }
+  .guide-faq-item p.a { color: var(--slate); font-size: 0.94rem; }
+
+  .cta-band {
+    background: var(--deep-blue); border-radius: 20px; text-align: center;
+    padding: 50px 32px; margin-top: 20px;
+  }
+  .cta-band h3 { color: #fff; font-size: 1.4rem; margin-bottom: 12px; }
+  .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+
+  footer.site-footer { background: var(--deep-blue); color: rgba(255,255,255,0.75); padding: 44px 0 28px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="Features.html">Features</a>
+      <a href="Disciplines.html">Disciplines</a>
+      <a href="Community.html">Community</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="FAQ.html">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-login" href="https://app.usesual.com">Log In</a>
+      <a class="btn btn-primary" href="https://app.usesual.com" style="padding:10px 20px;">Get Started Free</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="Features.html">Features</a>
+    <a href="Disciplines.html">Disciplines</a>
+    <a href="Classes.html">Classes</a>
+    <a href="Community.html">Community</a>
+    <a href="Spaces.html">Spaces</a>
+    <a href="blog.html">Blog</a>
+    <a href="Why.html">Why Sual</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="Waitlist.html">Waitlist</a>
+    <a href="Guide.html">User Guide</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="delete-account.html">Delete Account</a>
+  </nav>
+</header>
+
+<section class="section guide-hero wrap">
+  <h1>Your Complete Guide to Sual</h1>
+  <p>Everything you need to know as a new member, what's free, what Spaces unlocks, and exactly how to use every feature, step by step.</p>
+  <div class="guide-toc">
+    <a href="#free-features">What's Free</a>
+    <a href="#spaces">Spaces Membership</a>
+    <a href="#book-quiz-sub">Book Quiz Subscription</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</section>
+
+<section id="free-features" class="section section--tight bg-light guide-section">
+  <div class="wrap">
+    <span class="badge">Free for Every Member</span>
+    <h2>Getting Started</h2>
+    <div class="guide-card" style="margin-top: 22px;">
+      <p>When you first open Sual, sign up with your email, then choose your level, <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>. This isn't permanent, change it anytime from Profile. You land on <strong>Home</strong>: today's Hijri date, next prayer countdown, your quiz stats, and a Quick Actions grid to jump into any feature.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>📖 Disciplines, Quiz &amp; Flashcards</h3>
+      <p>Structured lessons across Fiqh, Seerah, Arabiyyah, Tajweed, Tawheed, Usul al-Fiqh, Sarf, Nahw, and Tafseer. Test yourself with Quiz (10 questions, full review after) or review key terms with Flashcards.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🎧 Hifdh (Memorization Tracker)</h3>
+      <ol>
+        <li>Choose a Juz, surah, or collection to memorize.</li>
+        <li>Sual reviews items using spaced repetition, automatically.</li>
+        <li>Type your answer, or tap <strong>Recite Instead</strong> to record and have your recitation checked against the text, a memory check, not a tajweed grade.</li>
+        <li>Typing always works if voice isn't supported on your device.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h3>📚 Book Quiz — 2 Free Generations</h3>
+      <ol>
+        <li>Upload a PDF, scan, or photo of any Arabic book.</li>
+        <li>Text-based PDFs are read free, directly in your browser. Scans and photos use AI transcription.</li>
+        <li>Pick a section, click Generate Quiz, get MCQ and fill-in-the-blank questions checked against your actual text.</li>
+        <li>After 2 free generations, subscribe for unlimited use.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h3>📝 Exam Prep — UTME &amp; JUPEB, Completely Free</h3>
+      <ol>
+        <li>Choose your board (UTME or JUPEB) and subject (Islamic Studies or Arabic).</li>
+        <li>Browse topics with notes and practice questions, or take a timed <strong>Mock Exam</strong> pulling from every published question.</li>
+        <li>Mock exams don't reveal answers per question, matching real exam conditions, with a full review at the end.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h3>🗓️ Islamic Calendar, Prayer Times, Duas, Stories, Journey</h3>
+      <p>A real Hijri calendar showing actual lunar phases, accurate location-based prayer times, a full duas collection, Seerah told as readable stories, and your own progress dashboard, all free.</p>
+    </div>
+  </div>
+</section>
+
+<section id="spaces" class="section guide-section">
+  <div class="wrap">
+    <span class="badge">₦2,500/month</span>
+    <h2>Spaces — The Paid Community</h2>
+    <p style="color: var(--slate); margin-top: 10px; max-width: 640px;">Spaces unlocks community discussion, real accountability, structured classes, and self-paced courses. Here's exactly what you get.</p>
+
+    <div class="guide-card" style="margin-top: 22px;">
+      <h3>💬 Community</h3>
+      <p>Threaded discussion by category, Fiqh, Seerah, Arabiyyah, Tajweed, Aqeedah, General. Post a question, get replies from other members, and sometimes a <strong>Scholar Response</strong>, a qualified scholar personally answering your question.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🤝 Accountability Partners</h3>
+      <ol>
+        <li>Set your gender in Profile first, used only to match you with someone of the same gender.</li>
+        <li>Go to Spaces → Accountability, tap Pair Up next to an unpaired member.</li>
+        <li>Get a private message thread with your partner. Pairs can't be broken by you, only a lapsed subscription ends one, encouraging real, lasting accountability.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h3>🕌 Sahaabah Circles</h3>
+      <p>Five circles named after companions of the Prophet ﷺ, Abu Bakr, Umar, Uthman, Ali, Talhah. Join one (only one at a time) for a shared group discussion thread. Switch anytime.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🕋 Arabiyyah &amp; Hadeeth Classes</h3>
+      <p>Three levels each. Arabiyyah: Duruus Al-Lughah Al-Arabiyyah → Nahw/Sarf/Insha → Alfiyyah Ibn Malik. Hadeeth: Al-Arba'oon An-Nawawiyyah → Bulugh Al-Maram/Umdat Al-Ahkam → Sahih Al-Bukhari with Fath Al-Bari. Read the day's lesson, then tap <strong>Browse Past Lessons</strong> for the full archive, joining midway never means missing what came before.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🎓 My Courses — Self-Paced Learning</h3>
+      <p>A dedicated section, separate from Spaces, with course cards showing real progress bars. Inside a course, a persistent sidebar of sections, each with individual items, audio, readings, quizzes, each independently trackable. Mark items complete as you go, and use each course's own dedicated Discussion for questions.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>📖 Daily Tafseer, Full Version</h3>
+      <p>Today's verse with full commentary, a short test built around it, and a full archive of every past entry.</p>
+    </div>
+  </div>
+</section>
+
+<section id="book-quiz-sub" class="section section--tight bg-light guide-section">
+  <div class="wrap">
+    <span class="badge">₦2,000/month or ₦20,000/year</span>
+    <h2>Book Quiz Subscription</h2>
+    <div class="guide-card" style="margin-top: 22px;">
+      <p>Once your 2 free generations are used, subscribing unlocks unlimited Book Quiz generations. Usage is identical to the free version above, subscribing simply removes the limit. A subscribe prompt appears automatically once your free generations run out.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section guide-section">
+  <div class="wrap">
+    <span class="badge">Common Questions</span>
+    <h2>Frequently Asked Questions</h2>
+    <div class="guide-card" style="margin-top: 22px;">
+      <div class="guide-faq-item">
+        <p class="q">Do I need to subscribe to use most of the app?</p>
+        <p class="a">No. The majority of Sual, Disciplines, Quiz, Flashcards, Hifdh, Exam Prep, Book Quiz (2 free tries), Islamic Calendar, Prayer Times, and more, is completely free.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="q">Can I cancel anytime?</p>
+        <p class="a">Yes, both Spaces and Book Quiz subscriptions can be cancelled at any time.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="q">I paid but Spaces still shows the paywall. What do I do?</p>
+        <p class="a">Confirmation can take up to a minute, don't refresh or pay again during this time. If it persists, contact support with your payment reference.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="q">Is there an Android app?</p>
+        <p class="a">Yes, available directly from the Google Play Store. You can also add Sual to your home screen on any device for a full-screen, app-like experience.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="q">Does Sual work offline?</p>
+        <p class="a">No, an internet connection is required.</p>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h3>Ready to get more from Sual?</h3>
+      <p>Join Spaces for community, accountability, and structured courses.</p>
+      <a class="btn" style="background:#fff; color:var(--deep-blue);" href="https://app.usesual.com/spaces">Subscribe to Spaces →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="index.html" style="color:#fff;"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <div class="footer-links">
+      <a href="Features.html">Features</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="delete-account.html">Delete Account</a>
+      <a href="mailto:hello@usesual.com">Contact</a>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2026 Sual. All rights reserved.</p>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle')
+  const mobileMenu = document.getElementById('mobileMenu')
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open')
+    navToggle.setAttribute('aria-expanded', isOpen)
+  })
+</script>
+
+</body>
+</html>
