@@ -1,515 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog | Sual — سُؤَال</title>
-  <meta name="description" content="Stories of the Salaf, fiqh rulings explained, and lessons from the hadeeth — long-form Islamic writing from Sual." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog | Sual — Notes on Learning, Building, and the Deen</title>
+<meta name="description" content="Reflections on Islamic learning, how Sual is built, and the thinking behind its features." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --deep-blue: #094570; --deep-blue-2: #062f4a; --sky-blue: #85ccff;
+    --bg-light: #f0f8ff; --white: #ffffff; --ink: #14232f; --slate: #56728a;
+    --brass: #b7950b; --border: #dceafb; --shadow: 0 20px 45px -20px rgba(9, 69, 112, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .arabic { font-family: 'Amiri', serif; }
+  svg { display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-    :root {
-      --regal: #094570;
-      --pastel: #85CCFF;
-      --white: #ffffff;
-      --bg: #F0F8FF;
-      --text: #0d1b2a;
-      --muted: #4a6080;
-      --border: #c8d8e8;
-      --radius: 14px;
-      --font: 'Inter', sans-serif;
-      --arabic: 'Amiri', serif;
-      --card-bg: var(--white);
-      --page-bg: var(--white);
-      --nav-bg: rgba(255,255,255,0.95);
-      --mobile-menu-bg: rgba(255,255,255,0.98);
-    }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 70px 0; }
 
-    html[data-theme="dark"] {
-      --regal: #5cb3f0;
-      --pastel: #85CCFF;
-      --white: #14202e;
-      --bg: #1b2a3a;
-      --text: #eaf2fa;
-      --muted: #9fb4c9;
-      --border: #2c3f54;
-      --card-bg: #1b2a3a;
-      --page-bg: #0f1924;
-      --nav-bg: rgba(15,25,36,0.92);
-      --mobile-menu-bg: rgba(15,25,36,0.97);
-    }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .btn-primary { background: var(--deep-blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(9,69,112,0.5); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(9,69,112,0.55); }
+  .btn-outline { background: transparent; color: var(--deep-blue); border: 2px solid var(--sky-blue); }
+  .btn-outline:hover { background: var(--bg-light); transform: translateY(-2px); }
 
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font); color: var(--text); background: var(--page-bg); overflow-x: hidden; line-height: 1.7; transition: background 0.3s ease, color 0.3s ease; }
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); }
+  .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .nav-links a:hover { color: var(--deep-blue); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-login { font-weight: 600; font-size: 0.92rem; color: var(--deep-blue); }
+  .nav-toggle { display: none; padding: 8px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--deep-blue); margin: 5px 0; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu { display: none; flex-direction: column; background: #fff; border-top: 1px solid var(--border); max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+  .mobile-menu.open { max-height: 620px; overflow-y: auto; }
+  .mobile-menu a { padding: 14px 24px; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-bottom: 1px solid var(--border); }
+  @media (max-width: 860px) { .nav-links { display: none; } .nav-toggle { display: block; } .mobile-menu { display: flex; } .nav-login { display: none; } .nav-right { gap: 10px; } }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 48px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-arabic { font-family: var(--arabic); font-size: 1.6rem; color: var(--regal); font-weight: 700; }
-    .nav-logo-latin { font-size: 1.1rem; font-weight: 800; color: var(--regal); }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--regal); }
-    .nav-cta {
-      padding: 9px 22px; background: var(--regal); color: var(--white) !important;
-      border-radius: 100px; font-weight: 700 !important; font-size: 0.85rem !important;
-      transition: all 0.2s ease !important;
-    }
-    .nav-cta:hover { background: #0d5a8a !important; box-shadow: 0 4px 14px rgba(9,69,112,0.3); }
-    .theme-toggle, .theme-toggle-mobile {
-      background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
-      border-radius: 100px; width: 36px; height: 36px; font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s ease; line-height: 1;
-    }
-    .theme-toggle:hover, .theme-toggle-mobile:hover { border-color: var(--regal); transform: translateY(-1px); }
-    .theme-toggle-mobile { display: none; margin-right: 8px; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--regal); border-radius: 2px; transition: all 0.3s ease; }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .mobile-menu {
-      display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
-      background: var(--mobile-menu-bg); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px 20px; flex-direction: column; gap: 4px;
-    }
-    .mobile-menu.open { display: flex; animation: slideDown 0.25s ease both; }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background 0.15s; display: block; }
-    .mobile-menu a:hover { background: var(--bg); color: var(--regal); }
-    .mobile-menu .mobile-cta { margin-top: 8px; background: var(--regal); color: var(--white) !important; border-radius: 12px; text-align: center; font-weight: 700 !important; }
+  .blog-hero { text-align: center; padding: 70px 0 20px; }
+  .blog-hero .badge { display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--brass); background:rgba(183,149,11,0.1); padding:5px 14px; border-radius:999px; margin-bottom:18px; }
+  .blog-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 16px; }
+  .blog-hero p { color: var(--slate); max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
 
-    /* ── HERO ── */
-    .page-hero { padding: 140px 48px 60px; background: var(--page-bg); text-align: center; position: relative; overflow: hidden; }
-    .page-hero::before {
-      content: 'سُؤَال'; font-family: var(--arabic); position: absolute;
-      font-size: 24vw; color: var(--regal); opacity: 0.04; top: 50%; left: 50%;
-      transform: translate(-50%,-50%); pointer-events: none; user-select: none; white-space: nowrap;
-    }
-    .page-hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
-    .tag { display: inline-block; padding: 4px 14px; background: rgba(9,69,112,0.08); border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--regal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
-    .page-title { font-size: clamp(2rem,5vw,3rem); font-weight: 800; color: var(--regal); margin-bottom: 16px; letter-spacing: -0.02em; }
-    .page-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+  .blog-toprow { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 36px 0 46px; flex-wrap: wrap; }
+  .blog-filters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .blog-filter { background: #fff; border: 2px solid var(--border); color: var(--slate); padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; transition: all 0.15s ease; }
+  .blog-filter[aria-selected="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: #fff; }
+  .blog-filter:hover:not([aria-selected="true"]) { border-color: var(--sky-blue); color: var(--deep-blue); }
 
-    /* ── BLOG FILTER TABS ── */
-    .blog-tabs {
-      max-width: 920px; margin: 0 auto; padding: 0 48px;
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-    }
-    .blog-tab {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 20px; background: var(--card-bg);
-      border: 1.5px solid var(--border); border-radius: 100px;
-      font-family: var(--font); font-size: 0.85rem; font-weight: 600;
-      color: var(--muted); cursor: pointer; transition: all 0.2s ease;
-    }
-    .blog-tab:hover { border-color: var(--pastel); color: var(--regal); }
-    .blog-tab.active { background: var(--regal); border-color: var(--regal); color: #ffffff; }
-    html[data-theme="dark"] .blog-tab.active { color: #0f1924; }
-    .blog-tab-arabic { font-family: var(--arabic); font-size: 0.85rem; opacity: 0.85; }
+  .write-for-us-btn {
+    display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--brass);
+    color: var(--brass); padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+    transition: all 0.2s ease; position: relative; overflow: hidden;
+  }
+  .write-for-us-btn::after {
+    content: ''; position: absolute; inset: 0; background: var(--brass); opacity: 0;
+    transition: opacity 0.2s ease; z-index: -1;
+  }
+  .write-for-us-btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(183,149,11,0.5); }
+  .write-for-us-btn:hover::after { opacity: 1; }
+  .write-for-us-btn svg { width: 16px; height: 16px; }
 
-    /* ── BLOG LIST (editorial layout: featured first entry, hairline rows after) ── */
-    .blog-list {
-      max-width: 760px; margin: 0 auto; padding: 40px 48px 100px;
-      display: flex; flex-direction: column;
-    }
+  /* Animated, image-backed blog cards */
+  @keyframes cardIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-    .blog-card {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      grid-template-rows: auto auto auto;
-      column-gap: 24px;
-      padding: 26px 6px;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      transition: background 0.15s ease;
-    }
-    .blog-card:hover { background: var(--bg); }
-    .blog-card.hidden { display: none; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .blog-card {
+    position: relative; border-radius: 18px; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; min-height: 340px;
+    box-shadow: 0 10px 28px -14px rgba(9,69,112,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0; animation: cardIn 0.55s ease forwards;
+  }
+  .blog-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px -18px rgba(9,69,112,0.45); }
 
-    .blog-card-cat {
-      grid-column: 1; grid-row: 1 / 4; align-self: start;
-      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--regal); padding-top: 3px; background: none;
-    }
-    .blog-card-title { grid-column: 2; grid-row: 1; font-size: 1.12rem; font-weight: 800; line-height: 1.4; color: var(--regal); margin-bottom: 8px; }
-    .blog-card-excerpt { grid-column: 2; grid-row: 2; font-size: 0.87rem; color: var(--muted); line-height: 1.75; margin-bottom: 10px; max-width: 58ch; }
-    .blog-card-meta { grid-column: 2; grid-row: 3; justify-self: start; font-size: 0.75rem; color: var(--muted); }
-    .blog-card-read { grid-column: 2; grid-row: 3; justify-self: end; font-size: 0.8rem; font-weight: 700; color: var(--regal); transition: transform 0.15s ease; }
-    .blog-card:hover .blog-card-read { transform: translateX(4px); }
+  .blog-card-image {
+    position: relative; height: 150px; overflow: hidden;
+  }
+  .blog-card-image::before {
+    content: ''; position: absolute; inset: 0; background-size: cover; background-position: center;
+    background-image: var(--card-img); transform: scale(1.08); transition: transform 0.5s ease;
+  }
+  .blog-card:hover .blog-card-image::before { transform: scale(1.18) rotate(1deg); }
+  .blog-card-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(6,47,74,0.75) 100%);
+  }
+  .blog-card-cat {
+    position: absolute; bottom: 12px; left: 16px; z-index: 1;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #fff; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
+    padding: 4px 12px; border-radius: 999px;
+  }
 
-    /* the newest article (first card in the list) becomes a featured entry */
-    .blog-list > .blog-card:first-child {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto auto;
-      padding: 36px 32px; margin-bottom: 30px;
-      background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px;
-    }
-    .blog-list > .blog-card:first-child .blog-card-cat {
-      grid-column: 1; grid-row: 1; justify-self: start; align-self: auto;
-      display: inline-block; padding: 4px 12px; background: rgba(9,69,112,0.08);
-      border-radius: 100px; margin-bottom: 16px;
-    }
-    html[data-theme="dark"] .blog-list > .blog-card:first-child .blog-card-cat { background: rgba(133,204,255,0.12); }
-    .blog-list > .blog-card:first-child .blog-card-title { grid-column: 1; grid-row: 2; font-size: 1.55rem; margin-bottom: 12px; }
-    .blog-list > .blog-card:first-child .blog-card-excerpt { grid-column: 1; grid-row: 3; font-size: 0.96rem; max-width: 64ch; margin-bottom: 18px; }
-    .blog-list > .blog-card:first-child .blog-card-meta { grid-column: 1; grid-row: 4; justify-self: start; }
-    .blog-list > .blog-card:first-child .blog-card-read { grid-column: 1; grid-row: 4; justify-self: end; }
+  .blog-card-body { padding: 22px 24px 26px; flex: 1; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 18px 18px; }
+  .blog-card h3 { font-size: 1.08rem; margin-bottom: 10px; transition: color 0.2s ease; }
+  .blog-card:hover h3 { color: var(--sky-blue); }
+  .blog-card p { color: var(--slate); font-size: 0.9rem; flex: 1; margin-bottom: 16px; }
+  .blog-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--slate); padding-top: 14px; border-top: 1px solid var(--border); }
+  .blog-card-read { font-weight: 700; color: var(--deep-blue); display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s ease; }
+  .blog-card:hover .blog-card-read { gap: 8px; }
 
-    .blog-empty { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
+  @media (max-width: 900px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .blog-grid { grid-template-columns: 1fr; } }
 
-    /* ── CTA ── */
-    .cta-section { background: #06304d; padding: 80px 48px 64px; text-align: center; }
-    .cta-section .tag { background: rgba(255,255,255,0.15); color: var(--pastel); }
-    .cta-title { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 14px; }
-    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
-    .btn-white { padding: 14px 32px; background: #ffffff; color: #094570; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: inline-block; }
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .write-cta-band {
+    background: linear-gradient(135deg, var(--deep-blue), var(--deep-blue-2));
+    border-radius: 22px 22px 22px 6px; padding: 46px 40px; text-align: center; margin-top: 60px;
+    position: relative; overflow: hidden;
+  }
+  .write-cta-band::before {
+    content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(133,204,255,0.18), transparent 70%);
+    top: -160px; right: -100px;
+  }
+  .write-cta-band h3 { color: #fff; font-size: clamp(1.3rem, 2.8vw, 1.7rem); margin-bottom: 10px; position: relative; }
+  .write-cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 22px; position: relative; max-width: 460px; margin-left: auto; margin-right: auto; }
 
-    /* ── FOOTER ── */
-    footer { background: #06304d; padding: 0 48px 48px; }
-    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; padding-top: 48px; }
-    .footer-arabic { font-family: var(--arabic); font-size: 2rem; color: var(--pastel); margin-bottom: 6px; }
-    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; max-width: 360px; line-height: 1.6; }
-    .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
-    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
-    .footer-links a:hover { color: var(--pastel); }
-    .footer-copy { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  footer.site-footer { background: var(--deep-blue); color: rgba(255,255,255,0.75); padding: 44px 0 28px; margin-top: 40px; }
+  .footer-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
 
-    @media (max-width: 768px) {
-      nav { padding: 14px 20px; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .theme-toggle-mobile { display: flex; }
-      .page-hero { padding: 110px 20px 48px; }
-      .blog-tabs { padding: 0 20px; }
-      .blog-list { padding: 32px 20px 70px; }
-      .blog-card { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; row-gap: 4px; }
-      .blog-card-cat { grid-column: 1; grid-row: 1; padding-top: 0; }
-      .blog-card-title { grid-row: 2; }
-      .blog-card-excerpt { grid-row: 3; }
-      .blog-card-meta { grid-row: 4; }
-      .blog-card-read { grid-row: 4; }
-      .cta-section { padding: 60px 20px 48px; }
-      footer { padding: 0 20px 40px; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-links { align-items: flex-start; }
-    }
-  </style>
+  @media (prefers-reduced-motion: reduce) {
+    .blog-card { animation: none; opacity: 1; }
+  }
+</style>
 </head>
 <body>
 
-  <nav>
-    <a href="/" class="nav-logo">
-      <span class="nav-logo-arabic">سُؤَال</span>
-      <span class="nav-logo-latin">Sual</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/Features.html">Features</a></li>
-      <li><a href="/Disciplines.html">Disciplines</a></li>
-      <li><a href="/blog.html">Blog</a></li>
-      <li><a href="/Classes.html">Classes</a></li>
-      <li><a href="/Spaces.html">Spaces</a></li>
-      <li><a href="/Waitlist.html">Waitlist</a></li>
-      <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></li>
-      <li><a href="https://app.usesual.com" target="_blank" class="nav-cta">Open App →</a></li>
-    </ul>
-    <button class="theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="Features.html">Features</a>
+      <a href="Disciplines.html">Disciplines</a>
+      <a href="Classes.html">Classes</a>
+      <a href="Spaces.html">Spaces</a>
+      <a href="blog.html">Blog</a>
+      <a href="FAQ.html">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-login" href="https://app.usesual.com">Log In</a>
+      <a class="btn btn-primary" href="https://app.usesual.com" style="padding:10px 20px;">Get Started Free</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="Features.html">Features</a>
+    <a href="Disciplines.html">Disciplines</a>
+    <a href="Classes.html">Classes</a>
+    <a href="Spaces.html">Spaces</a>
+    <a href="blog.html">Blog</a>
+    <a href="Referral.html">Refer &amp; Earn</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="privacy.html">Privacy Policy</a>
   </nav>
+</header>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/Features.html" onclick="closeMenu()">Features</a>
-    <a href="/Disciplines.html" onclick="closeMenu()">Disciplines</a>
-    <a href="/blog.html" onclick="closeMenu()">Blog</a>
-    <a href="/Classes.html" onclick="closeMenu()">Classes</a>
-    <a href="/Spaces.html" onclick="closeMenu()">Spaces</a>
-    <a href="/Waitlist.html" onclick="closeMenu()">Waitlist</a>
-    <a href="https://app.usesual.com" target="_blank" class="mobile-cta" onclick="closeMenu()">Open App →</a>
+<section class="blog-hero wrap">
+  <span class="badge">Blog</span>
+  <h1>Notes on learning, building, and the deen</h1>
+  <p>Reflections from building Sual, on Islamic learning, on the craft of building something meant to be trusted.</p>
+</section>
+
+<section class="wrap">
+  <div class="blog-toprow">
+    <div class="blog-filters" id="blogFilters">
+      <button class="blog-filter" aria-selected="true" data-filter="all">All</button>
+      <button class="blog-filter" data-filter="Building Sual">Building Sual</button>
+      <button class="blog-filter" data-filter="Learning">Learning</button>
+      <button class="blog-filter" data-filter="Community">Community</button>
+    </div>
+    <a class="write-for-us-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSewuB0lYlyy8YYutzjggQCVTOBW_RNIhqJbo34QTr5nGjyxcA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Want to write for us?
+    </a>
   </div>
 
-  <div class="page-hero">
-    <div class="page-hero-inner">
-      <h1 class="page-title">Writing From the Tradition</h1>
-      <p class="page-sub">Stories of the Salaf, rulings of fiqh explained with their evidences, and lessons drawn from the hadeeth — long-form, sourced, written for the serious reader.</p>
+  <div class="blog-grid" id="blogGrid"></div>
+
+  <div class="write-cta-band">
+    <h3>Have something worth writing?</h3>
+    <p>If you've got a real perspective on Islamic learning, study discipline, or community, we'd genuinely like to read it.</p>
+    <a class="btn btn-primary" style="background:#fff; color:var(--deep-blue);" href="https://docs.google.com/forms/d/e/1FAIpQLSewuB0lYlyy8YYutzjggQCVTOBW_RNIhqJbo34QTr5nGjyxcA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+      Pitch Us a Post →
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html" style="color:#fff;"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <div class="footer-links">
+      <a href="Features.html">Features</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
   </div>
+  <p class="footer-bottom">© 2026 Sual. All rights reserved.</p>
+</footer>
 
-  <div class="blog-tabs">
-    <button class="blog-tab active" data-filter="all" onclick="filterPosts('all', this)">All <span class="blog-tab-arabic">الكُلّ</span></button>
-    <button class="blog-tab" data-filter="stories" onclick="filterPosts('stories', this)">Stories <span class="blog-tab-arabic">قِصَص</span></button>
-    <button class="blog-tab" data-filter="fiqh" onclick="filterPosts('fiqh', this)">Fiqh <span class="blog-tab-arabic">الفِقْه</span></button>
-    <button class="blog-tab" data-filter="hadeeth" onclick="filterPosts('hadeeth', this)">Hadeeth <span class="blog-tab-arabic">الحَدِيث</span></button>
-  </div>
+<script>
+  const navToggle = document.getElementById('navToggle')
+  const mobileMenu = document.getElementById('mobileMenu')
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open')
+    navToggle.setAttribute('aria-expanded', isOpen)
+  })
 
-  <div class="blog-list" id="blogList">
-    <!-- Cards below are generated by build-blog.js — do not edit them by hand.
-         To publish: add an article file to blog/ and run: node build-blog.js -->
-    <!-- BLOG-CARDS-START -->
+  // ── THE POST LIST ──
+  // Adding a real new post: duplicate blog-post-template.html, fill
+  // it in, then add ONE object here matching it, including its own
+  // relatable Unsplash image URL. That's the entire "upload" process
+  // for this static site, no CMS, no database.
+  const POSTS = [
+    {
+      title: 'Why Sual Doesn\'t Trust AI-Generated Content Blindly',
+      excerpt: 'Every hadith, every tafseer entry, every exam question Sual publishes passes through the same discipline: draft, review, verify, then publish. Here\'s why that step can\'t be skipped, even when it\'s slower.',
+      category: 'Building Sual',
+      image: 'https://images.unsplash.com/photo-1626148749358-5b3b3f45b41a?w=700&q=80&auto=format&fit=crop',
+      date: '2026-07-10',
+      readTime: '5 min read',
+      link: 'blog-post-template.html',
+    },
+    {
+      title: 'What a Real Hifdh Review System Actually Requires',
+      excerpt: 'Spaced repetition sounds simple until you try to build it for memorizing the Qur\'an specifically. What we learned building Hifdh tracking that actually holds up over months, not days.',
+      category: 'Learning',
+      image: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=700&q=80&auto=format&fit=crop',
+      date: '2026-06-28',
+      readTime: '4 min read',
+      link: 'blog-post-template.html',
+    },
+    {
+      title: 'Why We Built Accountability Partners Instead of a Follow Button',
+      excerpt: 'Most community features optimize for engagement. Ours optimizes for someone actually noticing if you disappear for two weeks. Here\'s the thinking behind pairing, not following.',
+      category: 'Community',
+      image: 'https://images.unsplash.com/photo-1738606408176-f817b9df4d89?w=700&q=80&auto=format&fit=crop',
+      date: '2026-06-15',
+      readTime: '3 min read',
+      link: 'blog-post-template.html',
+    },
+  ]
 
-    <a href="/blog/ahkam-guide.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">Halal, Haram, Bid'ah, Makruh, and Mustahabb: A Guide to the Categories of Rulings</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of Halal, Haram, Makruh, Mustahabb, and Bid'ah — what each term means, how they differ, and how they relate to one another.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
+  const grid = document.getElementById('blogGrid')
+  let currentFilter = 'all'
 
-    <a href="/blog/basmalah-tajweed.html" class="blog-card" data-category="tajweed">
-      <span class="blog-card-cat">Tajweed</span>
-      <h2 class="blog-card-title">The Three Methods of Reciting the Basmalah Between Two Surahs</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of the three tajweed-approved ways to recite the Basmalah between surahs, and the one combination reciters are taught to avoid.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
+  function formatDate(iso) {
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  }
 
-    <a href="/blog/ghusl.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">A Concise Guide to Ghusl: Its Types and How to Perform It</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of ghusl in Islamic law — when it becomes obligatory or recommended, and the exact method the Prophet ﷺ taught.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
+  function render() {
+    grid.innerHTML = ''
+    const filtered = currentFilter === 'all' ? POSTS : POSTS.filter(p => p.category === currentFilter)
+    filtered.forEach((post, i) => {
+      const card = document.createElement('a')
+      card.href = post.link
+      card.className = 'blog-card'
+      card.style.animationDelay = `${i * 0.08}s`
+      card.innerHTML = `
+        <div class="blog-card-image" style="--card-img: url('${post.image}')">
+          <span class="blog-card-cat">${post.category}</span>
+        </div>
+        <div class="blog-card-body">
+          <h3>${post.title}</h3>
+          <p>${post.excerpt}</p>
+          <div class="blog-card-meta">
+            <span>${formatDate(post.date)}</span>
+            <span class="blog-card-read">${post.readTime} →</span>
+          </div>
+        </div>
+      `
+      grid.appendChild(card)
+    })
+  }
 
-    <a href="/blog/hadith-4-nawawi.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">The Fourth Hadith of An-Nawawi's Forty: Qadar and the Stages of Creation</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of the fourth hadith of Arba'een an-Nawawiyyah — the stages of creation in the womb, the four decreed matters, and the warning of the final deed.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
+  document.querySelectorAll('.blog-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.blog-filter').forEach(b => b.setAttribute('aria-selected', 'false'))
+      btn.setAttribute('aria-selected', 'true')
+      currentFilter = btn.dataset.filter
+      render()
+    })
+  })
 
-    <a href="/blog/hamzatul-wasl.html" class="blog-card" data-category="tajweed">
-      <span class="blog-card-cat">Tajweed</span>
-      <h2 class="blog-card-title">The Hamza That Disappears When You Need It Most</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through hamzat al-wasl — why Arabic needs a hamza that vanishes in connected speech, where it appears, what vowel it takes, and how to spot it in the Mushaf.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
+  render()
+</script>
 
-    <a href="/blog/hayd-nifaas-istihadah.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">The Natural Blood of Women: Hayd, Nifaas, and Istihadah</h2>
-      <p class="blog-card-excerpt">A clear, sourced walk through menstruation, postnatal bleeding, and abnormal bleeding in fiqh — definitions, durations, the rulings that apply to each, and how the calculation methods for istihadah actually work.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/hijab-khimar-jilbab.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">Hijab, Khimar, and Jilbab: What Each Word Actually Means</h2>
-      <p class="blog-card-excerpt">A long, sourced walk through three words modern English has flattened into one: what hijab, khimar, and jilbab each meant classically, what the Qur'an actually says about each, and where the fiqh discussion genuinely differs.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/how-to-retain-knowledge.html" class="blog-card" data-category="study tips">
-      <span class="blog-card-cat">Study Tips</span>
-      <h2 class="blog-card-title">How to Retain Knowledge: What the Salaf and Modern Science Agree On</h2>
-      <p class="blog-card-excerpt">A practical, sourced look at how to actually retain what you learn: the classical adab of muraja'ah, the hadith on forgetting the Qur'an, and what modern memory science confirms about it.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/hudaybiyyah.html" class="blog-card" data-category="seerah">
-      <span class="blog-card-cat">Seerah</span>
-      <h2 class="blog-card-title">What Happened at Hudaybiyyah?</h2>
-      <p class="blog-card-excerpt">A long, sourced narrative history of the Treaty of Hudaybiyyah — the march, the standoff, the pledge under the tree, the disputed terms, and how a truce the Companions wept over became the greatest strategic victory of the Prophet's ﷺ mission.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/iman.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">The Levels of Iman: From the Highest Branch to the Lowest</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of the levels of Iman — the branches of faith, its rise and fall, and where a believer stands between sin and disbelief.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/khalidibnal-walid.html" class="blog-card" data-category="stories">
-      <span class="blog-card-cat">Stories</span>
-      <h2 class="blog-card-title">Who Is Khalid ibn al-Walid? The Sword of Allah</h2>
-      <p class="blog-card-excerpt">A long, sourced life of Khalid ibn al-Walid: the Qurayshi commander who once handed the Muslims their hardest day at Uhud, then became the general who saved an army at Mu'tah, crushed the Ridda uprisings, and broke an empire at Yarmouk.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/laam-qamariyyah-shamsiyyah.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">The Natural Blood of Women: Hayd, Nifaas, and Istihadah</h2>
-      <p class="blog-card-excerpt">A clear, sourced walk through menstruation, postnatal bleeding, and abnormal bleeding in fiqh — definitions, durations, the rulings that apply to each, and how the calculation methods for istihadah actually work.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/maniyy-madhiyy-wadiyy.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">Maniyy, Madhiyy, and Wadiyy: Telling the Three Fluids Apart</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of the three bodily fluids fiqh treats differently: what distinguishes maniyy, madhiyy, and wadiyy, and why only one of them requires ghusl.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/muslim-mumin-muhsin.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">Muslim, Mu'min, Muhsin: The Three Ranks of the Religion</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through the Hadith of Jibril and the three nested ranks it defines: Islam, Iman, and Ihsan, and what actually separates a Muslim from a Mu'min from a Muhsin.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/perfecting-salah.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">What Is Tawheed? The Three Foundations of Islamic Monotheism</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through Tawheed — what it means, why every prophet was sent with the same message, and the three types scholars use to explain it: Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/tawheed-types.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">What Is Tawheed? The Three Foundations of Islamic Monotheism</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through Tawheed — what it means, why every prophet was sent with the same message, and the three types scholars use to explain it: Ruboobiyyah, Uluhiyyah, and Asma wa's-Sifaat.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/the-ten-promised-jannah.html" class="blog-card" data-category="stories">
-      <span class="blog-card-cat">Stories</span>
-      <h2 class="blog-card-title">The Ten Promised Jannah While They Walked the Earth</h2>
-      <p class="blog-card-excerpt">Ten Companions heard the Prophet ﷺ name them among the people of Paradise while they still lived. Their names, their stories, and the lesson in how they responded.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/ulul-azm.html" class="blog-card" data-category="stories">
-      <span class="blog-card-cat">Stories</span>
-      <h2 class="blog-card-title">Who Are the Ulul-Azm? The Five Messengers of Firm Resolve</h2>
-      <p class="blog-card-excerpt">A sourced walk through the five messengers the Qur'an itself singles out as Ulul-Azm: who they are, the trial each one carried, and why the Prophet ﷺ was told to measure his own patience against theirs.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/what-is-hayd.html" class="blog-card" data-category="fiqh">
-      <span class="blog-card-cat">Fiqh</span>
-      <h2 class="blog-card-title">What Is Hayd? The Fiqh of Menstruation Explained</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of hayd in Islamic law — its definition, what it prevents, how it differs from istihadah, and when purity returns.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/who-are-the-salaf.html" class="blog-card" data-category="aqeedah">
-      <span class="blog-card-cat">Aqeedah</span>
-      <h2 class="blog-card-title">Who Are the Salaf?</h2>
-      <p class="blog-card-excerpt">A deep, sourced walk through who the Salaf actually are: the hadith that names three specific generations as the best of this Ummah, who counts within each one, and why the term carries weight far beyond a modern label.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <a href="/blog/who-is-a-mukallaf.html" class="blog-card" data-category="usul al-fiqh">
-      <span class="blog-card-cat">Usul al-Fiqh</span>
-      <h2 class="blog-card-title">Who Is a Mukallaf? The Conditions of Legal Responsibility in Islam</h2>
-      <p class="blog-card-excerpt">A clear, sourced explanation of taklif in Islamic law — who is legally accountable, who is exempted, and what this means in daily fiqh.</p>
-      <span class="blog-card-meta">Kaatib Yusuf · 5 July 2026</span>
-      <span class="blog-card-read">Read article →</span>
-    </a>
-
-    <p class="blog-empty" id="blogEmpty">No articles in this section yet.</p>
-
-    <!-- BLOG-CARDS-END -->
-  </div>
-
-  <div class="cta-section">
-    <span class="tag">Go Deeper</span>
-    <h2 class="cta-title">The full library lives in the app</h2>
-    <p class="cta-sub">700+ sourced Q&amp;As, quizzes, adhkar, and structured classes across seven Islamic disciplines.</p>
-    <a href="https://app.usesual.com" target="_blank" class="btn-white">Open Sual App →</a>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-arabic">سُؤَال</div>
-        <p class="footer-tagline">Your companion for the Islamic sciences. Ask, learn, and test your knowledge in the classical tradition.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://app.usesual.com" target="_blank">Open App</a>
-        <a href="/Features.html">Features</a>
-        <a href="/Disciplines.html">Disciplines</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/Classes.html">Classes</a>
-        <a href="/privacy.html">Privacy Policy</a>
-      </div>
-    </div>
-    <div class="footer-copy">© 2026 Sual | سُؤَال — Built for the students of Islamic knowledge. Free forever.</div>
-  </footer>
-
-  <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open')
-      document.getElementById('hamburger').classList.toggle('open')
-    }
-    function closeMenu() {
-      document.getElementById('mobileMenu').classList.remove('open')
-      document.getElementById('hamburger').classList.remove('open')
-    }
-
-    function filterPosts(category, btn) {
-      document.querySelectorAll('.blog-tab').forEach(function (t) { t.classList.remove('active') })
-      btn.classList.add('active')
-      var cards = document.querySelectorAll('.blog-card')
-      var visible = 0
-      cards.forEach(function (card) {
-        var match = category === 'all' || card.getAttribute('data-category') === category
-        card.classList.toggle('hidden', !match)
-        if (match) visible++
-      })
-      var empty = document.getElementById('blogEmpty')
-      if (empty) empty.style.display = visible === 0 ? 'block' : 'none'
-    }
-
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark')
-      } else {
-        document.documentElement.removeAttribute('data-theme')
-      }
-      var icons = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')]
-      icons.forEach(function (el) { if (el) el.textContent = theme === 'dark' ? '☀️' : '🌙' })
-    }
-
-    function getPreferredTheme() {
-      var saved = localStorage.getItem('sual-theme')
-      if (saved) return saved
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
-
-    function toggleTheme() {
-      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-      var next = current === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('sual-theme', next)
-      applyTheme(next)
-    }
-
-    applyTheme(getPreferredTheme())
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme)
-    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme)
-  </script>
 </body>
 </html>

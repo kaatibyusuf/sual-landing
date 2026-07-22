@@ -72,6 +72,15 @@
   .mobile-menu.open { max-height: 620px; overflow-y: auto; }
   .mobile-menu a { padding: 14px 24px; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-bottom: 1px solid var(--border); }
   .mobile-menu a:hover { background: var(--bg-light); color: var(--deep-blue); }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .mobile-menu { display: flex; }
+  .nav-login { display: none; }
+  .nav-right { gap: 10px; }
+}
+
   @media (max-width: 860px) {
     .nav-links { display: none; }
     .nav-toggle { display: block; }

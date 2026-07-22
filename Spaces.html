@@ -100,6 +100,15 @@
   .spaces-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
   .spaces-card p { font-size: 0.92rem; color: var(--slate); }
   @media (max-width: 900px) { .spaces-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  @media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .mobile-menu { display: flex; }
+  .nav-login { display: none; }
+  .nav-right { gap: 10px; }
+}
+
   @media (max-width: 620px) { .spaces-grid { grid-template-columns: 1fr; } }
 
   /* Deep-dive rows with photo */

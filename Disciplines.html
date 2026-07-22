@@ -186,6 +186,14 @@
   .footer-links a:hover { color: #fff; }
   .footer-bottom { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 30px; }
 
+  @media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .mobile-menu { display: flex; }
+  .nav-login { display: none; }
+  .nav-right { gap: 10px; }
+}
+
   @media (prefers-reduced-motion: reduce) {
     .disc-card { animation: none; opacity: 1; }
     .disc-card::after { animation: none; }

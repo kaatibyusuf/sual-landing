@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- ⬇️ REPLACE title and description for each real post -->
+<title>Post Title Here | Sual Blog</title>
+<meta name="description" content="A one-sentence summary of the post for search engines and social previews." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --deep-blue: #094570; --sky-blue: #85ccff; --bg-light: #f0f8ff;
+    --white: #ffffff; --ink: #14232f; --slate: #56728a; --brass: #b7950b; --border: #dceafb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--deep-blue); }
+  a { color: var(--deep-blue); }
+  .arabic { font-family: 'Amiri', serif; }
+
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--deep-blue); text-decoration: none; }
+  .logo-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; }
+  .btn-primary { background: var(--deep-blue); color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+
+  /* ⬇️ Hero image — replace the background-image URL for each real post */
+  .article-hero {
+    height: 260px;
+    background-image: url('https://images.unsplash.com/photo-1626148749358-5b3b3f45b41a?w=1400&q=80&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .article-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,47,74,0.15), rgba(6,47,74,0.55));
+  }
+
+  .article-wrap { max-width: 700px; margin: 0 auto; padding: 50px 24px 90px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--slate); font-size: 0.88rem; font-weight: 600; text-decoration: none; margin-bottom: 30px; }
+  .back-link:hover { color: var(--deep-blue); }
+
+  .article-cat { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brass); background: rgba(183,149,11,0.1); padding: 5px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .article-wrap h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 16px; line-height: 1.2; }
+  .article-meta { color: var(--slate); font-size: 0.88rem; margin-bottom: 40px; }
+
+  .article-body p { font-size: 1.05rem; color: var(--ink); margin-bottom: 22px; }
+  .article-body h2 { font-size: 1.35rem; margin: 40px 0 16px; }
+  .article-body blockquote { border-left: 3px solid var(--sky-blue); padding-left: 20px; color: var(--slate); font-style: italic; margin: 30px 0; }
+
+  .article-cta { background: var(--bg-light); border-radius: 16px; padding: 30px; text-align: center; margin-top: 50px; }
+  .article-cta p { margin-bottom: 16px; color: var(--slate); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-arabic">سُؤَال</span> Sual</a>
+    <a class="btn-primary" href="https://app.usesual.com">Get Started Free</a>
+  </div>
+</header>
+
+<!-- ⬇️ REPLACE the background-image URL in .article-hero above with a real, relatable Unsplash photo for this specific post -->
+<div class="article-hero"></div>
+
+<article class="article-wrap">
+  <a class="back-link" href="blog.html">← Back to Blog</a>
+
+  <!-- ⬇️ REPLACE these three lines for each real post -->
+  <span class="article-cat">Building Sual</span>
+  <h1>Post Title Goes Here</h1>
+  <p class="article-meta">22 July 2026 · 5 min read</p>
+
+  <div class="article-body">
+    <!-- ⬇️ REPLACE everything below with the real post content.
+         Use <p> for paragraphs, <h2> for subheadings, <blockquote>
+         for pull quotes. Keep paragraphs short, this template's
+         width and line-height are already tuned for readability. -->
+
+    <p>Opening paragraph goes here. This is placeholder text showing the article's actual reading width and typography, replace it with the real first paragraph of the post.</p>
+
+    <p>A second paragraph, to show spacing between paragraphs.</p>
+
+    <h2>An Example Subheading</h2>
+
+    <p>Body text under a subheading looks like this.</p>
+
+    <blockquote>A pulled quote or emphasized line can look like this.</blockquote>
+
+    <p>Closing paragraph.</p>
+  </div>
+
+  <div class="article-cta">
+    <p>Ready to actually study, not just read about it?</p>
+    <a class="btn-primary" href="https://app.usesual.com">Get Started Free →</a>
+  </div>
+</article>
+
+</body>
+</html>
