@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://usesual.com/sitemap.xml
